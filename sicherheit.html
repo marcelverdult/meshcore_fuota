@@ -138,7 +138,7 @@
         <li>Vor dem Tausch: beide Slots, durch Stage-0</li>
         <li>Nach dem Tausch: Slot A noch einmal</li>
       </ol>
-      <p>Dass der Knoten einen manipulierten Patch oder ein Image mit falschem Hash abweist, ist durch keinen Negativtest belegt <span class="m open">offen</span>. Am Testaufbau abgewiesen wurden bisher verfälschte Datenpakete.</p>
+      <p>Am 30. November 2026 lehnte der Knoten am Testaufbau einen manipulierten Patch ab <span class="m meas">gemessen</span>. Es folgte kein Tausch. Das lief mit dem Release v1.18.0-fuota5 und seinem Release-Schlüssel. Ebenso lehnte der Knoten ein signiertes Manifest mit falschem Hash ab <span class="m meas">gemessen</span>. Das galt für den Patch-Hash und den Hash des neuen Images. Das lief mit dem Test-Schlüssel.</p>
       <p>Stage-0 ist der Loader, der beim Start die Images tauscht. Slot A hält die laufende Firmware. Slot B ist das
         Zwischenlager für das neue Image. Das Layout steht unter <a href="flash.html">Wo was im Flash liegt</a>.</p>
       <p>Um anderes zu installieren, müsste ein Angreifer Ed25519 fälschen. Oder er müsste eine zweite Eingabe mit
@@ -298,7 +298,7 @@
         <li>Before the swap: both slots, by Stage-0</li>
         <li>After the swap: slot A once more</li>
       </ol>
-      <p>No negative test shows the node rejecting a tampered patch or a wrong-hash image <span class="m open">open</span>. What the bench has rejected so far are corrupted data packets.</p>
+      <p>On 30 November 2026 the node rejected a tampered patch on the bench <span class="m meas">measured</span>. No swap followed. That ran with release v1.18.0-fuota5 and its release key. The node also rejected a signed manifest with a wrong hash <span class="m meas">measured</span>. This held for the patch hash and the new-image hash. That ran with the test key.</p>
       <p>Stage-0 is the loader that swaps the images at boot. Slot A holds the running firmware. Slot B is the
         intermediate store for the new image. The layout is described under
         <a href="flash.html">Where everything sits in flash</a>.</p>
