@@ -1,0 +1,44 @@
+/* Tool page (werkzeug.html): only what site.css does not have, tokens from site.css */
+.wz-note{margin-top:22px}
+.wz-flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wz-flow li{border:1px solid var(--line);border-radius:var(--r-ctl);padding:10px 12px;background:var(--surface);font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px;min-width:0}
+.wz-flow b{color:var(--fg);font-size:14.5px}
+.wz-flow li.on{border-color:var(--accent)}
+.wz-flow li.done{border-color:var(--ok)}
+.wz-flow-sub{overflow-wrap:anywhere}
+.wz-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;display:flex;flex-direction:column;gap:12px;margin-top:14px;max-width:820px}
+.wz-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.wz-wide{grid-column:1/-1}
+.wz-field{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted);min-width:0}
+.wz-field select,.wz-field input{width:100%;min-width:0}
+.wz-field input{font:14px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-ctl);padding:8px 10px;min-height:38px}
+.wz-field input:focus,.wz-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.wz-field input[aria-invalid=true]{border-color:var(--crit)}
+.wz-hint{font-size:13px;color:var(--muted)}
+.wz-check{display:flex;gap:8px;align-items:flex-start;font-size:14.5px}
+.wz-check input{margin-top:4px;accent-color:var(--accent)}
+.wz-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.wz-buttons button[disabled]{opacity:.5;cursor:not-allowed}
+.wz-info{margin:0;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.wz-info code{overflow-wrap:anywhere}
+.wz-small{margin:0;font-size:13.5px;color:var(--muted)}
+.wz-status{margin:0;font-size:14.5px}
+.wz-status.ok{color:var(--ok)}
+.wz-status.err{color:var(--crit)}
+.wz-bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--muted) 25%,transparent);overflow:hidden}
+.wz-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.wz-errors{margin:0;padding-left:18px;color:var(--crit);font-size:14px}
+.wz-errors:empty{display:none}
+.wz-log{margin:0;font:12.5px/1.5 var(--mono);background:var(--panel);border-radius:var(--r-ctl);padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow-y:auto}
+.wz-log .err{color:var(--crit)}
+.wz-log .ok{color:var(--ok)}
+.wz-state{width:100%;border-collapse:collapse;font-size:13.5px}
+.wz-state th,.wz-state td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.wz-state td{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .wz-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wz-row{grid-template-columns:1fr}
+}
+/* the last section is short: without this the page ends before it reaches the top bar, which then keeps naming step 4 */
+#wz-grenzen{min-height:calc(100vh - 160px)}

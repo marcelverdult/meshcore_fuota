@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Werkzeug · MeshCore FUOTA</title>
+<meta name="description" content="MeshCore FUOTA: firmware updates over LoRa for MeshCore repeaters, design for review (DE/EN)">
+<meta property="og:title" content="Werkzeug · MeshCore FUOTA">
+<meta property="og:description" content="Firmware updates over LoRa for MeshCore repeaters, design for review (DE/EN)">
+<meta property="og:image" content="https://meshcore-fuota.de/logo/logo-dark.png">
+<link rel="icon" type="image/png" sizes="16x16" href="logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="logo/favicon-48.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function () {
+  // before the first paint: forward old section links of the single page, then pick the language
+  // (#de / #en, saved choice, else the browser language) so the other language never flashes
+  var moved = window.fuotaMoved = {}, h = location.hash.slice(1);
+  if (moved[h]) { location.replace(moved[h] + "#" + h); return; }
+  var l = (h === "de" || h === "en") ? h : null;
+  if (!l) { try { l = localStorage.getItem("fuota-lang"); } catch (e) {} }
+  if (l !== "de" && l !== "en") l = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.setAttribute("lang", l);
+})();
+</script>
+<link rel="stylesheet" href="assets/werkzeug.css">
+</head>
+<body class="has-rail" data-title-de="Werkzeug · MeshCore FUOTA" data-title-en="Tool · MeshCore FUOTA">
+<div class="bar"><div class="bar-in">
+  <a class="mark" href="index.html" aria-label="MeshCore FUOTA"><img src="logo/icon.png" alt="" width="28" height="28"><span>MeshCore <b>FUOTA</b></span></a>
+  <span class="here" aria-hidden="true"></span>
+  <div class="langs" role="group" aria-label="Sprache / language">
+    <button type="button" id="btn-de" data-l="de" aria-pressed="true">DE</button>
+    <button type="button" id="btn-en" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div><div class="progress"></div></div>
+<nav class="rail" aria-hidden="true"></nav>
+<div class="wrap">
+  <nav class="pages" aria-label="Seiten / pages">
+    <ul>
+      <li><a href="index.html"><span lang="de">Überblick</span><span lang="en">Overview</span></a></li>
+      <li><a href="installieren.html"><span lang="de">Installieren</span><span lang="en">Install</span></a></li>
+      <li><a href="werkzeug.html" aria-current="page"><span lang="de">Werkzeug</span><span lang="en">Tool</span></a></li>
+      <li><a href="kurz.html"><span lang="de">Kurz beantwortet</span><span lang="en">Short answers</span></a></li>
+      <li><a href="filter.html"><span lang="de">Filter</span><span lang="en">Filters</span></a></li>
+      <li><a href="ablauf.html"><span lang="de">Ablauf</span><span lang="en">How it runs</span></a></li>
+      <li><a href="kosten.html"><span lang="de">Last im Mesh</span><span lang="en">Load on the mesh</span></a></li>
+      <li><a href="nebenslot.html"><span lang="de">Nebenslot</span><span lang="en">Side slot</span></a></li>
+      <li><a href="sicherheit.html"><span lang="de">Sicherheit</span><span lang="en">Safety</span></a></li>
+      <li><a href="funk.html"><span lang="de">Funk</span><span lang="en">On air</span></a></li>
+      <li><a href="flash.html"><span lang="de">Flash</span><span lang="en">Flash</span></a></li>
+      <li><a href="tests.html"><span lang="de">Messungen</span><span lang="en">Measurements</span></a></li>
+      <li><a href="fragen.html"><span lang="de">Fragen</span><span lang="en">Questions</span></a></li>
+    </ul>
+  </nav>
+  <main>
+<header class="hero">
+    <div lang="de">
+      <h1>Im Browser flashen und einstellen</h1>
+      <p class="lede">Wähle dein Board, flashe das Seed-Paket per USB-Kabel und stelle Name und Funk ein. Vor dem Flashen prüft das Werkzeug die SHA-256-Summe. Pakete mit Bootloader oder SoftDevice (der Bluetooth-Software von Nordic) lehnt es ab. Es braucht die Browser-Funktion Web Serial, also Chrome oder Edge am Desktop.</p>
+    </div>
+    <div lang="en">
+      <h1>Flash and set up in the browser</h1>
+      <p class="lede">Pick your board, flash the seed package over a USB cable and set the name and radio. Before flashing, the tool checks the SHA-256 sum. It rejects packages with a bootloader or SoftDevice (the Bluetooth software from Nordic). It needs the browser feature Web Serial, so Chrome or Edge on a desktop computer.</p>
+    </div>
+  </header>
+
+  <div id="wz-nobrowser" class="callout wz-note" hidden>
+    <p lang="de"><strong>Dein Browser kann keine USB-Geräte ansprechen (Web Serial).</strong> Öffne diese Seite in Chrome oder Edge am Desktop. Oder lade die <a class="wz-uf2" href="installieren.html">UF2-Datei für dein Board</a> und folge der Anleitung unter <a href="installieren.html">Installieren</a>.</p>
+    <p lang="en"><strong>Your browser cannot talk to USB devices (Web Serial).</strong> Open this page in Chrome or Edge on a desktop computer. Or download the <a class="wz-uf2" href="installieren.html">UF2 file for your board</a> and follow the guide under <a href="installieren.html">Install</a>.</p>
+  </div>
+
+  <ol class="wz-flow" aria-label="Ablauf">
+    <li data-step="1"><b lang="de">1 Board und Version</b><b lang="en">1 Board and version</b><span class="wz-flow-sub" id="wz-flow-1"></span></li>
+    <li data-step="2"><b lang="de">2 Flashen</b><b lang="en">2 Flash</b><span class="wz-flow-sub"><span lang="de">Seed-Paket per USB</span><span lang="en">Seed package over USB</span></span></li>
+    <li data-step="3"><b lang="de">3 Einstellen</b><b lang="en">3 Set up</b><span class="wz-flow-sub"><span lang="de">Name, Funk, Filter</span><span lang="en">Name, radio, filters</span></span></li>
+    <li data-step="4"><b lang="de">4 Prüfen</b><b lang="en">4 Check</b><span class="wz-flow-sub"><span lang="de">Antworten des Geräts</span><span lang="en">Answers of the device</span></span></li>
+  </ol>
+
+  <section id="wz-board">
+    <div lang="de" class="prose"><h2>1 Board und Version</h2>
+      <p>Das Seed-Paket ist für den ersten Repeater einer Region mit dem neuen Release. Dieser Seed gibt es danach per Funk an seine Nachbarn weiter.</p>
+    </div>
+    <div lang="en" class="prose"><h2>1 Board and version</h2>
+      <p>The seed package is for the first repeater in a region with the new release. This seed then passes it on to its neighbours over the air.</p>
+    </div>
+    <div class="wz-card">
+      <div class="wz-row">
+        <label class="wz-field"><span lang="de">Board</span><span lang="en">Board</span><select id="wz-board-sel"></select></label>
+        <label class="wz-field"><span lang="de">Version</span><span lang="en">Version</span><select id="wz-version-sel"></select></label>
+      </div>
+      <p class="wz-info" id="wz-info" aria-live="polite"></p>
+      <p class="wz-small"><span lang="de">Vor dem Flashen prüft die Seite die SHA-256-Summe gegen die Liste dieser Website. Ohne Web Serial: <a class="wz-uf2" href="installieren.html">UF2-Datei laden</a>.</span><span lang="en">Before flashing, the page checks the SHA-256 sum against the list of this website. Without Web Serial: <a class="wz-uf2" href="installieren.html">download the UF2 file</a>.</span></p>
+    </div>
+  </section>
+
+  <section id="wz-flash">
+    <div lang="de" class="prose"><h2>2 Flashen</h2>
+      <p>Schließe den Repeater per USB-Kabel an und klicke auf Flashen. Die Seite öffnet dafür zwei Portdialoge. Im ersten wählst du den Repeater, die Seite startet ihn in den Bootloader neu. Im zweiten wählst du den Bootloader. Am FakeTec meldet er sich mit derselben USB-ID am selben Port wie die Anwendung. Ob Chrome deshalb den zweiten Dialog überspringt, ist offen. Das Flashen dauert <span class="wz-dur-de"></span>.</p>
+    </div>
+    <div lang="en" class="prose"><h2>2 Flash</h2>
+      <p>Connect the repeater with a USB cable and click Flash. The page opens two port dialogs for this. In the first you pick the repeater, and the page restarts it into the bootloader. In the second you pick the bootloader. On the FakeTec it shows the same USB ID on the same port as the application. Whether Chrome therefore skips the second dialog is open. Flashing takes <span class="wz-dur-en"></span>.</p>
+    </div>
+    <div class="wz-card">
+      <label class="wz-check"><input type="checkbox" id="wz-inbl"> <span lang="de">Der Repeater ist schon im Bootloader (Reset zweimal kurz gedrückt). Dann öffnet die Seite nur den Bootloader-Dialog.</span><span lang="en">The repeater is already in the bootloader (reset pressed twice quickly). Then the page opens only the bootloader dialog.</span></label>
+      <p class="wz-buttons">
+        <button type="button" class="play" id="wz-flash-btn"><span lang="de">Flashen</span><span lang="en">Flash</span></button>
+        <button type="button" class="play" id="wz-bl-btn" hidden><span lang="de">Bootloader-Port wählen</span><span lang="en">Pick the bootloader port</span></button>
+        <button type="button" class="stepbtn" id="wz-abort-btn" hidden><span lang="de">Abbrechen</span><span lang="en">Cancel</span></button>
+      </p>
+      <div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="wz-bar-fill"></i></div>
+      <p class="wz-status" id="wz-flash-status" aria-live="polite"></p>
+      <p class="wz-small"><span lang="de">Das Werkzeug lehnt Pakete mit Bootloader oder SoftDevice ab und nimmt nur die Anwendung an. Bricht das Flashen ab, soll der Repeater im Bootloader bleiben, dann flashst du erneut. Am Gerät ist das nicht geprüft.</span><span lang="en">The tool rejects packages with a bootloader or SoftDevice and accepts only the application. If flashing stops, the repeater should stay in the bootloader, and you flash again. This is not checked on a device.</span></p>
+    </div>
+  </section>
+
+  <section id="wz-config">
+    <div lang="de" class="prose"><h2>3 Einstellen</h2>
+      <p>Nach dem Flashen startet der Repeater neu. Klicke auf Verbinden und wähle ihn im Portdialog. Fülle nur die Felder aus, die du ändern willst. Ein leeres Feld bleibt, wie es ist. Vor dem Senden siehst du jeden Befehl. Ein Advert ist der Rundruf, mit dem ein Repeater sagt: Ich bin da. Ein Hop ist ein Sprung von Repeater zu Repeater.</p>
+    </div>
+    <div lang="en" class="prose"><h2>3 Set up</h2>
+      <p>After flashing, the repeater restarts. Click Connect and pick it in the port dialog. Fill in only the fields you want to change. An empty field stays as it is. Before anything is sent, you see every command. An advert is the broadcast with which a repeater says: I am here. A hop is one jump from a repeater to the next.</p>
+    </div>
+    <div class="wz-card">
+      <p class="wz-buttons"><button type="button" class="play" id="wz-cli-btn"><span lang="de">Verbinden</span><span lang="en">Connect</span></button> <span class="wz-status" id="wz-cli-status" aria-live="polite"></span></p>
+      <form id="wz-form" class="wz-grid" autocomplete="off">
+        <label class="wz-field wz-wide"><span lang="de">Spitzname (ein Wort, höchstens <b class="wz-nickmax"></b> Zeichen)</span><span lang="en">Nickname (one word, at most <b class="wz-nickmax"></b> characters)</span><input id="wz-nick" name="nick" spellcheck="false"><small class="wz-hint"><span lang="de">Name im Netz:</span><span lang="en">Name in the network:</span> <code id="wz-name-preview"></code></small></label>
+        <label class="wz-field"><span lang="de">Breitengrad</span><span lang="en">Latitude</span><input name="lat" inputmode="decimal" placeholder="53.5511"></label>
+        <label class="wz-field"><span lang="de">Längengrad</span><span lang="en">Longitude</span><input name="lon" inputmode="decimal" placeholder="9.9937"></label>
+        <label class="wz-field"><span lang="de">Frequenz (MHz)</span><span lang="en">Frequency (MHz)</span><input name="freq" inputmode="decimal" placeholder="869.618"></label>
+        <label class="wz-field"><span lang="de">Bandbreite (kHz)</span><span lang="en">Bandwidth (kHz)</span><input name="bw" inputmode="decimal" placeholder="62.5"></label>
+        <label class="wz-field"><span lang="de">Spreizfaktor (SF)</span><span lang="en">Spreading factor (SF)</span><input name="sf" inputmode="numeric" placeholder="8"></label>
+        <label class="wz-field"><span lang="de">Codierrate (CR)</span><span lang="en">Coding rate (CR)</span><input name="cr" inputmode="numeric" placeholder="8"></label>
+        <label class="wz-field"><span lang="de">Sendeleistung (dBm)</span><span lang="en">Transmit power (dBm)</span><input name="tx" inputmode="numeric"></label>
+        <label class="wz-field"><span lang="de">Advert-Intervall (Minuten, 0 oder 60 bis 510)</span><span lang="en">Advert interval (minutes, 0 or 60 to 510)</span><input name="advert.interval" inputmode="numeric"></label>
+        <label class="wz-field"><span lang="de">Flood-Advert-Intervall (Stunden, 0 oder 24 bis 255)</span><span lang="en">Flood advert interval (hours, 0 or 24 to 255)</span><input name="flood.advert.interval" inputmode="numeric"></label>
+        <label class="wz-field"><span lang="de">Weiterleiten (repeat)</span><span lang="en">Forwarding (repeat)</span><select name="repeat"><option value="" data-de="unverändert" data-en="unchanged">unverändert</option><option value="on">on</option><option value="off">off</option></select></label>
+        <label class="wz-field"><span lang="de">Filter (Kanalfilter und Hop-Filter)</span><span lang="en">Filter (channel filter and hop filter)</span><select name="filter"><option value="" data-de="unverändert" data-en="unchanged">unverändert</option><option value="on">on</option><option value="off">off</option></select></label>
+        <label class="wz-field"><span lang="de">flood.max (Hops, 0 bis 64)</span><span lang="en">flood.max (hops, 0 to 64)</span><input name="flood.max" inputmode="numeric"></label>
+        <label class="wz-field"><span lang="de">flood.max.advert (Hops)</span><span lang="en">flood.max.advert (hops)</span><input name="flood.max.advert" inputmode="numeric"></label>
+        <label class="wz-field"><span lang="de">flood.max.unscoped (Hops)</span><span lang="en">flood.max.unscoped (hops)</span><input name="flood.max.unscoped" inputmode="numeric"></label>
+        <label class="wz-field"><span lang="de">fuota auto</span><span lang="en">fuota auto</span><select name="fuota.auto"><option value="" data-de="unverändert" data-en="unchanged">unverändert</option><option value="delay">delay</option><option value="on">on</option><option value="off">off</option></select></label>
+        <label class="wz-field"><span lang="de">fuota relay</span><span lang="en">fuota relay</span><select name="fuota.relay"><option value="" data-de="unverändert" data-en="unchanged">unverändert</option><option value="on">on</option><option value="off">off</option></select></label>
+      </form>
+      <p class="wz-small"><span lang="de">Kanäle und Nachbarn für die Filterlisten stellst du im Terminal ein, siehe <a href="filter.html">Filter</a>. Passwort und Schlüssel stellt das Werkzeug nie ein. Das Advert-Intervall sendet die Seite zuletzt und liest es danach zurück.</span><span lang="en">You set channels and neighbours for the filter lists in a terminal, see <a href="filter.html">Filters</a>. The tool never sets the password or the key. The page sends the advert interval last and reads it back afterwards.</span></p>
+      <p class="wz-buttons">
+        <button type="button" class="stepbtn" id="wz-plan-btn"><span lang="de">Befehle anzeigen</span><span lang="en">Show commands</span></button>
+        <button type="button" class="play" id="wz-apply-btn" disabled><span lang="de">Auf den Repeater schreiben</span><span lang="en">Write to the repeater</span></button>
+      </p>
+      <ul class="wz-errors" id="wz-errors" aria-live="polite"></ul>
+      <pre class="wz-log" id="wz-log" hidden></pre>
+    </div>
+  </section>
+
+  <section id="wz-check">
+    <div lang="de" class="prose"><h2>4 Prüfen</h2>
+      <p>Lies den Ist-Zustand des Repeaters. Die Seite sendet dafür nur Lesebefehle (<code>get</code>, <code>ver</code>, <code>board</code>). Sie zeigt jede Antwort des Geräts.</p>
+    </div>
+    <div lang="en" class="prose"><h2>4 Check</h2>
+      <p>Read the current state of the repeater. The page only sends read commands (<code>get</code>, <code>ver</code>, <code>board</code>). It shows every answer of the device.</p>
+    </div>
+    <div class="wz-card">
+      <p class="wz-buttons"><button type="button" class="play" id="wz-read-btn" disabled><span lang="de">Ist-Zustand lesen</span><span lang="en">Read current state</span></button> <span class="wz-status" id="wz-read-status" aria-live="polite"></span></p>
+      <div class="tscroll" id="wz-state-box" hidden><table class="wz-state"><thead><tr><th lang="de">Befehl</th><th lang="en">Command</th><th lang="de">Antwort des Geräts</th><th lang="en">Answer of the device</th></tr></thead><tbody id="wz-state"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="wz-grenzen">
+    <div lang="de" class="prose"><h2>Was noch offen ist</h2>
+      <ul>
+        <li>Die Dauer stammt aus einem Lauf unter Node am FakeTec. Im Browser ist sie nicht gemessen.</li>
+        <li>Im Browser ist das Flashen noch an keinem Gerät geprüft <span class="m open">offen</span>. Das gilt auch für die Zahl der Portdialoge und für das Verhalten beim Abbruch.</li>
+        <li>Am Gerät gemessen sind nur FakeTec und Seeed SenseCAP Solar P1. Alle anderen Boards tragen den Hinweis <span class="m open">am Gerät nicht gemessen</span>.</li>
+        <li>Die Antworten des Geräts auf die Befehle stammen aus dem Code der Firmware. Am Gerät ist die Seite damit noch nicht gelaufen <span class="m open">offen</span>.</li>
+        <li>Die Grenzen im Formular gelten für die Linie 1.18. Für die Testversion 1.17.1-fuota1 sind sie nicht geprüft.</li>
+      </ul>
+    </div>
+    <div lang="en" class="prose"><h2>What is still open</h2>
+      <ul>
+        <li>The duration comes from a run under Node on a FakeTec. It is not measured in the browser.</li>
+        <li>In the browser, flashing has not been tried on a device yet <span class="m open">open</span>. This includes the number of port dialogs and the behaviour after a cancel.</li>
+        <li>Only FakeTec and Seeed SenseCAP Solar P1 are measured on a device. Every other board carries the note <span class="m open">not measured on a device</span>.</li>
+        <li>The answers of the device to the commands come from the firmware code. The page has not run against a device yet <span class="m open">open</span>.</li>
+        <li>The limits in the form apply to the 1.18 line. For the test version 1.17.1-fuota1 they are not checked.</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+  <p class="next"><a href="kurz.html"><span lang="de">Weiter: Kurz beantwortet</span><span lang="en">Next: Short answers</span> →</a></p>
+  <footer>
+    <span lang="de">Basis MeshCore 1.18.0, nichts davon upstream eingereicht, die Veröffentlichung des Quellcodes ist noch offen. Die hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel vom 8. November 2026. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Die Funktests am Testaufbau laufen bei SF7 und 1 dBm. Die Alpha-Prüfung vom 12. November 2026 nutzte am Testaufbau die Funkwerte des HanseMesh (SF8, 62,5 kHz, 1 dBm). Der Feldtest läuft im echten Mesh. Bisher läuft er nur direkt zwischen Nachbarn <span class="m field">im Feld beobachtet</span> (Analyzer, 13. November 2026).</span>
+    <span lang="en">Based on MeshCore 1.18.0, nothing of it submitted upstream, publication of the source code is still open. The tests described here ran with the test key, the proof run of 9 November 2026 with the release key generated on 8 November 2026. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 with v1.17.1-fuota1 began on 18 November 2026. Since 25 November 2026, v1.18.0-fuota5 has been the first release. The radio tests on the bench run at SF7 and 1 dBm. The alpha check of 12 November 2026 on the bench used the HanseMesh radio settings (SF8, 62.5 kHz, 1 dBm). The field test runs in the real mesh. So far it runs only directly between neighbours <span class="m field">observed in the field</span> (analyzer, 13 November 2026).</span>
+    <span lang="de">Daten Hamburg: öffentliche Nachbartabellen von map.kiekr.app, Stand 18. Oktober 2026, Werkzeuge <code>fuota/tools/hh_site_data.py</code> und <code>hh_rollout.py</code>.</span>
+    <span lang="en">Hamburg data: public neighbour tables from map.kiekr.app, as of 18 October 2026, tools <code>fuota/tools/hh_site_data.py</code> and <code>hh_rollout.py</code>.</span>
+    <span lang="de">Text und Abbildungen dieser Seite: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (Namensnennung: „MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota“). Ausgenommen ist das Logo: Es steht nicht unter CC BY 4.0.</span>
+    <span lang="en">Text and figures on this page: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (attribution: “MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota”). The logo is excluded: it is not licensed under CC BY 4.0.</span>
+  </footer>
+</div>
+<div class="react" hidden role="toolbar"><button type="button" data-a="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span></span></button><button type="button" data-a="issue"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7l-3 2.5V11h-.5a1 1 0 0 1-1-1z"/></svg><span></span></button></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+<script src="assets/react.js"></script>
+<script src="assets/werkzeug-dfu.js"></script>
+<script src="assets/werkzeug-cli.js"></script>
+<script src="assets/werkzeug.js"></script>
+</body>
+</html>
