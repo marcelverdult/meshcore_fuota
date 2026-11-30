@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kurz beantwortet · MeshCore FUOTA</title>
+<meta name="description" content="MeshCore FUOTA: firmware updates over LoRa for MeshCore repeaters, design for review (DE/EN)">
+<meta property="og:title" content="Kurz beantwortet · MeshCore FUOTA">
+<meta property="og:description" content="Firmware updates over LoRa for MeshCore repeaters, design for review (DE/EN)">
+<meta property="og:image" content="https://meshcore-fuota.de/logo/logo-dark.png">
+<link rel="icon" type="image/png" sizes="16x16" href="logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="logo/favicon-48.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function () {
+  // before the first paint: forward old section links of the single page, then pick the language
+  // (#de / #en, saved choice, else the browser language) so the other language never flashes
+  var moved = window.fuotaMoved = {}, h = location.hash.slice(1);
+  if (moved[h]) { location.replace(moved[h] + "#" + h); return; }
+  var l = (h === "de" || h === "en") ? h : null;
+  if (!l) { try { l = localStorage.getItem("fuota-lang"); } catch (e) {} }
+  if (l !== "de" && l !== "en") l = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.setAttribute("lang", l);
+})();
+</script>
+</head>
+<body class="has-rail" data-title-de="Kurz beantwortet · MeshCore FUOTA" data-title-en="Short answers · MeshCore FUOTA">
+<div class="bar"><div class="bar-in">
+  <a class="mark" href="index.html" aria-label="MeshCore FUOTA"><img src="logo/icon.png" alt="" width="28" height="28"><span>MeshCore <b>FUOTA</b></span></a>
+  <span class="chip-draft"><span lang="de">Entwurf zur Prüfung</span><span lang="en">Draft for review</span></span>
+  <span class="here" aria-hidden="true"></span>
+  <div class="langs" role="group" aria-label="Sprache / language">
+    <button type="button" id="btn-de" data-l="de" aria-pressed="true">DE</button>
+    <button type="button" id="btn-en" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div><div class="progress"></div></div>
+<nav class="rail" aria-hidden="true"></nav>
+<div class="wrap">
+  <nav class="pages" aria-label="Seiten / pages">
+    <ul>
+      <li><a href="index.html"><span lang="de">Überblick</span><span lang="en">Overview</span></a></li>
+      <li><a href="installieren.html"><span lang="de">Installieren</span><span lang="en">Install</span></a></li>
+      <li><a href="kurz.html" aria-current="page"><span lang="de">Kurz beantwortet</span><span lang="en">Short answers</span></a></li>
+      <li><a href="filter.html"><span lang="de">Filter</span><span lang="en">Filters</span></a></li>
+      <li><a href="ablauf.html"><span lang="de">Ablauf</span><span lang="en">How it runs</span></a></li>
+      <li><a href="kosten.html"><span lang="de">Last im Mesh</span><span lang="en">Load on the mesh</span></a></li>
+      <li><a href="nebenslot.html"><span lang="de">Nebenslot</span><span lang="en">Side slot</span></a></li>
+      <li><a href="sicherheit.html"><span lang="de">Sicherheit</span><span lang="en">Safety</span></a></li>
+      <li><a href="funk.html"><span lang="de">Funk</span><span lang="en">On air</span></a></li>
+      <li><a href="flash.html"><span lang="de">Flash</span><span lang="en">Flash</span></a></li>
+      <li><a href="tests.html"><span lang="de">Messungen</span><span lang="en">Measurements</span></a></li>
+      <li><a href="fragen.html"><span lang="de">Fragen</span><span lang="en">Questions</span></a></li>
+    </ul>
+  </nav>
+  <main>
+<header class="hero">
+    <div lang="de">
+      <h1>Kurz beantwortet</h1>
+      <p class="lede">Die Fragen, die uns am häufigsten gestellt werden, mit einer Antwort in 2 oder 3 Sätzen. Unter jeder Antwort führt ein Link zur Stelle mit allen Belegen. Fehlt dir eine Frage, schick uns ein <a href="https://github.com/marcelverdult/meshcore_fuota/issues">Issue</a>.</p>
+    </div>
+    <div lang="en">
+      <h1>Short answers</h1>
+      <p class="lede">The questions we hear most often, each answered in 2 or 3 sentences. Under every answer a link leads to the place with all the evidence. If your question is missing, send us an <a href="https://github.com/marcelverdult/meshcore_fuota/issues">issue</a>.</p>
+    </div>
+  </header>
+
+  <section id="kurz-start">
+    <div lang="de" class="prose"><h2>Das Wichtigste</h2></div>
+    <div lang="en" class="prose"><h2>The essentials</h2></div>
+    <div lang="de" class="faq">
+        <div class="qa"><h3>Wie funktioniert FUOTA?</h3>
+          <p>Ein Repeater bekommt das neue Release per USB oder BLE und wird Seed. Seine Nachbarn holen nur den Unterschied: 10.076 B von 1.17.0 nach 1.17.1 <span class="m meas">gemessen</span>. Jeder installiert selbst und gibt das Update weiter.</p>
+          <p class="more">Mehr: <a href="einfach.html#prinzip">FUOTA einfach erklärt: So funktioniert es</a>.</p></div>
+        <div class="qa"><h3>Was muss ich tun?</h3>
+          <p>Du spielst einmal das Seed-Paket 1.18 per USB oder BLE auf deinen Repeater. Danach richtest du Name, Passwort und die Region deines Mesh ein. Künftige Updates holt er selbst und wendet sie ab Werk nach 7 Tagen an <span class="m code">im Code geprüft</span>.</p>
+          <p class="more">Mehr: <a href="installieren.html#start-schritte">Installieren: Die Schritte</a>.</p></div>
+        <div class="qa"><h3>Wie lange dauert ein Update?</h3>
+          <p>Bis zum ersten Nachbarn dauerte das Holen am Testaufbau 9 bis 13 Stunden <span class="m meas">gemessen</span>. Dazu kommen ab Werk 7 Tage Wartezeit vor dem Installieren <span class="m code">im Code geprüft</span>. Jeder weitere Hop (Sprung von Repeater zu Repeater) kostet rund 2,5 Stunden <span class="m calc">berechnet</span>.</p>
+          <p class="more">Mehr: <a href="einfach.html#dauer">FUOTA einfach erklärt: Wie lange dauert das?</a>, <a href="fragen.html#faq">Fragen: Wie lange dauert ein Update?</a>.</p></div>
+        <div class="qa"><h3>Welche Gefahren gibt es?</h3>
+          <p>Ein Knoten installiert nur, was der Release-Schlüssel signiert hat <span class="m code">im Code geprüft</span>. Startet die neue Firmware 3-mal ohne Bestätigung, läuft wieder die alte <span class="m meas">gemessen</span>. Dass ein Knoten einen manipulierten Patch abweist, ist noch nicht getestet <span class="m open">offen</span>.</p>
+          <p class="more">Mehr: <a href="einfach.html#risiko">FUOTA einfach erklärt: Was schiefgehen kann</a>, <a href="sicherheit.html#warum">Sicherheit: Argumente</a>.</p></div>
+    </div>
+    <div lang="en" class="faq">
+        <div class="qa"><h3>How does FUOTA work?</h3>
+          <p>One repeater gets the new release by USB or BLE and becomes the seed. Its neighbours pull only the difference: 10,076 B from 1.17.0 to 1.17.1 <span class="m meas">measured</span>. Each one installs it itself and passes the update on.</p>
+          <p class="more">More: <a href="einfach.html#principle">FUOTA explained simply: How it works</a>.</p></div>
+        <div class="qa"><h3>What do I have to do?</h3>
+          <p>You install the seed package 1.18 on your repeater once, by USB or BLE. Then you set its name, password and the region of your mesh. It pulls future updates itself and applies them after 7 days from the factory <span class="m code">checked in the code</span>.</p>
+          <p class="more">More: <a href="installieren.html#start-schritte">Install: The steps</a>.</p></div>
+        <div class="qa"><h3>How long does an update take?</h3>
+          <p>Pulling took 9 to 13 hours to the first neighbour on the bench <span class="m meas">measured</span>. On top comes a delay of 7 days from the factory before it installs <span class="m code">checked in the code</span>. Each further hop (jump from repeater to repeater) costs about 2.5 hours <span class="m calc">calculated</span>.</p>
+          <p class="more">More: <a href="einfach.html#duration">FUOTA explained simply: How long does it take?</a>, <a href="fragen.html#faq">Questions: How long does an update take?</a>.</p></div>
+        <div class="qa"><h3>What are the dangers?</h3>
+          <p>A node installs only what the release key has signed <span class="m code">checked in the code</span>. If the new firmware starts 3 times without confirmation, the old one runs again <span class="m meas">measured</span>. That a node rejects a manipulated patch is not tested yet <span class="m open">open</span>.</p>
+          <p class="more">More: <a href="einfach.html#risks">FUOTA explained simply: What can go wrong</a>, <a href="sicherheit.html#warum">Safety: Arguments</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="kurz-grenzen">
+    <div lang="de" class="prose"><h2>Grenzen und Filter</h2></div>
+    <div lang="en" class="prose"><h2>Limits and filters</h2></div>
+    <div lang="de" class="faq">
+        <div class="qa"><h3>Welche Nachteile hat es?</h3>
+          <p>FUOTA läuft nur auf nRF52840-Boards mit SX1262 <span class="m code">im Code geprüft</span>. Es ist bewusst langsam: Jeder Knoten sendet höchstens 0,3 % der Zeit (Airtime) <span class="m code">im Code geprüft</span>. Beim Anwenden ist dein Repeater rund 1 Minute weg <span class="m meas">gemessen</span>.</p>
+          <p class="more">Mehr: <a href="fragen.html#luecken">Fragen: Grenzen, die bleiben</a>, <a href="kosten.html#aufwand">Last im Mesh</a>.</p></div>
+        <div class="qa"><h3>Wie funktionieren die Filter?</h3>
+          <p>Der Kanalfilter hält Gruppenkanäle wie #wetter zurück, der Hop-Filter ganze Nachbar-Repeater. Ab Werk ist nur der Kanalfilter aktiv, mit 5 Kanälen <span class="m code">im Code geprüft</span>. Der Hop-Filter ist ab Werk leer und noch nicht in v1.18.0-fuota5 <span class="m code">im Code geprüft</span>.</p>
+          <p class="more">Mehr: <a href="filter.html">Filter einstellen</a>.</p></div>
+        <div class="qa"><h3>Gibt es FUOTA für ESP32?</h3>
+          <p>FUOTA gibt es heute nur für nRF52840-Boards: Das Image trägt 18, 12 davon sind nur gebaut <span class="m open">offen</span>. Für ESP32 gibt es noch keinen Build <span class="m code">im Code geprüft</span>. Ob und wann er kommt, ist <span class="m open">offen</span>.</p>
+          <p class="more">Mehr: <a href="flash.html">Flash</a>, <a href="fragen.html#luecken">Fragen: Grenzen, die bleiben</a>.</p></div>
+    </div>
+    <div lang="en" class="faq">
+        <div class="qa"><h3>What are the drawbacks?</h3>
+          <p>FUOTA runs only on nRF52840 boards with an SX1262 <span class="m code">checked in the code</span>. It is slow on purpose: every node sends at most 0.3 % airtime <span class="m code">checked in the code</span>. While it applies an update, your repeater is gone for about 1 minute <span class="m meas">measured</span>.</p>
+          <p class="more">More: <a href="fragen.html#luecken">Questions: Limits that stay</a>, <a href="kosten.html#aufwand">Load on the mesh</a>.</p></div>
+        <div class="qa"><h3>How do the filters work?</h3>
+          <p>The channel filter holds back group channels such as #wetter, the hop filter whole neighbour repeaters. From the factory only the channel filter is active, with 5 channels <span class="m code">checked in the code</span>. The hop filter is empty from the factory and not yet in v1.18.0-fuota5 <span class="m code">checked in the code</span>.</p>
+          <p class="more">More: <a href="filter.html">Setting the filters</a>.</p></div>
+        <div class="qa"><h3>Is there FUOTA for ESP32?</h3>
+          <p>Today FUOTA exists only for nRF52840 boards: the image carries 18, 12 of them are only built <span class="m open">open</span>. There is no build for ESP32 yet <span class="m code">checked in the code</span>. Whether and when it comes is <span class="m open">open</span>.</p>
+          <p class="more">More: <a href="flash.html">Flash</a>, <a href="fragen.html#luecken">Questions: Limits that stay</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="kurz-mehr">
+    <div lang="de" class="prose"><h2>Noch gefragt</h2></div>
+    <div lang="en" class="prose"><h2>Also asked</h2></div>
+    <div lang="de" class="faq">
+        <div class="qa"><h3>Was ist der Unterschied zu <code>start ota</code> und der DFU-App?</h3>
+          <p>Mit <code>start ota</code> schaltet ein Repeater auf Bluetooth-Update um, das geht nur in Bluetooth-Reichweite. Währenddessen arbeitet er nicht als Repeater. FUOTA verteilt das Update danach per LoRa, den ersten Repeater spielst du per Bluetooth oder USB auf.</p>
+          <p class="more">Mehr: <a href="einfach.html#your-test">FUOTA einfach erklärt: Installieren in 6 Schritten</a>.</p></div>
+        <div class="qa"><h3>Geht das mit meiner eigenen Firmware?</h3>
+          <p>Ein Patch, der Unterschied zweier Images, passt zu genau einem Quell-Image. Das Manifest, eine signierte Liste, nennt das Ziel-Gerät und die SHA-256 des Quell-Images. Ein Fork mit eigenem Image bekommt darum keinen passenden Patch von seinen Nachbarn.</p>
+          <p class="more">Mehr: <a href="ablauf.html#kurz">Ablauf: Das Prinzip</a>, <a href="fragen.html#luecken">Fragen: Nachzügler</a>.</p></div>
+        <div class="qa"><h3>Kommt das Update an normalen Repeatern vorbei?</h3>
+          <p>Normale Repeater ohne FUOTA reichen Pakete mit festem Weg weiter wie jedes andere Paket. Im ersten Test kamen Datenpakete über 2 normale Repeater hintereinander an <span class="m field">im Feld beobachtet</span>. Ein ganzes Update kam auf diesem Weg noch nicht an.</p>
+          <p class="more">Mehr: <a href="einfach.html#weg">FUOTA einfach erklärt: Auch normale Repeater helfen mit</a>.</p></div>
+        <div class="qa"><h3>Bremst das mein Mesh?</h3>
+          <p>FUOTA-Pakete haben die niedrigste Priorität in der Sendewarteschlange. Jeder Knoten sendet höchstens 0,3 % Airtime <span class="m code">im Code geprüft</span>, und Update-Daten fluten nie.</p>
+          <p class="more">Mehr: <a href="fragen.html#faq">Fragen: Bremst es den normalen Verkehr?</a>, <a href="kosten.html#aufwand">Last im Mesh</a>.</p></div>
+    </div>
+    <div lang="en" class="faq">
+        <div class="qa"><h3>How is this different from <code>start ota</code> and the DFU app?</h3>
+          <p>With <code>start ota</code> a repeater switches to a Bluetooth update, which works only within Bluetooth range. Meanwhile it does not act as a repeater. FUOTA then spreads the update over LoRa, you install the first repeater by Bluetooth or USB.</p>
+          <p class="more">More: <a href="einfach.html#your-test">FUOTA explained simply: Installing in 6 steps</a>.</p></div>
+        <div class="qa"><h3>Does it work with my own firmware?</h3>
+          <p>A patch, the difference of two images, fits exactly one source image. The manifest, a signed list, names the target device and the SHA-256 of that source image. A fork with its own image therefore gets no matching patch from its neighbours.</p>
+          <p class="more">More: <a href="ablauf.html#kurz">How it runs: The principle</a>, <a href="fragen.html#luecken">Questions: Latecomers</a>.</p></div>
+        <div class="qa"><h3>Does the update get past normal repeaters?</h3>
+          <p>Normal repeaters without FUOTA pass on packets with a fixed path like any other packet. In the first test, data packets arrived over 2 normal repeaters in a row <span class="m field">observed in the field</span>. A whole update did not arrive this way yet.</p>
+          <p class="more">More: <a href="einfach.html#path">FUOTA explained simply: Normal repeaters help too</a>.</p></div>
+        <div class="qa"><h3>Does it slow down my mesh?</h3>
+          <p>FUOTA packets have the lowest priority in the send queue. Every node sends at most 0.3 % airtime <span class="m code">checked in the code</span>, and update data never floods.</p>
+          <p class="more">More: <a href="fragen.html#faq">Questions: Does it slow down normal traffic?</a>, <a href="kosten.html#aufwand">Load on the mesh</a>.</p></div>
+    </div>
+  </section>
+  </main>
+  <p class="next"><a href="filter.html"><span lang="de">Weiter: Filter</span><span lang="en">Next: Filters</span> →</a></p>
+  <footer>
+    <span lang="de">Basis MeshCore 1.18.0, nichts davon upstream eingereicht, die Veröffentlichung des Quellcodes ist noch offen. Die hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel vom 8. November 2026. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Die Funktests am Testaufbau laufen bei SF7 und 1 dBm. Die Alpha-Prüfung vom 12. November 2026 nutzte am Testaufbau die Funkwerte des HanseMesh (SF8, 62,5 kHz, 1 dBm). Der Feldtest läuft im echten Mesh. Bisher läuft er nur direkt zwischen Nachbarn <span class="m field">im Feld beobachtet</span> (Analyzer, 13. November 2026).</span>
+    <span lang="en">Based on MeshCore 1.18.0, nothing of it submitted upstream, publication of the source code is still open. The tests described here ran with the test key, the proof run of 9 November 2026 with the release key generated on 8 November 2026. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 with v1.17.1-fuota1 began on 18 November 2026. Since 25 November 2026, v1.18.0-fuota5 has been the first release. The radio tests on the bench run at SF7 and 1 dBm. The alpha check of 12 November 2026 on the bench used the HanseMesh radio settings (SF8, 62.5 kHz, 1 dBm). The field test runs in the real mesh. So far it runs only directly between neighbours <span class="m field">observed in the field</span> (analyzer, 13 November 2026).</span>
+    <span lang="de">Daten Hamburg: öffentliche Nachbartabellen von map.kiekr.app, Stand 18. Oktober 2026, Werkzeuge <code>fuota/tools/hh_site_data.py</code> und <code>hh_rollout.py</code>.</span>
+    <span lang="en">Hamburg data: public neighbour tables from map.kiekr.app, as of 18 October 2026, tools <code>fuota/tools/hh_site_data.py</code> and <code>hh_rollout.py</code>.</span>
+    <span lang="de">Text und Abbildungen dieser Seite: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (Namensnennung: „MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota“). Ausgenommen ist das Logo: Es steht nicht unter CC BY 4.0.</span>
+    <span lang="en">Text and figures on this page: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (attribution: “MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota”). The logo is excluded: it is not licensed under CC BY 4.0.</span>
+  </footer>
+</div>
+<div class="react" hidden role="toolbar"><button type="button" data-a="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span></span></button><button type="button" data-a="issue"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7l-3 2.5V11h-.5a1 1 0 0 1-1-1z"/></svg><span></span></button></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+<script src="assets/react.js"></script>
+</body>
+</html>
