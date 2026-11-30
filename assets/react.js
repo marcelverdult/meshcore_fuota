@@ -2,7 +2,7 @@
   // Select text, then copy it as a quote with a link that highlights exactly that text (#:~:text=),
   // or open a prefilled GitHub issue. Feedback goes in issues, see README.
   var COPY = {"en": {"copy": "Copy with link", "issue": "Open GitHub issue", "toast": "Quote and link copied", "title": "Feedback on {section}", "body": "> {quote}\n\n[Read this passage on the page]({link})\n\n---\n\n(Write your comment here and delete this line.)\n", "hint": "Select any text to copy it with a link or open an issue."}, "de": {"copy": "Mit Link kopieren", "issue": "GitHub-Issue öffnen", "toast": "Zitat und Link kopiert", "title": "Rückmeldung zu {section}", "body": "> {quote}\n\n[Diese Stelle auf der Seite lesen]({link})\n\n---\n\n(Kommentar hier eintragen und diese Zeile löschen.)\n", "hint": "Text markieren, um ihn mit Link zu kopieren oder ein Issue zu eröffnen."}};
-  var BASE = "https://marcelverdult.github.io/meshcore_fuota/" + (location.pathname.split("/").pop() || "").replace(/^index\.html$/, ""), REPO = "https://github.com/marcelverdult/meshcore_fuota/issues/new";
+  var BASE = "https://meshcore-fuota.de/" + (location.pathname.split("/").pop() || "").replace(/^index\.html$/, ""), REPO = "https://github.com/marcelverdult/meshcore_fuota/issues/new";
   var pop = document.querySelector(".react"), toast = document.querySelector(".toast"), wrap = document.querySelector(".wrap");
   var cur = null;
   function lang() { return document.documentElement.getAttribute("data-lang") || "de"; }

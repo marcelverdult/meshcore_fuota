@@ -9,7 +9,7 @@
 
 **Deutsch:** Firmware-Updates über LoRa für MeshCore-Repeater. Dieses Repository enthält vorerst die Beschreibung
 des Entwurfs zur Prüfung und die Anleitung zum Installieren, auf Deutsch und Englisch:
-**https://marcelverdult.github.io/meshcore_fuota/**
+**https://meshcore-fuota.de/**
 
 Stand: Basis MeshCore 1.18.0, im Testaufbau gemessen mit FakeTecs (nRF52840, S140 6.1.1), einem
 SenseCAP P1 (S140 7.3.0) und einem RAK4631. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Neue Knoten
@@ -21,7 +21,7 @@ Die Veröffentlichung des Quellcodes ist noch offen. Wir suchen Denkfehler: Schi
 
 **English:** Firmware updates over LoRa for MeshCore repeaters. For now this repository holds the description of the
 design for review and the install guide, in German and English:
-**https://marcelverdult.github.io/meshcore_fuota/**
+**https://meshcore-fuota.de/**
 
 Status: based on MeshCore 1.18.0, measured on the bench with FakeTecs (nRF52840, S140 6.1.1), one
 SenseCAP P1 (S140 7.3.0) and one RAK4631. Since 25 November 2026, v1.18.0-fuota5 has been the first release. New nodes
