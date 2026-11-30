@@ -239,8 +239,13 @@
         <div class="qa"><h3>Was filtert FUOTA, und nach Key oder Hash?</h3>
           <p>Paket- und Channel-Filter. Channels werden nach dem Key geprüft, nicht nur nach dem kurzen Hash. Ein anderer Channel mit gleichem Hash wird deshalb nicht fälschlich gefiltert. Die Standardwerte stehen auf der <a href="funk.html#filter">Funk-Seite unter Filter</a>.</p>
         </div>
-        <div class="qa"><h3>Warum ist FUOTA nicht Open Source?</h3>
-          <p>Wenn jeder eine eigene Variante mit eigenem Key ins Mesh bringt, laufen bald viele inkompatible Versionen durchs Netz und verstopfen es. Releases und Doku sind öffentlich.</p>
+        <div class="qa" id="open-source"><h3>Warum ist FUOTA nicht Open Source?</h3>
+          <p>Der Quellcode bleibt geschlossen, damit nicht viele Varianten ins Mesh senden. Releases und Doku sind öffentlich, jeder kann sie prüfen.</p>
+          <ul>
+            <li>Das Airtime-Budget von 0,3 % ist im Release-Build fest begrenzt <span class="m code">im Code geprüft</span>. Im Testaufbau galten 10 %. Das würde im dichtesten Zehntel von Hamburg 60 % des Kanals füllen <span class="m calc">berechnet</span>. Mit offenem Code kann jeder ein anderes Airtime-Budget bauen.</li>
+            <li>Jede Variante braucht eine eigene Kampagne. Schon ein kleines Release braucht in Hamburg 1.400 bis 1.800 Datenpakete <span class="m calc">berechnet</span>. Ein Knoten mit selbst gebautem Image bekommt keinen Patch von seinen Nachbarn. Die Datenpakete vervielfachen sich mit der Zahl der Varianten, wie bei den <a href="kosten.html#kosten">Board-Modellen</a>.</li>
+            <li>Heute installiert ein Knoten nur, was der Release-Schlüssel signiert hat. Mit offenem Code bringt jede Variante einen eigenen Schlüssel mit. Unsere Knoten verwerfen sein Angebot nach 17,8 ms <span class="m meas">gemessen</span>. Die Sendezeit auf dem Kanal ist da schon verbraucht.</li>
+          </ul>
         </div>
     </div>
     <div lang="en" class="prose">
@@ -276,8 +281,13 @@
         <div class="qa"><h3>What does FUOTA filter, and by key or by hash?</h3>
           <p>Packet and channel filters. Channels are checked by their key, not only by the short hash. Another channel with the same hash is therefore not filtered by mistake. The defaults are on the <a href="funk.html#filter">radio page under Filter</a>.</p>
         </div>
-        <div class="qa"><h3>Why is FUOTA not open source?</h3>
-          <p>If everyone brings their own variant with their own key into the mesh, soon many incompatible versions run through the network and clog it. Releases and documentation are public.</p>
+        <div class="qa" id="open-source-en"><h3>Why is FUOTA not open source?</h3>
+          <p>The source code stays closed so that not many variants transmit into the mesh. Releases and documentation are public, so anyone can check them.</p>
+          <ul>
+            <li>The 0.3 % airtime budget is a hard limit in the release build <span class="m code">checked in the code</span>. The bench ran at 10 %. That would fill 60 % of the channel in the densest tenth of Hamburg <span class="m calc">calculated</span>. With open code, anyone can build another budget.</li>
+            <li>Every variant needs its own campaign. Even a small release takes 1,400 to 1,800 data packets in Hamburg <span class="m calc">calculated</span>. A node with a self-built image gets no patch from its neighbours. The data packets multiply with the number of variants, as with <a href="kosten.html#kosten">board models</a>.</li>
+            <li>Today a node installs only what the release key signed. With open code, every variant brings its own key. Our nodes reject its offer after 17.8 ms <span class="m meas">measured</span>. The airtime on the channel is already spent by then.</li>
+          </ul>
         </div>
     </div>
   </section>
@@ -538,7 +548,7 @@
         <li>Reichen die Statusmeldungen E1 bis E7, um einen Rückfall im Feld zu erkennen, und belasten sie das Mesh?</li>
         <li>Wie kommen Nachzügler zu ihrem Update? Mit Patches ab mehreren Vorversionen? Mit einem ganzen Image? Über Nachbarn, die fremde Kampagnen in einem Fenster weitergeben?</li>
       </ol>
-      <p>Die Veröffentlichung des Quellcodes des Proof of Concept ist noch offen. Er umfasst Firmware-Teil, Stage-0, Werkzeuge und Messprotokolle. Dateinamen auf dieser Website beziehen sich darauf.
+      <p>Der Quellcode des Proof of Concept bleibt geschlossen. Er umfasst Firmware-Teil, Stage-0, Werkzeuge und Messprotokolle. Dateinamen auf dieser Website beziehen sich darauf.
         Zeilenangaben zu MeshCore gelten für den öffentlichen Stand 1.18.0.
         Schick deine Rückmeldung als <a href="https://github.com/marcelverdult/meshcore_fuota/issues">Issue</a> in diesem Repository.</p>
     </div>
@@ -556,15 +566,15 @@
         <li>Do the status messages E1 to E7 suffice to spot a revert in the field, and do they load the mesh?</li>
         <li>How do stragglers get their update? With patches from several older versions? With a full image? Through neighbours that pass on campaigns not meant for them in a window?</li>
       </ol>
-      <p>Publication of the source code of the proof of concept is still open. It covers the firmware part, Stage-0, tools and measurement logs. File names on this website refer to it.
+      <p>The source code of the proof of concept stays closed. It covers the firmware part, Stage-0, tools and measurement logs. File names on this website refer to it.
         Line references to MeshCore refer to the public release 1.18.0.
         Send your feedback as an <a href="https://github.com/marcelverdult/meshcore_fuota/issues">issue</a> in this repository.</p>
     </div>
   </section>
   </main>
   <footer>
-    <span lang="de">Basis MeshCore 1.18.0, nichts davon upstream eingereicht, die Veröffentlichung des Quellcodes ist noch offen. Die hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel vom 8. November 2026. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Die Funktests am Testaufbau laufen bei SF7 und 1 dBm. Die Alpha-Prüfung vom 12. November 2026 nutzte am Testaufbau die Funkwerte des HanseMesh (SF8, 62,5 kHz, 1 dBm). Der Feldtest läuft im echten Mesh. Bisher läuft er nur direkt zwischen Nachbarn <span class="m field">im Feld beobachtet</span> (Analyzer, 13. November 2026).</span>
-    <span lang="en">Based on MeshCore 1.18.0, nothing of it submitted upstream, publication of the source code is still open. The tests described here ran with the test key, the proof run of 9 November 2026 with the release key generated on 8 November 2026. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 with v1.17.1-fuota1 began on 18 November 2026. Since 25 November 2026, v1.18.0-fuota5 has been the first release. The radio tests on the bench run at SF7 and 1 dBm. The alpha check of 12 November 2026 on the bench used the HanseMesh radio settings (SF8, 62.5 kHz, 1 dBm). The field test runs in the real mesh. So far it runs only directly between neighbours <span class="m field">observed in the field</span> (analyzer, 13 November 2026).</span>
+    <span lang="de">Basis MeshCore 1.18.0, nichts davon upstream eingereicht. Der Quellcode bleibt geschlossen, die Gründe stehen unter <a href="fragen.html#open-source">Warum ist FUOTA nicht Open Source?</a> Die hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel vom 8. November 2026. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Die Funktests am Testaufbau laufen bei SF7 und 1 dBm. Die Alpha-Prüfung vom 12. November 2026 nutzte am Testaufbau die Funkwerte des HanseMesh (SF8, 62,5 kHz, 1 dBm). Der Feldtest läuft im echten Mesh. Bisher läuft er nur direkt zwischen Nachbarn <span class="m field">im Feld beobachtet</span> (Analyzer, 13. November 2026).</span>
+    <span lang="en">Based on MeshCore 1.18.0, nothing of it submitted upstream. The source code stays closed, the reasons are under <a href="fragen.html#open-source-en">Why is FUOTA not open source?</a> The tests described here ran with the test key, the proof run of 9 November 2026 with the release key generated on 8 November 2026. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 with v1.17.1-fuota1 began on 18 November 2026. Since 25 November 2026, v1.18.0-fuota5 has been the first release. The radio tests on the bench run at SF7 and 1 dBm. The alpha check of 12 November 2026 on the bench used the HanseMesh radio settings (SF8, 62.5 kHz, 1 dBm). The field test runs in the real mesh. So far it runs only directly between neighbours <span class="m field">observed in the field</span> (analyzer, 13 November 2026).</span>
     <span lang="de">Daten Hamburg: öffentliche Nachbartabellen von map.kiekr.app, Stand 18. Oktober 2026, Werkzeuge <code>fuota/tools/hh_site_data.py</code> und <code>hh_rollout.py</code>.</span>
     <span lang="en">Hamburg data: public neighbour tables from map.kiekr.app, as of 18 October 2026, tools <code>fuota/tools/hh_site_data.py</code> and <code>hh_rollout.py</code>.</span>
     <span lang="de">Text und Abbildungen dieser Seite: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (Namensnennung: „MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota“). Ausgenommen ist das Logo: Es steht nicht unter CC BY 4.0.</span>

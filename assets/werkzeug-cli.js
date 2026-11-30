@@ -51,6 +51,8 @@
 
   var MAX_LINE = 158;            // main.cpp:25 command[160], fuota_cli_line.h: voller Puffer
   var NAME_MAX_BYTES = 31;       // CommonCLI.h:30 node_name[32]
+  var ADVERT_NAME_BYTES = 31;    // MeshCore.h:12 MAX_ADVERT_DATA_SIZE 32 minus 1 Byte Kopf (AdvertDataHelpers.cpp:5-23)
+  var ADVERT_NAME_BYTES_WITH_LOCATION = 23;   // dazu 8 Byte Standort (lat, lon je 4 Byte)
   var REPLY_PREFIX = '  -> ';    // main.cpp:167
 
   // ---- Zahlen: gleiche Regeln wie FuotaStrict.h (Zeile 25-90) ----------------------------------------------------
@@ -124,13 +126,30 @@
     if (v === null || (v !== 0 && v < 24)) return fail('0 (aus) oder 24 bis 255 Stunden.', '0 (off) or 24 to 255 hours.');
     return good(String(v));
   }
-  function printableAscii(s) { for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c < 0x20 || c > 0x7e) return false; } return true; }
-  function nodeName(raw) {   // CommonCLI.cpp:27-33 isValidName, CommonCLI.cpp:624
+  // Bytes nach UTF-8 (Umlaut 2, Emoji 4): die Firmware zaehlt Bytes (node_name[32]), nicht Zeichen
+  function utf8Length(s) { return new TextEncoder().encode(s).length; }
+  // So viel vom Namen passt in den Advert (AdvertDataHelpers.cpp:21, validUtf8PrefixLength): ganze Zeichen, nie mitten im UTF-8
+  // Kartenwert fuer das Feld lat/lon: auf 5 Nachkommastellen (etwa 1 m) gerundet, ohne Endnullen, in den Wertebereich
+  // geklemmt (die Karte kann eine Laenge ausserhalb von -180..180 liefern, wenn man sie ueber die Datumsgrenze schiebt).
+  function coordText(v, limit) {
+    if (typeof v !== 'number' || !isFinite(v)) return '';
+    var x = Math.max(-limit, Math.min(limit, v));
+    var t = x.toFixed(5).replace(/0+$/, '').replace(/\.$/, '');
+    return t === '-0' ? '0' : t;
+  }
+
+  function advertName(name, hasLocation) {
+    var limit = hasLocation ? ADVERT_NAME_BYTES_WITH_LOCATION : ADVERT_NAME_BYTES, out = '', used = 0;
+    for (var ch of name) { var n = utf8Length(ch); if (used + n > limit) break; out += ch; used += n; }
+    return out;
+  }
+  function hasControl(s) { for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c < 0x20 || c === 0x7f) return true; } return false; }
+  function nodeName(raw) {   // CommonCLI.cpp:27-33 isValidName, CommonCLI.cpp:624; main.cpp:139-142 nimmt jedes Byte an
     var s = String(raw === undefined || raw === null ? '' : raw);
     if (!s.length) return fail('Der Name fehlt.', 'The name is missing.');
-    if (!printableAscii(s)) return fail('Nur druckbare ASCII-Zeichen (Umlaute und Emojis sind nicht geprüft).', 'Printable ASCII only (umlauts and emoji are not checked).');
+    if (hasControl(s)) return fail('Keine Steuerzeichen im Namen.', 'No control characters in the name.');
     if (/[\[\]\\:,?*]/.test(s)) return fail('Nicht erlaubt sind [ ] \\ : , ? *', 'Not allowed: [ ] \\ : , ? *');
-    if (s.length > NAME_MAX_BYTES) return fail('Höchstens 31 Zeichen.', 'At most 31 characters.');
+    if (utf8Length(s) > NAME_MAX_BYTES) return fail('Zu lang: höchstens 31 Byte. Umlaute zählen 2 Byte.', 'Too long: at most 31 bytes. Umlauts count 2 bytes.');
     return good(s);
   }
   var HOP_TYPES = ['req', 'response', 'txt', 'ack', 'advert', 'grptxt', 'grpdata', 'anonreq', 'path', 'trace', 'multipart', 'control', null, null, 'fuota', 'raw'];   // RoutingPolicy.h:106-110
@@ -188,8 +207,8 @@
   // src: Quelle; de/en: Bedeutung; danger: Hinweis (oder ''); reply: erwartete Antwort bei Erfolg (set).
   var OKRE = /^OK/;
   var COMMANDS = [
-    { key: 'name', set: 'set name', get: 'get name', validate: nodeName, range: '1..31 Zeichen, nicht [ ] \\ : , ? *', src: 'CommonCLI.cpp:27-33, :624-631; CommonCLI.h:30',
-      de: 'Name des Repeaters im Netz; FUOTA-Geräte heißen "FUOTA <Spitzname> <Version>".', en: 'Name of the repeater in the network; FUOTA devices are called "FUOTA <nickname> <version>".', danger: '', reply: OKRE },
+    { key: 'name', set: 'set name', get: 'get name', validate: nodeName, range: '1..31 Byte (UTF-8), nicht [ ] \\ : , ? *', src: 'CommonCLI.cpp:27-33, :624-631; CommonCLI.h:30',
+      de: 'Name des Repeaters im Netz, frei wählbar bis 31 Byte.', en: 'Name of the repeater in the network, free to choose up to 31 bytes.', danger: '', reply: OKRE },
     { key: 'lat', set: 'set lat', get: 'get lat', validate: decimalIn(-90, 90, 'Breite -90 bis 90 Grad, Punkt als Trenner.', 'Latitude -90 to 90 degrees, point as separator.'), range: '-90..90, [+-]Ziffern[.Ziffern]', src: 'CommonCLI.cpp:645-657, FuotaDefaults.h:70-75, FuotaStrict.h:62-76',
       de: 'Breitengrad des Standorts, der im Advert steht.', en: 'Latitude of the site that goes into the advert.', danger: '', reply: OKRE },
     { key: 'lon', set: 'set lon', get: 'get lon', validate: decimalIn(-180, 180, 'Länge -180 bis 180 Grad, Punkt als Trenner.', 'Longitude -180 to 180 degrees, point as separator.'), range: '-180..180', src: 'CommonCLI.cpp:658-670, FuotaDefaults.h:73-75',
@@ -282,17 +301,6 @@
     return null;
   }
 
-  // ---- Name: FUOTA <Spitzname> <Version> -----------------------------------------------------------------------------
-  function maxNickLength(version) { return NAME_MAX_BYTES - ('FUOTA ' + version + ' ').length; }
-  function buildName(nick, version) {
-    var n = trim(nick), v = trim(version);
-    if (!n || /\s/.test(n)) return fail('Der Spitzname ist ein Wort ohne Leerzeichen.', 'The nickname is one word without blanks.');
-    if (!/^[0-9A-Za-z._+-]+$/.test(v)) return fail('Die Version besteht aus Ziffern, Buchstaben und . _ + -', 'The version has digits, letters and . _ + -');
-    var name = 'FUOTA ' + n + ' ' + v, r = nodeName(name);
-    if (!r.ok) return r.error.de.indexOf('31') >= 0 ? fail('Zu lang: mit dieser Version höchstens ' + maxNickLength(v) + ' Zeichen Spitzname.', 'Too long: with this version the nickname has at most ' + maxNickLength(v) + ' characters.') : r;
-    return good(name);
-  }
-
   // ---- Antworten -------------------------------------------------------------------------------------------------
   var ERRRE = /^(Err|ERR|Error|ERROR)\b|^unknown config|^Unknown command|^\?\?:/;
   function parseReply(lines) {   // lines: Zeilen seit dem Senden; liefert {found, text, noise}
@@ -308,6 +316,34 @@
   function getValue(text) { return text !== null && text.indexOf('> ') === 0 ? text.slice(2) : null; }
 
   function now() { return Date.now(); }
+
+  // Zeilenpuffer fuer einen Transport (Browser-Adapter und Tests): push(text) legt Bytes ab, readLines(ms) wartet auf das
+  // erste Byte und dann auf eine Sendepause von quietMs. Es gibt nur einen Wartenden; jeder Timer wird beim Wecken
+  // abgebrochen, sonst weckt ein alter Timer ein spaeteres Warten zu frueh (Fehler "timeout" nach set name, 30.11.).
+  function createLineBuffer(opts) {
+    opts = opts || {};
+    var quietMs = opts.quietMs === undefined ? 100 : opts.quietMs;
+    var setT = opts.setTimeout || setTimeout, clearT = opts.clearTimeout || clearTimeout;
+    var text = '', waiter = null;
+    function release(w) { if (waiter !== w) return; waiter = null; clearT(w.timer); w.done(); }
+    function wake() { if (waiter) release(waiter); }
+    function wait(ms) {
+      return new Promise(function (done) {
+        var w = { done: done, timer: null };
+        waiter = w;
+        w.timer = setT(function () { release(w); }, ms);
+      });
+    }
+    return {
+      push: function (t) { text += t; wake(); },
+      readLines: async function (ms) {
+        if (!text) { if (ms <= 0) return []; await wait(ms); if (!text) return []; }
+        for (;;) { var before = text.length; await wait(quietMs); if (text.length === before) break; }
+        var lines = text.split(/\r\n|\r|\n/).filter(function (l) { return l !== ''; }); text = '';
+        return lines;
+      }
+    };
+  }
   // Sitzung auf einem Transport: genau ein Befehl nach dem anderen, Antwort mit Zeitgrenze
   function createSession(transport, opts) {
     opts = opts || {};
@@ -359,7 +395,7 @@
   }
 
   // ---- Konfig-Sequenz ------------------------------------------------------------------------------------------------
-  // settings: { name: 'text' | {nick, version}, lat, lon, radio: {freq,bw,sf,cr}, tx, repeat, 'flood.max', 'flood.max.advert',
+  // settings: { name: 'text', lat, lon, radio: {freq,bw,sf,cr}, tx, repeat, 'flood.max', 'flood.max.advert',
   //   'flood.max.unscoped', floodMaxType: ['grpdata 4', ...], 'flood.advert.interval', filter: 'on'|'off',
   //   channels: [{name, hops}] (hops 0 oder fehlt = verwerfen), channelsReplace: true (Werksliste erst loeschen),
   //   hops: ['hex', ...], 'fuota.auto', 'fuota.relay', 'advert.interval' }
@@ -371,17 +407,16 @@
       if (!b.ok) errors.push({ key: key, error: b.error }); else steps.push({ key: key, line: b.line, value: b.value, label: label || key });
     }
     var has = function (k) { return s[k] !== undefined && s[k] !== null && s[k] !== ''; };
-    if (has('name')) {
-      if (typeof s.name === 'object') { var n = buildName(s.name.nick, s.name.version); if (!n.ok) errors.push({ key: 'name', error: n.error }); else add('name', n.value); }
-      else add('name', s.name);
-    }
+    if (has('name')) add('name', s.name);
     ['lat', 'lon'].forEach(function (k) { if (has(k)) add(k, s[k]); });
     if (s.radio) add('radio', s.radio);
     ['tx', 'repeat', 'flood.max', 'flood.max.advert', 'flood.max.unscoped', 'flood.advert.interval'].forEach(function (k) { if (has(k)) add(k, s[k]); });
     (s.floodMaxType || []).forEach(function (v) { add('flood.max.type', v); });
     if (has('filter')) add('filter', s.filter);
     if (s.channelsReplace) FACTORY_CHANNELS.forEach(function (c) { add('filter.channel.del', c[0]); });
+    (s.channelsDel || []).forEach(function (n) { add('filter.channel.del', n); });   // Loeschen vor Anlegen: so passt die Liste (8 Eintraege)
     (s.channels || []).forEach(function (c) { add('filter.channel.add', c.name + (c.hops ? ' hops ' + c.hops : '')); });
+    (s.hopsDel || []).forEach(function (h) { add('filter.hop.del', h); });
     (s.hops || []).forEach(function (h) { add('filter.hop.add', h); });
     ['fuota.auto', 'fuota.relay'].forEach(function (k) { if (has(k)) add(k, s[k]); });
     if (has('advert.interval')) add('advert.interval', s['advert.interval'], 'advert.interval (zuletzt)');
@@ -416,6 +451,77 @@
     });
     return seq;
   }
+  // ---- Filterlisten (Kanalfilter, Hop-Filter): lesen, vergleichen, Aenderung als del/add planen ----------------------------
+  // Antwortform (nur im Code gelesen, am Geraet noch nicht gesehen: siehe Bericht):
+  //   Kanal: "<Seite>/<Seiten>\n<n> #name <hash> drop|hops<N> <Treffer>/<verworfen>" (ChannelFilter.h:412-460), leer "filter list empty",
+  //          beschaedigt "filter off, file damaged (<grund>)"
+  //   Hop:   "<Seite>/<Seiten> on|off\n<n> <6 Hex> 1B:<a> 2B:<b> 3B:<c>" (HopFilter.h:370-430), leer "hop list empty",
+  //          beschaedigt "hop filter off, file damaged (<grund>)"
+  var LIST_KINDS = {
+    channel: { list: 'filter channel list', head: /^(\d+)\/(\d+)$/, line: /^\d+ (#\S+) [0-9a-f]{2} (drop|hops([0-9]+)) ([0-9]+)\/([0-9]+)$/, empty: /^filter list empty$/, damaged: /^filter off, file damaged \(([^)]*)\)$/ },
+    hop: { list: 'filter hop list', head: /^(\d+)\/(\d+) (on|off)$/, line: /^\d+ ([0-9a-f]{6}) 1B:([0-9]+) 2B:([0-9]+) 3B:([0-9]+)$/, empty: /^hop list empty$/, damaged: /^hop filter off, file damaged \(([^)]*)\)$/ }
+  };
+  // Eine Antwortseite lesen: {state: 'ok'|'empty'|'damaged'|'unknown', page, pages, switchOn (nur Hop), entries, reason}
+  function parseFilterList(kind, text) {
+    var k = LIST_KINDS[kind], t = trim(text), r;
+    if (k.empty.test(t)) return { state: 'empty', page: 1, pages: 1, entries: [] };
+    if ((r = k.damaged.exec(t))) return { state: 'damaged', entries: [], reason: r[1] };
+    var lines = t.split('\n'), h = k.head.exec(lines[0]);
+    if (!h) return { state: 'unknown', entries: [], raw: t };
+    var out = { state: 'ok', page: Number(h[1]), pages: Number(h[2]), switchOn: h[3] === undefined ? undefined : h[3] === 'on', entries: [] };
+    for (var i = 1; i < lines.length; i++) {
+      var m = k.line.exec(lines[i]);
+      if (!m) return { state: 'unknown', entries: [], raw: t };
+      out.entries.push(kind === 'channel' ? { name: m[1], hops: m[3] === undefined ? 0 : Number(m[3]), hits: Number(m[4]), dropped: Number(m[5]) }
+        : { prefix: m[1], dropped: [Number(m[2]), Number(m[3]), Number(m[4])] });
+    }
+    return out;
+  }
+  // Alle Seiten lesen und zusammenfuegen; bei einem Fehler oder einer Zeitueberschreitung {state:'error', kind, text}
+  function readFilterList(session, kind) {
+    var k = LIST_KINDS[kind], all = [], first = null;
+    function page(n) {
+      return session.exchange(n === 1 ? k.list : k.list + ' ' + n).then(function (r) {
+        if (r.kind !== 'reply') return { state: 'error', kind: r.kind, text: r.text, entries: [] };
+        var p = parseFilterList(kind, r.text);
+        if (p.state !== 'ok') return p;
+        if (first === null) first = p;
+        all = all.concat(p.entries);
+        return p.page < p.pages && n < 8 ? page(n + 1) : { state: 'ok', pages: p.pages, switchOn: first.switchOn, entries: all };
+      });
+    }
+    return page(1);
+  }
+  function hopPrefix(raw) { var t = trim(raw).toLowerCase(); return /^[0-9a-f]{6,64}$/.test(t) && t.length % 2 === 0 ? t.slice(0, 6) : null; }   // Filter nutzt die ersten 3 Bytes
+  // Unterschied Ist (Geraet) zu Soll (Tabelle): ein geaenderter Kanal wird geloescht und neu angelegt (kein Aendern-Befehl,
+  // ChannelFilter.h:350-404); Loeschen kommt vor Anlegen
+  function diffChannels(current, desired) {
+    var cur = {}, want = {}, del = [], add = [];
+    current.forEach(function (e) { cur[e.name] = e; });
+    desired.forEach(function (e) { want[e.name] = e; });
+    current.forEach(function (e) { if (!want[e.name] || want[e.name].hops !== e.hops) del.push(e.name); });
+    desired.forEach(function (e) { if (!cur[e.name] || cur[e.name].hops !== e.hops) add.push({ name: e.name, hops: e.hops }); });
+    return { del: del, add: add };
+  }
+  function diffHops(current, desired) {   // Praefixe (6 Hex)
+    var del = current.filter(function (p) { return desired.indexOf(p) < 0; });
+    var add = desired.filter(function (p) { return current.indexOf(p) < 0; });
+    return { del: del, add: add };
+  }
+  // Nach dem Schreiben: stimmt die gelesene Liste mit dem Soll ueberein (Reihenfolge egal)? {ok, missing:[], extra:[], wrong:[]}
+  function compareChannels(read, desired) {
+    var got = {}, missing = [], extra = [], wrong = [];
+    read.forEach(function (e) { got[e.name] = e; });
+    desired.forEach(function (e) { if (!got[e.name]) missing.push(e.name); else if (got[e.name].hops !== e.hops) wrong.push({ name: e.name, got: got[e.name].hops, want: e.hops }); });
+    var want = {}; desired.forEach(function (e) { want[e.name] = 1; });
+    read.forEach(function (e) { if (!want[e.name]) extra.push(e.name); });
+    return { ok: !missing.length && !extra.length && !wrong.length, missing: missing, extra: extra, wrong: wrong };
+  }
+  function compareHops(read, desired) {
+    var missing = desired.filter(function (p) { return read.indexOf(p) < 0; }), extra = read.filter(function (p) { return desired.indexOf(p) < 0; });
+    return { ok: !missing.length && !extra.length, missing: missing, extra: extra };
+  }
+
   // Ist-Zustand: alle get-Befehle nacheinander
   function readState(session) {
     var keys = ['ver', 'board', 'name', 'lat', 'lon', 'radio', 'tx', 'repeat', 'advert.interval', 'flood.advert.interval', 'flood.max',
@@ -431,10 +537,11 @@
   }
 
   return {
-    MAX_LINE: MAX_LINE, NAME_MAX_BYTES: NAME_MAX_BYTES, REPLY_PREFIX: REPLY_PREFIX,
+    MAX_LINE: MAX_LINE, NAME_MAX_BYTES: NAME_MAX_BYTES, ADVERT_NAME_BYTES: ADVERT_NAME_BYTES, ADVERT_NAME_BYTES_WITH_LOCATION: ADVERT_NAME_BYTES_WITH_LOCATION, REPLY_PREFIX: REPLY_PREFIX,
     COMMANDS: COMMANDS, READS: READS, EXCLUDED: EXCLUDED, FUOTA_SUB: FUOTA_SUB, FACTORY_CHANNELS: FACTORY_CHANNELS, HOP_TYPES: HOP_TYPES,
-    validate: validate, buildLine: buildLine, getLine: getLine, buildName: buildName, maxNickLength: maxNickLength,
-    parseReply: parseReply, getValue: getValue, createSession: createSession, planConfig: planConfig, applyConfig: applyConfig, readState: readState,
+    validate: validate, buildLine: buildLine, getLine: getLine, utf8Length: utf8Length, advertName: advertName, coordText: coordText,
+    parseFilterList: parseFilterList, readFilterList: readFilterList, hopPrefix: hopPrefix, diffChannels: diffChannels, diffHops: diffHops, compareChannels: compareChannels, compareHops: compareHops,
+    parseReply: parseReply, getValue: getValue, createSession: createSession, createLineBuffer: createLineBuffer, planConfig: planConfig, applyConfig: applyConfig, readState: readState,
     _parse: { int: parseInt_, decimal: parseDecimal, onOff: parseOnOff }
   };
 });

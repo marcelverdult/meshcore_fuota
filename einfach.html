@@ -463,10 +463,10 @@ footer p{margin:6px 0}
             <a href="installieren.html#alpha-ota">Mehr dazu</a></p></div>
       </div></li>
     <li><h3>Einrichten</h3>
-      <div class="callout"><b>Per Bluetooth aufgespielt?</b> Dann läuft dein Repeater schon eingerichtet. Funkwerte und Region blieben nach dem Update gleich (gemessen). Du änderst nur noch den Namen: <code>set name FUOTA &lt;Spitzname&gt; &lt;Release&gt;</code>. Schick den Befehl so an den Repeater, wie du es sonst auch tust. Die anderen Befehle in diesem Schritt brauchst du dann nicht.</div>
+      <div class="callout"><b>Per Bluetooth aufgespielt?</b> Dann läuft dein Repeater schon eingerichtet. Funkwerte und Region blieben nach dem Update gleich (gemessen). Den Namen änderst du bei Bedarf mit <code>set name &lt;Name&gt;</code>. Schick den Befehl so an den Repeater, wie du es sonst auch tust. Die anderen Befehle in diesem Schritt brauchst du dann nicht.</div>
       <p>Hat dein Repeater noch keine Einstellungen (zum Beispiel direkt nach dem Aufspielen per USB), richte ihn so ein. Öffne die USB-Konsole. Das ist ein Textfenster, in dem du dem Repeater Befehle schickst. Wie du sie öffnest, steht auf der <a href="installieren.html">Installationsseite</a>. Tippe diese Befehle. Ersetze die Teile in spitzen Klammern.</p>
       <div class="cmd"><button class="copy" type="button">Kopieren</button>password <span class="c">&lt;neues Passwort&gt;</span>
-set name FUOTA <span class="c">&lt;Spitzname&gt; &lt;Release&gt;</span>
+set name <span class="c">&lt;Name&gt;</span>
 region default hansemesh
 set advert.interval 240
 set flood.advert.interval 0
@@ -474,7 +474,7 @@ set lat <span class="c">&lt;Breite&gt;</span>
 set lon <span class="c">&lt;Länge&gt;</span></div>
       <ul>
         <li>Passwort: Dieses Passwort legst du neu fest. Höchstens 15 Zeichen. <code>password</code> und ein leeres Passwort gehen nicht.</li>
-        <li>Name: <code>FUOTA</code>, dein Spitzname und die Release-Kennung, zum Beispiel <code>FUOTA verdi 1.18.0-fuota5</code>. So sieht man im Analyzer (einer Webseite, die das Mesh zeigt), wessen Repeater das ist und welche Version er hat. Die Release-Kennung ist 1.18.0-fuota5. Höchstens 31 Zeichen, nicht erlaubt sind <code>[ ] \ : , ? *</code>. Nach einem Update ändert sich die Kennung im Namen nicht von selbst.</li>
+        <li>Name: frei wählbar, zum Beispiel <code>Keller Süd</code>. Im Analyzer (einer Webseite, die das Mesh zeigt) erkennst du deinen Repeater an diesem Namen. Höchstens 31 Byte (ein Umlaut zählt 2 Byte), nicht erlaubt sind <code>[ ] \ : , ? *</code>.</li>
         <li>Advert: Alle 4 Stunden ruft dein Repeater „Ich bin hier“, mit Name und Standort, nur an seine direkten Nachbarn. Der Rundruf an alle (geflutet) ist aus.</li>
         <li>Standort: Ein grober Standort reicht.</li>
         <li>Funkwerte: Nimm dieselben wie bei deinen anderen Repeatern: <code>set radio &lt;MHz&gt;,&lt;Bandbreite&gt;,&lt;SF&gt;,&lt;CR&gt;</code>, danach neu starten.</li>
@@ -663,10 +663,10 @@ set lon <span class="c">&lt;Länge&gt;</span></div>
             <a href="installieren.html#alpha-ota">More</a></p></div>
       </div></li>
     <li><h3>Set it up</h3>
-      <div class="callout"><b>Installed over Bluetooth?</b> Then your repeater is already set up and running. Radio settings and region stayed the same after the update (measured). You only change the name: <code>set name FUOTA &lt;nickname&gt; &lt;release&gt;</code>. Send the command to the repeater the way you usually do. You do not need the other commands in this step.</div>
+      <div class="callout"><b>Installed over Bluetooth?</b> Then your repeater is already set up and running. Radio settings and region stayed the same after the update (measured). You change the name if you want to with <code>set name &lt;name&gt;</code>. Send the command to the repeater the way you usually do. You do not need the other commands in this step.</div>
       <p>If your repeater has no settings yet, set it up like this. This is the case right after installing by USB, for example. Open the USB console. That is a text window in which you send commands to the repeater. How to open it is explained on the <a href="installieren.html">install page</a>. Type these commands. Replace the parts in angle brackets.</p>
       <div class="cmd"><button class="copy" type="button">Copy</button>password <span class="c">&lt;new password&gt;</span>
-set name FUOTA <span class="c">&lt;nickname&gt; &lt;release&gt;</span>
+set name <span class="c">&lt;name&gt;</span>
 region default hansemesh
 set advert.interval 240
 set flood.advert.interval 0
@@ -674,7 +674,7 @@ set lat <span class="c">&lt;latitude&gt;</span>
 set lon <span class="c">&lt;longitude&gt;</span></div>
       <ul>
         <li>Password: you choose a new password here. At most 15 characters. <code>password</code> and an empty password do not work.</li>
-        <li>Name: <code>FUOTA</code>, your nickname and the release tag, for example <code>FUOTA verdi 1.18.0-fuota5</code>. In the analyzer (a web page that shows the mesh) you then see whose repeater it is and which version it runs. The release tag is 1.18.0-fuota5. At most 31 characters; <code>[ ] \ : , ? *</code> are not allowed. After an update the tag in the name does not change by itself.</li>
+        <li>Name: your choice, for example <code>Keller Süd</code>. In the analyzer (a web page that shows the mesh) you recognise your repeater by this name. At most 31 bytes (an umlaut counts 2 bytes); <code>[ ] \ : , ? *</code> are not allowed.</li>
         <li>Advert: every 4 hours your repeater calls “I am here”, with name and location. This call goes only to its direct neighbours. The call to everyone (flooded) is off.</li>
         <li>Location: a rough location is enough.</li>
         <li>Radio settings: use the same as on your other repeaters: <code>set radio &lt;MHz&gt;,&lt;bandwidth&gt;,&lt;SF&gt;,&lt;CR&gt;</code>, then restart.</li>

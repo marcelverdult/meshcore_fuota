@@ -161,7 +161,7 @@
         <li><strong>Einrichten.</strong> Öffne die USB-Konsole, ein Terminal-Programm am USB-Anschluss deines Repeaters. Tippe diese Befehle und ersetze die Teile in spitzen Klammern:
           <ul>
             <li><code>password &lt;dein Passwort&gt;</code> (höchstens 15 Zeichen, nicht <code>password</code>)</li>
-            <li><code>set name FUOTA &lt;Spitzname&gt; 1.18.0-fuota5</code></li>
+            <li><code>set name &lt;Name&gt;</code> (frei wählbar, höchstens 31 Byte)</li>
             <li><code>region default hansemesh</code> (hansemesh ist ein Beispiel: Nimm den Namen der Region deines Mesh, auf allen Repeatern gleich)</li>
             <li><code>set lat &lt;Breite&gt;</code> und <code>set lon &lt;Länge&gt;</code> (grob reicht)</li>
             <li><code>set advert.interval 240</code></li>
@@ -179,7 +179,7 @@
         <li><strong>Set up.</strong> Open the USB console, a terminal program on the USB port of your repeater. Type these commands and replace the parts in angle brackets:
           <ul>
             <li><code>password &lt;your password&gt;</code> (15 characters at most, not <code>password</code>)</li>
-            <li><code>set name FUOTA &lt;nickname&gt; 1.18.0-fuota5</code></li>
+            <li><code>set name &lt;name&gt;</code> (your choice, at most 31 bytes)</li>
             <li><code>region default hansemesh</code> (hansemesh is an example: use the region name of your mesh, the same on all repeaters)</li>
             <li><code>set lat &lt;latitude&gt;</code> and <code>set lon &lt;longitude&gt;</code> (rough is enough)</li>
             <li><code>set advert.interval 240</code></li>
@@ -354,7 +354,7 @@
         <li><strong>Basispaket laden.</strong> Nimm die Datei mit <code>-base-</code> im Namen aus dem Release
           <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">v1.17.1-fuota1</a>.
           Die Namen aller Boards stehen in der <a href="#alpha-testpakete">Tabelle der Testversion</a>.</li>
-        <li><strong>Aufspielen und einrichten.</strong> Genau wie in Abschnitt 3, nur mit dem Namen <code>set name FUOTA &lt;Spitzname&gt; 1.17.1-fuota1</code>.</li>
+        <li><strong>Aufspielen und einrichten.</strong> Genau wie in Abschnitt 3.</li>
         <li><strong>Einen Anbieter in Reichweite haben.</strong> Ein Knoten mit dem Seed-Paket 1.18 muss in Funkreichweite stehen, in derselben Region.
           Das kann dein zweiter Repeater sein oder ein Nachbar.</li>
         <li><strong>Warten.</strong> Das Update kommt per Funk. Das Holen dauert Stunden bis Tage (Abschnitt 4).
@@ -372,7 +372,7 @@
         <li><strong>Download the base package.</strong> Take the file with <code>-base-</code> in its name from the release
           <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">v1.17.1-fuota1</a>.
           The names of all boards are in the <a href="#alpha-testpakete">table of the test version</a>.</li>
-        <li><strong>Install and set up.</strong> Exactly as in section 3, only with the name <code>set name FUOTA &lt;nickname&gt; 1.17.1-fuota1</code>.</li>
+        <li><strong>Install and set up.</strong> Exactly as in section 3.</li>
         <li><strong>Have a provider in range.</strong> A node with the seed package 1.18 must stand within radio range, in the same region.
           That can be your second repeater or a neighbour.</li>
         <li><strong>Wait.</strong> The update comes over the air. Fetching takes hours to days (section 4).
@@ -516,8 +516,7 @@
           das noch nicht gemessen <span class="m open">offen</span>.</li>
         <li>GPS-Position: <code>set lat &lt;Breite&gt;</code> und <code>set lon &lt;Länge&gt;</code>. Die Antwort ist
           jeweils <code>OK</code> <span class="m code">im Code geprüft</span>. Setze sie, grob genügt (der Stadtteil).</li>
-        <li>Name mit Spitzname und Version: <code>set name FUOTA Spitzname 1.18.0-fuota5</code>. Setze deinen Spitznamen ein. Die Antwort ist <code>OK</code>. So siehst du im Analyzer,
-          welcher Repeater welcher ist. Der Name geht mit dem nächsten Advert raus, <code>advert</code> sendet ihn
+        <li>Name: <code>set name &lt;Name&gt;</code>, zum Beispiel <code>set name Keller Süd</code>. Der Name ist frei, höchstens 31 Byte (ein Umlaut zählt 2 Byte). Nicht erlaubt sind <code>[ ] \ : , ? *</code>. Die Antwort ist <code>OK</code>. Der Name geht mit dem nächsten Advert raus, <code>advert</code> sendet ihn
           sofort <span class="m code">im Code geprüft</span>. Er bleibt nach einem Update stehen, auch wenn der Repeater
           dann 1.18 trägt <span class="m code">im Code geprüft</span>. Für ein Update per Funk ist das am Gerät noch
           nicht gemessen <span class="m open">offen</span>.</li>
@@ -551,8 +550,7 @@
           is not yet measured <span class="m open">open</span>.</li>
         <li>GPS position: <code>set lat &lt;latitude&gt;</code> and <code>set lon &lt;longitude&gt;</code>. Each answer is
           <code>OK</code> <span class="m code">checked in the code</span>. Set it, a rough one is enough (the district).</li>
-        <li>Name with nickname and version: <code>set name FUOTA nickname 1.18.0-fuota5</code>. Use your own nickname. The answer is <code>OK</code>. That way you can tell in the
-          analyzer which repeater is which. The name goes out with the next advert, and <code>advert</code> sends it at
+        <li>Name: <code>set name &lt;name&gt;</code>, for example <code>set name Keller Süd</code>. The name is free, at most 31 bytes (an umlaut counts 2 bytes). Not allowed are <code>[ ] \ : , ? *</code>. The answer is <code>OK</code>. The name goes out with the next advert, and <code>advert</code> sends it at
           once <span class="m code">checked in the code</span>. It stays after an update, even when the repeater then
           runs 1.18 <span class="m code">checked in the code</span>. For an update over the air, this is not yet measured
           on a device <span class="m open">open</span>.</li>

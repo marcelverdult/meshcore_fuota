@@ -155,15 +155,13 @@
   // ---- step 3 and 4: settings over the serial CLI ----
   // line adapter for WerkzeugCli: writeLine sends text plus "\r"; readLines waits for the first byte, then until 100 ms of quiet
   function lineTransport(port) {
-    var reader = null, text = "", waiter = null, loop = null, enc = new TextEncoder(), dec = new TextDecoder();
-    function wake() { if (waiter) { var w = waiter; waiter = null; w(); } }
-    function wait(ms) { return new Promise(function (ok) { waiter = ok; setTimeout(wake, ms); }); }
+    var reader = null, loop = null, enc = new TextEncoder(), dec = new TextDecoder(), buf = cli.createLineBuffer({ quietMs: 100 });
     return {
       open: function () {
         return port.open({ baudRate: 115200 }).then(function () {
           reader = port.readable.getReader();
           loop = (async function () {
-            try { for (;;) { var r = await reader.read(); if (r.done) break; text += dec.decode(r.value, { stream: true }); wake(); } } catch (e) {}
+            try { for (;;) { var r = await reader.read(); if (r.done) break; buf.push(dec.decode(r.value, { stream: true })); } } catch (e) {}
           })();
         });
       },
@@ -171,12 +169,7 @@
         var w = port.writable.getWriter();
         return w.write(enc.encode(t + "\r")).finally(function () { w.releaseLock(); });
       },
-      readLines: async function (ms) {
-        if (!text) { if (ms <= 0) return []; await wait(ms); if (!text) return []; }
-        for (;;) { var before = text.length; await wait(100); if (text.length === before) break; }
-        var lines = text.split(/\r\n|\r|\n/).filter(function (l) { return l !== ""; }); text = "";
-        return lines;
-      },
+      readLines: buf.readLines,
       close: async function () {
         if (reader) { try { await reader.cancel(); } catch (e) {} await loop; reader.releaseLock(); reader = null; }
         try { await port.close(); } catch (e) {}
@@ -186,6 +179,7 @@
   function closeCli() {
     var t = cliPort; cliPort = null; session = null;
     $("wz-apply-btn").disabled = true; $("wz-read-btn").disabled = true;
+    chBase = null; hpBase = null; chRows = []; hpRows = []; renderLists();
     return t ? t.close() : Promise.resolve();
   }
   function connect() {
@@ -197,7 +191,7 @@
     }).then(function (r) {
       if (r.kind === "timeout") { set(st, "Keine Antwort vom Gerät. Ist die Repeater-Firmware gestartet?", "No answer from the device. Has the repeater firmware started?", "err"); return; }
       set(st, "Verbunden: " + r.text, "Connected: " + r.text, "ok");
-      $("wz-read-btn").disabled = false; plan();
+      $("wz-read-btn").disabled = false; readLists(); plan();
     }, function (e) {
       if (cancelled(e)) set(st, "Kein Port gewählt.", "No port picked.", "err");
       else set(st, "Der Port lässt sich nicht öffnen (" + e.message + "). Ist er in einem anderen Programm offen?",
@@ -206,20 +200,33 @@
   }
   function settings() {
     var f = $("wz-form").elements, s = {}, v = function (n) { return f[n].value.trim(); };
-    if (v("nick")) s.name = { nick: v("nick"), version: current ? current.version : "" };
+    if (v("name")) s.name = v("name");
     ["lat", "lon", "tx", "advert.interval", "flood.advert.interval", "repeat", "filter", "flood.max", "flood.max.advert",
       "flood.max.unscoped", "fuota.auto", "fuota.relay"].forEach(function (k) { if (v(k)) s[k] = v(k); });
     if (v("freq") || v("bw") || v("sf") || v("cr")) s.radio = { freq: v("freq"), bw: v("bw"), sf: v("sf"), cr: v("cr") };
+    var cd = chDiff(), hd = hpDiff();
+    if (cd.del.length) s.channelsDel = cd.del;
+    if (cd.add.length) s.channels = cd.add;
+    if (hd.del.length) s.hopsDel = hd.del;
+    if (hd.add.length) s.hops = hd.add;
     return s;
   }
   function updateName() {
-    var ver = current ? current.version : "", nick = $("wz-nick").value.trim(), pv = $("wz-name-preview");
-    document.querySelectorAll(".wz-nickmax").forEach(function (b) { b.textContent = String(cli.maxNickLength(ver)); });
-    $("wz-nick").maxLength = cli.maxNickLength(ver);
-    if (!nick) { pv.textContent = ""; pv.appendChild(bi("FUOTA <Spitzname> " + ver, "FUOTA <nickname> " + ver)); return; }
-    var r = cli.buildName(nick, ver);
-    pv.textContent = r.ok ? r.value : "";
+    var name = $("wz-name").value.trim(), cnt = $("wz-name-count"), pv = $("wz-name-preview"), hint = $("wz-name-advert");
+    var bytes = cli.utf8Length(name), r = name ? cli.validate("name", name) : { ok: true };
+    cnt.textContent = ""; cnt.appendChild(bi(bytes + " von " + cli.NAME_MAX_BYTES + " Byte", bytes + " of " + cli.NAME_MAX_BYTES + " bytes"));
+    $("wz-name").setAttribute("aria-invalid", r.ok ? "false" : "true");
+    pv.textContent = "";
     if (!r.ok) pv.appendChild(bi(r.error.de, r.error.en));
+    var lat = $("wz-form").elements.lat.value.trim(), lon = $("wz-form").elements.lon.value.trim(), withLoc = !!(lat && lon);
+    var cut = name && r.ok ? cli.advertName(name, withLoc) : name;
+    hint.hidden = !(name && r.ok && cut !== name);
+    hint.textContent = "";
+    if (!hint.hidden) {
+      var limit = withLoc ? cli.ADVERT_NAME_BYTES_WITH_LOCATION : cli.ADVERT_NAME_BYTES;
+      hint.appendChild(bi("Im Advert passen nur " + limit + " Byte vom Namen" + (withLoc ? " (mit Standort)" : "") + ". Andere sehen: ", "The advert has room for only " + limit + " bytes of the name" + (withLoc ? " (with a location)" : "") + ". Others see: "));
+      hint.appendChild(code(cut));
+    }
   }
   function plan() {
     var p = cli.planConfig(settings()), errs = $("wz-errors"), log = $("wz-log");
@@ -242,7 +249,7 @@
       line.textContent = "> " + (r.line || step.line) + "\n  <- " + (r.text !== null ? r.text : r.kind) + "\n";
       log.appendChild(line);
     }).then(function (res) {
-      if (res.ok) { set(st, "Alle Befehle angenommen. Weiter mit Schritt 4.", "All commands accepted. Go on with step 4.", "ok"); flow(3, "done"); flow(4, "on"); }
+      if (res.ok) { set(st, "Alle Befehle angenommen. Weiter mit Schritt 4.", "All commands accepted. Go on with step 4.", "ok"); flow(3, "done"); flow(4, "on"); return verifyLists(); }
       else if (res.stage === "probe") set(st, res.error.de, res.error.en, "err");
       else if (res.stage === "verify") set(st, "advert.interval: erwartet " + res.expected + ", gelesen " + res.got + ". Setze den Wert noch einmal.",
         "advert.interval: expected " + res.expected + ", read " + res.got + ". Set the value once more.", "err");
@@ -251,6 +258,175 @@
       else set(st, "Bitte die markierten Felder korrigieren.", "Please correct the marked fields.", "err");
     }).then(function () { $("wz-apply-btn").disabled = !session; });
   }
+  // ---- filter lists: read from the repeater, edit as a table, send as del/add, read back and compare ----
+  // chRows: {name, hops (0 = drop), orig: entry from the device or null, removed, hits, dropped}; hpRows: {prefix, orig, removed, dropped}
+  var chBase = null, hpBase = null, chRows = [], hpRows = [], listState = { ch: null, hp: null };
+  var MAX_ENTRIES = 8;   // ChannelFilter.h:23, HopFilter.h:23
+  function el(tagName, cls, text) { var e = document.createElement(tagName); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function chWanted() { return chRows.filter(function (r) { return !r.removed; }); }
+  function hpWanted() { return hpRows.filter(function (r) { return !r.removed; }); }
+  function chDiff() { return chBase ? cli.diffChannels(chBase, chWanted().map(function (r) { return { name: r.name, hops: r.hops }; })) : { del: [], add: [] }; }
+  function hpDiff() { return hpBase ? cli.diffHops(hpBase.map(function (e) { return e.prefix; }), hpWanted().map(function (r) { return r.prefix; })) : { del: [], add: [] }; }
+  function rowsFrom(base, kind) {
+    return base.map(function (e) { return kind === "ch" ? { name: e.name, hops: e.hops, orig: e, removed: false, hits: e.hits, dropped: e.dropped } : { prefix: e.prefix, orig: e, removed: false, dropped: e.dropped }; });
+  }
+  function listResult(de, en, cls) { var r = $("wz-lists-result"); r.hidden = !de; r.className = "wz-small wz-listresult" + (cls ? " " + cls : ""); r.textContent = ""; if (de) r.appendChild(bi(de, en)); }
+  function listError(id, de, en) { var e = $(id); e.hidden = !de; e.textContent = ""; if (de) e.appendChild(bi(de, en)); }
+  function statusNote(st) {   // damaged, unknown, error: the list cannot be edited
+    if (st.state === "damaged") return ["Der Repeater meldet: Datei beschädigt (" + st.reason + "). Die Liste lässt sich nicht lesen oder ändern.", "The repeater reports: file damaged (" + st.reason + "). The list cannot be read or changed."];
+    if (st.state === "unknown") return ["Die Antwort des Repeaters passt nicht zum erwarteten Format: " + st.raw, "The repeater's answer does not match the expected format: " + st.raw];
+    return ["Lesen fehlgeschlagen (" + st.kind + ").", "Reading failed (" + st.kind + ")."];
+  }
+  function renderLists() {
+    var connected = !!session, ch = listState.ch, hp = listState.hp;
+    var chOk = connected && chBase !== null, hpOk = connected && hpBase !== null;
+    // channel list
+    $("wz-ch-tab").hidden = !chOk || !chRows.length; $("wz-ch-add").hidden = !chOk; $("wz-ch-reread").hidden = !connected;
+    $("wz-ch-factory").hidden = !connected || !(chOk || (ch && ch.state === "damaged"));
+    var cnt = $("wz-ch-count"); cnt.textContent = "";
+    var tb = $("wz-ch-rows"); tb.textContent = "";
+    var changes = 0;
+    if (chOk) {
+      chRows.forEach(function (r, i) {
+        var tr = el("tr"), changed = r.orig && !r.removed && r.orig.hops !== r.hops;
+        if (!r.orig) { tr.className = "new"; changes++; } else if (r.removed) { tr.className = "del"; changes++; } else if (changed) { tr.className = "chg"; changes++; }
+        var c1 = el("td", "m", r.name);
+        if (!r.orig) c1.appendChild(el("span", "wz-badge new")).appendChild(bi("neu", "new"));
+        else if (r.removed) c1.appendChild(el("span", "wz-badge del")).appendChild(bi("wird entfernt", "to be removed"));
+        else if (changed) c1.appendChild(el("span", "wz-badge chg")).appendChild(bi("geändert", "changed"));
+        var c2 = el("td"), sel = el("select"), hops = el("input", "wz-n");
+        [["drop", "verwerfen", "drop"], ["hops", "weiterleiten bis", "forward up to"]].forEach(function (o) { sel.appendChild(option(o[0], o[1], o[2])); });
+        sel.value = r.hops ? "hops" : "drop"; sel.disabled = r.removed; sel.setAttribute("aria-label", "Regel " + r.name);
+        hops.value = r.hops ? String(r.hops) : ""; hops.disabled = r.removed || !r.hops; hops.inputMode = "numeric"; hops.setAttribute("aria-label", "Hops " + r.name);
+        sel.addEventListener("change", function () { r.hops = sel.value === "hops" ? (r.orig && r.orig.hops ? r.orig.hops : 3) : 0; chEdited(); });
+        hops.addEventListener("input", function () {   // state only: a re-render here would drop the focus; "change" redraws
+          var v = hops.value.trim(), n = /^[0-9]{1,3}$/.test(v) ? Number(v) : NaN, ok = n >= 1 && n <= 64;
+          hops.setAttribute("aria-invalid", ok ? "false" : "true");
+          r.hops = ok ? n : (v === "" ? -1 : v);   // an invalid value stays visible to planConfig as an error, never as "drop"
+          $("wz-apply-btn").disabled = true;
+        });
+        hops.addEventListener("change", chEdited);
+        c2.appendChild(sel); var c3 = el("td"); c3.appendChild(hops);
+        var c4 = el("td", "m", r.orig ? r.hits + " / " + r.dropped : "-");
+        var c5 = el("td"), b = el("button", "stepbtn rm"); b.type = "button";
+        b.appendChild(bi(r.removed ? "Zurück" : "Entfernen", r.removed ? "Undo" : "Remove"));
+        b.addEventListener("click", function () { if (!r.orig) chRows.splice(i, 1); else r.removed = !r.removed; chEdited(); });
+        c5.appendChild(b);
+        [c1, c2, c3, c4, c5].forEach(function (c) { tr.appendChild(c); });
+        tb.appendChild(tr);
+      });
+      var n = chWanted().length;
+      cnt.appendChild(bi(n + " von " + MAX_ENTRIES + " Einträgen" + (changes ? ", " + changes + (changes === 1 ? " Änderung" : " Änderungen") + " offen" : ""), n + " of " + MAX_ENTRIES + " entries" + (changes ? ", " + changes + (changes === 1 ? " change" : " changes") + " open" : "")));
+      $("wz-ch-addbtn").disabled = n >= MAX_ENTRIES;
+      $("wz-ch-note").hidden = !chRows.some(function (r) { return r.orig && !r.removed && r.orig.hops !== r.hops; });
+      if (!chRows.length) cnt.appendChild(bi(" Die Liste ist leer, der Filter verwirft nichts.", " The list is empty, the filter drops nothing."));
+      if (n >= MAX_ENTRIES) listError("wz-ch-error", "Die Liste ist voll (8 Einträge). Entferne einen Eintrag, bevor du einen neuen anlegst.", "The list is full (8 entries). Remove one before you add another.");
+    } else {
+      $("wz-ch-note").hidden = true;
+      if (!connected) cnt.appendChild(bi("Nach dem Verbinden lesen.", "Read after connecting."));
+      else if (ch && ch.state !== "ok") cnt.appendChild(bi(statusNote(ch)[0], statusNote(ch)[1]));
+    }
+    // hop list
+    $("wz-hp-tab").hidden = !hpOk || !hpRows.length; $("wz-hp-add").hidden = !hpOk;
+    var hc = $("wz-hp-count"); hc.textContent = ""; var hb = $("wz-hp-rows"); hb.textContent = "";
+    if (hpOk) {
+      hpRows.forEach(function (r, i) {
+        var tr = el("tr"); if (!r.orig) tr.className = "new"; else if (r.removed) tr.className = "del";
+        var c1 = el("td", "m", r.prefix);
+        if (!r.orig) c1.appendChild(el("span", "wz-badge new")).appendChild(bi("neu", "new"));
+        else if (r.removed) c1.appendChild(el("span", "wz-badge del")).appendChild(bi("wird entfernt", "to be removed"));
+        var c2 = el("td", "m", r.orig ? r.dropped.join(" / ") : "-"), c3 = el("td"), b = el("button", "stepbtn rm"); b.type = "button";
+        b.appendChild(bi(r.removed ? "Zurück" : "Entfernen", r.removed ? "Undo" : "Remove"));
+        b.addEventListener("click", function () { if (!r.orig) hpRows.splice(i, 1); else r.removed = !r.removed; hpEdited(); });
+        c3.appendChild(b); [c1, c2, c3].forEach(function (c) { tr.appendChild(c); }); hb.appendChild(tr);
+      });
+      var hn = hpWanted().length, hchg = hpRows.filter(function (r) { return !r.orig || r.removed; }).length;
+      hc.appendChild(bi(hn + " von " + MAX_ENTRIES + " Einträgen" + (hp.switchOn === false ? ", Filter aus" : "") + (hchg ? ", " + hchg + " offen" : ""), hn + " of " + MAX_ENTRIES + " entries" + (hp.switchOn === false ? ", filter off" : "") + (hchg ? ", " + hchg + " open" : "")));
+      $("wz-hp-addbtn").disabled = hn >= MAX_ENTRIES;
+      if (!hpRows.length) hc.appendChild(bi(" Die Liste ist leer.", " The list is empty."));
+    } else if (!connected) hc.appendChild(bi("Nach dem Verbinden lesen.", "Read after connecting."));
+    else if (hp && hp.state !== "ok") hc.appendChild(bi(statusNote(hp)[0], statusNote(hp)[1]));
+  }
+  function chEdited() { listError("wz-ch-error", ""); $("wz-apply-btn").disabled = true; renderLists(); }
+  function hpEdited() { listError("wz-hp-error", ""); $("wz-apply-btn").disabled = true; renderLists(); }
+  function readLists() {
+    if (!session) return Promise.resolve();
+    listResult("Lese die Filterlisten.", "Reading the filter lists.");
+    return cli.readFilterList(session, "channel").then(function (ch) {
+      listState.ch = ch; chBase = ch.state === "ok" || ch.state === "empty" ? ch.entries : null; chRows = chBase ? rowsFrom(chBase, "ch") : [];
+      return cli.readFilterList(session, "hop");
+    }).then(function (hp) {
+      listState.hp = hp; hpBase = hp.state === "ok" || hp.state === "empty" ? hp.entries : null; hpRows = hpBase ? rowsFrom(hpBase, "hp") : [];
+      renderLists(); listResult("");
+    }, function (e) { listResult("Fehler beim Lesen der Listen: " + e.message, "Error while reading the lists: " + e.message, "err"); });
+  }
+  function verifyLists() {   // after a successful write: read back and compare with what the table asked for
+    var wantCh = chWanted().map(function (r) { return { name: r.name, hops: r.hops }; }), wantHp = hpWanted().map(function (r) { return r.prefix; });
+    var touched = !!(chDiff().del.length || chDiff().add.length || hpDiff().del.length || hpDiff().add.length);
+    if (!touched) return Promise.resolve();
+    return cli.readFilterList(session, "channel").then(function (ch) {
+      var cc = ch.state === "ok" || ch.state === "empty" ? cli.compareChannels(ch.entries, wantCh) : null;
+      return cli.readFilterList(session, "hop").then(function (hp) {
+        var hc = hp.state === "ok" || hp.state === "empty" ? cli.compareHops(hp.entries.map(function (e) { return e.prefix; }), wantHp) : null;
+        listState.ch = ch; listState.hp = hp;
+        chBase = cc ? ch.entries : null; chRows = chBase ? rowsFrom(chBase, "ch") : []; hpBase = hc ? hp.entries : null; hpRows = hpBase ? rowsFrom(hpBase, "hp") : [];
+        renderLists();
+        if (cc && hc && cc.ok && hc.ok) listResult("Gelesen und verglichen: Kanalfilter-Liste (" + ch.entries.length + ") und Hop-Filter-Liste (" + hp.entries.length + ") stimmen mit der Eingabe überein.",
+          "Read back and compared: the channel filter list (" + ch.entries.length + ") and the hop filter list (" + hp.entries.length + ") match what you entered.", "ok");
+        else {
+          var parts = [];
+          if (!cc) parts.push("Kanalliste nicht lesbar"); else if (!cc.ok) parts.push("Kanalliste weicht ab: fehlt " + (cc.missing.join(", ") || "nichts") + ", zu viel " + (cc.extra.join(", ") || "nichts") + (cc.wrong.length ? ", falsche Hops " + cc.wrong.map(function (w) { return w.name + " (" + w.got + ", erwartet " + w.want + ")"; }).join(", ") : ""));
+          if (!hc) parts.push("Hop-Liste nicht lesbar"); else if (!hc.ok) parts.push("Hop-Liste weicht ab: fehlt " + (hc.missing.join(", ") || "nichts") + ", zu viel " + (hc.extra.join(", ") || "nichts"));
+          listResult(parts.join(". ") + ".", parts.join(". ") + ".", "err");
+        }
+      });
+    }, function (e) { listResult("Fehler beim Zurücklesen: " + e.message, "Error while reading back: " + e.message, "err"); });
+  }
+  function addChannel() {
+    var name = $("wz-ch-name").value.trim(), rule = $("wz-ch-rule").value, hv = $("wz-ch-hops").value.trim();
+    var hops = rule === "hops" ? hv : "", r = cli.buildLine("filter.channel.del", name);   // checks the name alone
+    if (r.ok) r = cli.buildLine("filter.channel.add", name + (rule === "hops" ? " hops " + hv : ""));
+    if (!r.ok) { $("wz-ch-name").setAttribute("aria-invalid", "true"); listError("wz-ch-error", r.error.de, r.error.en); return; }
+    if (chRows.some(function (x) { return x.name === name && !x.removed; })) { listError("wz-ch-error", "Der Kanal steht schon in der Liste.", "The channel is already in the list."); return; }
+    var back = chRows.filter(function (x) { return x.name === name && x.removed; })[0];
+    var n = hops ? Number(hops) : 0;
+    if (back) { back.removed = false; back.hops = n; } else chRows.push({ name: name, hops: n, orig: null, removed: false });
+    $("wz-ch-name").value = ""; $("wz-ch-hops").value = ""; $("wz-ch-name").removeAttribute("aria-invalid"); chEdited();
+  }
+  function addHop() {
+    var raw = $("wz-hp-hex").value.trim(), v = cli.validate("filter.hop.add", raw), pre = v.ok ? cli.hopPrefix(raw) : null;
+    if (!v.ok) { $("wz-hp-hex").setAttribute("aria-invalid", "true"); listError("wz-hp-error", v.error.de, v.error.en); return; }
+    if (hpRows.some(function (x) { return x.prefix === pre && !x.removed; })) { listError("wz-hp-error", "Der Nachbar steht schon in der Liste.", "The neighbour is already in the list."); return; }
+    var back = hpRows.filter(function (x) { return x.prefix === pre && x.removed; })[0];
+    if (back) back.removed = false; else hpRows.push({ prefix: pre, orig: null, removed: false });
+    $("wz-hp-hex").value = ""; $("wz-hp-hex").removeAttribute("aria-invalid"); hpEdited();
+  }
+  function restoreFactory() {
+    if (listState.ch && listState.ch.state === "damaged") {
+      if (!window.confirm(lang() === "en" ? "The filter file is damaged. Switching the filter on restores the factory list and drops the entries in it. Go on?" : "Die Filterdatei ist beschädigt. Mit dem Einschalten des Filters kommt die Werksliste zurück, die bisherigen Einträge gehen verloren. Fortfahren?")) return;
+      session.send("filter", "on").then(function (r) {
+        if (r.kind !== "reply") { listResult("Der Repeater hat set filter on nicht angenommen.", "The repeater did not accept set filter on.", "err"); return; }
+        return readLists();
+      });
+      return;
+    }
+    var want = cli.FACTORY_CHANNELS.map(function (c) { return { name: c[0], hops: c[1] }; });
+    chRows = chRows.filter(function (r) { return r.orig; }).map(function (r) {
+      var w = want.filter(function (x) { return x.name === r.name; })[0];
+      r.removed = !w; if (w) r.hops = w.hops; return r;
+    });
+    want.forEach(function (w) { if (!chRows.some(function (r) { return r.name === w.name; })) chRows.push({ name: w.name, hops: w.hops, orig: null, removed: false }); });
+    chEdited();
+  }
+  renderLists();
+  $("wz-ch-addbtn").addEventListener("click", addChannel);
+  $("wz-ch-name").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addChannel(); } });
+  $("wz-ch-rule").addEventListener("change", function () { $("wz-ch-hops").disabled = this.value !== "hops"; if (this.value === "hops" && !$("wz-ch-hops").value) $("wz-ch-hops").value = "3"; });
+  $("wz-hp-addbtn").addEventListener("click", addHop);
+  $("wz-hp-hex").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addHop(); } });
+  $("wz-ch-reread").addEventListener("click", readLists);
+  $("wz-ch-factory").addEventListener("click", restoreFactory);
+
   function readState() {
     if (!session) return;
     var st = $("wz-read-status"), body = $("wz-state");
@@ -271,6 +447,77 @@
   // ---- start ----
   if (!dfu || !cli) return;
   if (!hasSerial) { $("wz-nobrowser").hidden = false; $("wz-flash-btn").disabled = true; $("wz-cli-btn").disabled = true; }
+  // ---- map picker for lat/lon (Leaflet, self-hosted in assets/leaflet/). OSM tiles load only after the click on "Show map". ----
+  var map = null, marker = null, mapShown = false;
+  var fLat = $("wz-form").elements.lat, fLon = $("wz-form").elements.lon;
+  function fire(el) { el.dispatchEvent(new Event("input", { bubbles: true })); }   // keeps updateName and the disabled Write button in step
+  function geoError(de, en) {
+    var e = $("wz-geo-error"); e.hidden = !de; e.textContent = "";
+    if (de) e.appendChild(bi(de, en));
+  }
+  function fieldPoint() {
+    var la = cli.validate("lat", fLat.value.trim()), lo = cli.validate("lon", fLon.value.trim());
+    if (!fLat.value.trim() || !fLon.value.trim() || !la.ok || !lo.ok) return null;
+    return [parseFloat(fLat.value), parseFloat(fLon.value)];
+  }
+  function geoUi() {
+    var has = !!(fLat.value.trim() || fLon.value.trim());
+    $("wz-geo-clear").hidden = !has;
+    $("wz-geo-public").hidden = !(fLat.value.trim() && fLon.value.trim());
+  }
+  function setFields(lat, lon) {   // map to fields: rounded to 5 decimals
+    fLat.value = cli.coordText(lat, 90); fLon.value = cli.coordText(lon, 180);
+    fire(fLat); fire(fLon);
+  }
+  function placeMarker(pt, zoom) {
+    if (!map) return;
+    if (!marker) {
+      marker = L.marker(pt, { draggable: true }).addTo(map);
+      marker.on("dragend", function () { var p = marker.getLatLng().wrap(); setFields(p.lat, p.lng); });
+    } else marker.setLatLng(pt);
+    if (zoom) map.setView(pt, zoom);
+  }
+  function openMap() {
+    if (!window.L) { geoError("Die Kartenbibliothek konnte nicht geladen werden. Tippe die Zahlen ein.", "The map library could not be loaded. Type the numbers instead."); return; }
+    $("wz-map").hidden = false; mapShown = true; $("wz-map-btn").setAttribute("aria-expanded", "true");
+    set($("wz-map-btn"), "Karte verbergen", "Hide map");
+    $("wz-map-privacy").hidden = true;
+    var pt = fieldPoint();
+    if (!map) {
+      map = L.map("wz-map").setView(pt || [51, 10], pt ? 13 : 5);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+        attribution: '\u00a9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(map);
+      map.on("click", function (e) { var p = e.latlng.wrap(); placeMarker(p); setFields(p.lat, p.lng); });
+    }
+    map.invalidateSize();
+    if (pt) placeMarker(pt, 13);
+  }
+  function closeMap() {
+    $("wz-map").hidden = true; mapShown = false; $("wz-map-btn").setAttribute("aria-expanded", "false");
+    set($("wz-map-btn"), "Karte anzeigen", "Show map");
+    $("wz-map-privacy").hidden = false;
+  }
+  function here() {
+    geoError("");
+    if (!navigator.geolocation) { geoError("Dieser Browser kann den Standort nicht bestimmen. Klicke auf die Karte oder tippe die Zahlen ein.", "This browser cannot locate you. Click the map or type the numbers instead."); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      setFields(pos.coords.latitude, pos.coords.longitude);
+      var pt = fieldPoint();
+      if (pt && mapShown) placeMarker(pt, 15);
+    }, function () { geoError("Der Browser hat den Standort nicht freigegeben. Klicke auf die Karte oder tippe die Zahlen ein.", "The browser did not share the location. Click the map or type the numbers instead."); }, { enableHighAccuracy: false, timeout: 15000 });
+  }
+  function onFieldInput() {
+    geoUi();
+    var pt = fieldPoint();
+    if (map && pt) { if (!marker) placeMarker(pt); else marker.setLatLng(pt); if (mapShown) map.panTo(pt); }
+    else if (marker && !(fLat.value.trim() || fLon.value.trim())) { map.removeLayer(marker); marker = null; }
+  }
+  $("wz-map-btn").addEventListener("click", function () { if (mapShown) closeMap(); else openMap(); });
+  $("wz-here-btn").addEventListener("click", here);
+  $("wz-geo-clear").addEventListener("click", function () { fLat.value = ""; fLon.value = ""; fire(fLat); fire(fLon); geoError(""); });
+  fLat.addEventListener("input", onFieldInput); fLon.addEventListener("input", onFieldInput);
+  geoUi();
+
   $("wz-board-sel").addEventListener("change", fillVersions);
   $("wz-version-sel").addEventListener("change", pick);
   $("wz-flash-btn").addEventListener("click", flash);
@@ -279,7 +526,9 @@
   $("wz-plan-btn").addEventListener("click", plan);
   $("wz-apply-btn").addEventListener("click", apply);
   $("wz-read-btn").addEventListener("click", readState);
-  $("wz-nick").addEventListener("input", updateName);
+  $("wz-name").addEventListener("input", updateName);
+  $("wz-form").elements.lat.addEventListener("input", updateName);
+  $("wz-form").elements.lon.addEventListener("input", updateName);
   $("wz-form").addEventListener("input", function () { $("wz-apply-btn").disabled = true; });
   $("wz-form").addEventListener("submit", function (e) { e.preventDefault(); plan(); });
   loadList();

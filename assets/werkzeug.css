@@ -42,3 +42,29 @@
 }
 /* the last section is short: without this the page ends before it reaches the top bar, which then keeps naming step 4 */
 #wz-grenzen{min-height:calc(100vh - 160px)}
+.wz-err{color:var(--crit)}
+.wz-warn{border-left:3px solid var(--warn);padding-left:8px}
+.wz-geo{display:flex;flex-direction:column;gap:8px}
+.wz-geo .wz-buttons{margin:0}
+.wz-map{height:280px;border:1px solid var(--line);border-radius:var(--r-ctl);overflow:hidden;z-index:0}
+.wz-map[hidden]{display:none}
+.wz-lists{display:flex;flex-direction:column;gap:16px}
+.wz-list{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.wz-listhead{margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.wz-ltab{font-size:13.5px}
+.wz-ltab td.n,.wz-ltab td.m{font-family:var(--mono)}
+.wz-ltab select,.wz-ltab input,.wz-list .wz-lin,.wz-list select{font:13.5px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-ctl);padding:6px 8px;min-height:36px;box-sizing:border-box}
+.wz-lin{width:12em;max-width:100%}.wz-lin.wz-n{width:5em}
+.wz-lin[aria-invalid=true]{border-color:var(--crit)}
+.wz-ltab input:disabled{opacity:.5}
+.wz-ltab tr.new{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.wz-ltab tr.chg{background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.wz-ltab tr.del td{opacity:.55;text-decoration:line-through}
+.wz-ltab tr.del td:last-child{text-decoration:none;opacity:1}
+.wz-badge{font:10.5px var(--mono);padding:1px 6px;border-radius:5px;margin-left:6px;white-space:nowrap;text-decoration:none;display:inline-block}
+.wz-badge.new{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.wz-badge.chg{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.wz-badge.del{background:color-mix(in srgb,var(--crit) 16%,transparent);color:var(--crit)}
+.wz-ltab button.rm{min-width:0;color:var(--crit);padding:4px 9px;min-height:32px}
+.wz-listresult.ok{color:var(--ok)}.wz-listresult.err{color:var(--crit)}
+.wz-ltab td{vertical-align:middle}
