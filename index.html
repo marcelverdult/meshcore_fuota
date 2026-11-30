@@ -20,7 +20,7 @@
 (function () {
   // before the first paint: forward old section links of the single page, then pick the language
   // (#de / #en, saved choice, else the browser language) so the other language never flashes
-  var moved = window.fuotaMoved = {"start-gruppe": "installieren.html", "start-dateien": "installieren.html", "start-schritte": "installieren.html", "start-dauer": "installieren.html", "start-testversion": "installieren.html", "start-analyzer": "installieren.html", "start-fehler": "installieren.html", "alpha-details": "installieren.html", "alpha-ablauf": "installieren.html", "alpha-region": "installieren.html", "alpha-beobachten": "installieren.html", "alpha-sieben-tage": "installieren.html", "alpha-melden": "installieren.html", "alpha-pakete": "installieren.html", "alpha-testpakete": "installieren.html", "alpha-ota": "installieren.html", "kurz-start": "kurz.html", "kurz-grenzen": "kurz.html", "kurz-mehr": "kurz.html", "filter-ueberblick": "filter.html", "filter-kanal": "filter.html", "filter-hop": "filter.html", "filter-grenzen": "filter.html", "filter-pruefen": "filter.html", "kurz": "ablauf.html", "ablauf": "ablauf.html", "rollen": "ablauf.html", "betreiber": "ablauf.html", "release-linien": "ablauf.html", "release-build": "ablauf.html", "aufwand": "kosten.html", "hh": "kosten.html", "kosten": "kosten.html", "nebenslot": "nebenslot.html", "nebenslot-ablauf": "nebenslot.html", "nebenslot-zahlen": "nebenslot.html", "nebenslot-band": "nebenslot.html", "nebenslot-mesh": "nebenslot.html", "nebenslot-grenzen": "nebenslot.html", "nebenslot-angriffe": "nebenslot.html", "nebenslot-offen": "nebenslot.html", "warum": "sicherheit.html", "angriff": "sicherheit.html", "funk": "funk.html", "status": "funk.html", "analyzer": "funk.html", "weiter": "funk.html", "filter": "funk.html", "powersaving": "funk.html", "zeiten": "funk.html", "speicher": "flash.html", "tests": "tests.html", "faq": "fragen.html", "luecken": "fragen.html", "pruef": "fragen.html"}, h = location.hash.slice(1);
+  var moved = window.fuotaMoved = {"start-gruppe": "installieren.html", "start-dateien": "installieren.html", "start-schritte": "installieren.html", "start-dauer": "installieren.html", "start-testversion": "installieren.html", "start-analyzer": "installieren.html", "start-fehler": "installieren.html", "alpha-details": "installieren.html", "alpha-ablauf": "installieren.html", "alpha-region": "installieren.html", "alpha-beobachten": "installieren.html", "alpha-sieben-tage": "installieren.html", "alpha-melden": "installieren.html", "alpha-pakete": "installieren.html", "alpha-testpakete": "installieren.html", "alpha-ota": "installieren.html", "kurz-start": "kurz.html", "kurz-grenzen": "kurz.html", "kurz-mehr": "kurz.html", "filter-ueberblick": "filter.html", "filter-kanal": "filter.html", "filter-hop": "filter.html", "filter-grenzen": "filter.html", "filter-pruefen": "filter.html", "kurz": "ablauf.html", "ablauf": "ablauf.html", "rollen": "ablauf.html", "betreiber": "ablauf.html", "release-linien": "ablauf.html", "release-build": "ablauf.html", "aufwand": "kosten.html", "hh": "kosten.html", "kosten": "kosten.html", "nebenslot": "nebenslot.html", "nebenslot-ablauf": "nebenslot.html", "nebenslot-zahlen": "nebenslot.html", "nebenslot-band": "nebenslot.html", "nebenslot-mesh": "nebenslot.html", "nebenslot-grenzen": "nebenslot.html", "nebenslot-angriffe": "nebenslot.html", "nebenslot-offen": "nebenslot.html", "warum": "sicherheit.html", "angriff": "sicherheit.html", "funk": "funk.html", "status": "funk.html", "analyzer": "funk.html", "weiter": "funk.html", "filter": "funk.html", "powersaving": "funk.html", "zeiten": "funk.html", "speicher": "flash.html", "tests": "tests.html", "faq": "fragen.html", "missverstaendnisse": "fragen.html", "luecken": "fragen.html", "pruef": "fragen.html"}, h = location.hash.slice(1);
   if (moved[h]) { location.replace(moved[h] + "#" + h); return; }
   var l = (h === "de" || h === "en") ? h : null;
   if (!l) { try { l = localStorage.getItem("fuota-lang"); } catch (e) {} }
@@ -33,7 +33,6 @@
 <body data-title-de="MeshCore FUOTA" data-title-en="MeshCore FUOTA">
 <div class="bar"><div class="bar-in">
   <a class="mark" href="index.html" aria-label="MeshCore FUOTA"><img src="logo/icon.png" alt="" width="28" height="28"><span>MeshCore <b>FUOTA</b></span></a>
-  <span class="chip-draft"><span lang="de">Entwurf zur Prüfung</span><span lang="en">Draft for review</span></span>
   <span class="here" aria-hidden="true"></span>
   <div class="langs" role="group" aria-label="Sprache / language">
     <button type="button" id="btn-de" data-l="de" aria-pressed="true">DE</button>
@@ -79,6 +78,17 @@
     </div>
     <div class="hero-anim"></div>
     <div lang="de">
+      <div class="sk-card sk-ok">
+        <p class="sk-tag">Das flashst du: 1.18.0-fuota5</p>
+        <p>v1.18.0-fuota5 ist das einzige Release und läuft produktiv. Neue Repeater bekommen das Seed-Paket 1.18 aus diesem Release.
+          Die Version 1.17.1-fuota1 ist nur eine Testversion: An ihr siehst du, wie ein Update per Funk abläuft. Sie holt sich die 1.18.</p>
+      </div>
+      <h2 class="intro-h">In 3 Schritten</h2>
+      <div class="prose"><ol class="sk-steps">
+        <li><strong>Prüfen, ob FUOTA zu dir passt.</strong> FUOTA steht für Firmware Update Over the Air. Es ist für Repeater, die schwer zu erreichen sind, damit niemand für jedes Update hinfahren muss. Es ist nicht für alle gedacht. Kommst du leicht an deine Repeater, reicht die normale Firmware.</li>
+        <li><strong>Die Datei für dein Board laden.</strong> Nimm aus dem <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a> die Datei mit <code>-seed-</code> im Namen. Welche das ist und wie du sie einspielst, steht unter <a href="installieren.html">Installieren</a>.</li>
+        <li><strong>Einmal flashen, danach per Funk.</strong> Die erste Installation machst du pro Repeater einmal, per Kabel (USB) oder Bluetooth-OTA wie bei jeder Firmware. Danach kommen Updates per Funk, und du musst nicht mehr hinfahren.</li>
+      </ol></div>
       <div class="stats">
         <div class="stat"><b>10.076 B</b><span>Patch für ein kleines Release (1.17.0 nach 1.17.1) <span class="m meas">gemessen</span></span></div>
         <div class="stat"><b>63</b><span>Datenpakete an einen Nachbarn für dieses Release <span class="m calc">berechnet</span></span></div>
@@ -102,7 +112,7 @@
             wieder die alte <span class="m meas">gemessen</span>.</span></li>
         </ol>
         <div class="ask"><h3>Such die Fehler</h3>
-          <p>Das ist ein Entwurf, nichts davon ist in MeshCore. Wir legen ihn offen, damit du Denkfehler findest,
+          <p>Nichts davon ist in MeshCore. Wir legen das Design offen, damit du Denkfehler findest,
             bevor jemand darauf baut. Am meisten hilft: welche Stelle, und warum es dort bricht. Wenn möglich, mit einem Szenario oder einer Zahl.</p>
           <ul>
             <li>Gibt es Topologien oder Zustände, in denen ein Update trotz Verbindung dauerhaft hängen bleibt?</li>
@@ -126,6 +136,17 @@
       <h2 class="intro-h tiles-h">Die Seiten im Detail</h2>
     </div>
     <div lang="en">
+      <div class="sk-card sk-ok">
+        <p class="sk-tag">This is what you flash: 1.18.0-fuota5</p>
+        <p>v1.18.0-fuota5 is the only release and runs in production. New repeaters get the seed package 1.18 from this release.
+          The version 1.17.1-fuota1 is only a test version. It shows you how an update runs over the air, because it fetches 1.18 by itself.</p>
+      </div>
+      <h2 class="intro-h">In 3 steps</h2>
+      <div class="prose"><ol class="sk-steps">
+        <li><strong>Check that FUOTA fits you.</strong> FUOTA stands for Firmware Update Over the Air. It is for repeaters that are hard to reach. Nobody has to drive out for every update. It is not meant for everyone. If you can easily reach your repeaters, the normal firmware is enough.</li>
+        <li><strong>Download the file for your board.</strong> From the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a>, take the file with <code>-seed-</code> in its name. Which one that is and how you install it is on <a href="installieren.html">Install</a>.</li>
+        <li><strong>Flash once, then over the air.</strong> You install it once per repeater, by cable (USB) or Bluetooth OTA. After that, updates come over the air, and you do not have to drive out again.</li>
+      </ol></div>
       <div class="stats">
         <div class="stat"><b>10,076 B</b><span>patch for a small release (1.17.0 to 1.17.1) <span class="m meas">measured</span></span></div>
         <div class="stat"><b>63</b><span>data packets to one neighbour for this release <span class="m calc">calculated</span></span></div>
@@ -146,7 +167,7 @@
             <span class="m code">checked in the code</span>. If the new firmware does not start, the old one returns. That takes 3 test boots (start attempts) without confirmation <span class="m meas">measured</span>.</span></li>
         </ol>
         <div class="ask"><h3>Find the flaws</h3>
-          <p>This is a draft, none of it is in MeshCore. We lay it open so you find the design errors before anyone builds on it. Your note helps most like this: which passage, and why it breaks there. Where possible, add a scenario or a number.</p>
+          <p>None of it is in MeshCore. We lay the design open so you find the errors before anyone builds on it. Your note helps most like this: which passage, and why it breaks there. Where possible, add a scenario or a number.</p>
           <ul>
             <li>Are there topologies or states in which an update stays stuck despite a connection?</li>
             <li>Can an attacker without the release key do more than slow things down? Where are we too

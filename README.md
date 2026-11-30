@@ -8,7 +8,7 @@
 # MeshCore FUOTA
 
 **Deutsch:** Firmware-Updates über LoRa für MeshCore-Repeater. Dieses Repository enthält vorerst die Beschreibung
-des Entwurfs zur Prüfung und die Anleitung zum Installieren, auf Deutsch und Englisch:
+des Designs zur Prüfung und die Anleitung zum Installieren, auf Deutsch und Englisch:
 **https://meshcore-fuota.de/**
 
 Stand: Basis MeshCore 1.18.0, im Testaufbau gemessen mit FakeTecs (nRF52840, S140 6.1.1), einem

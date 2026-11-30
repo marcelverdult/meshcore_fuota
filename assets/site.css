@@ -160,15 +160,12 @@
   .mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font:700 16px var(--disp);letter-spacing:-.01em;white-space:nowrap}
   .mark img{width:28px;height:28px}
   .mark b{color:#ff5a2a;font-weight:700}
-  .bar .chip-draft{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warn);
-    border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent);
-    padding:3px 8px;border-radius:var(--r-chip);white-space:nowrap}
   .bar .here{margin-left:auto;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .bar .here:empty{display:none}
   .bar .langs{margin-left:auto}
   .bar .here:not(:empty) + .langs{margin-left:0}
   .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent)}
-  @media (max-width:560px){.bar .chip-draft,.bar .here{display:none}}
+  @media (max-width:560px){.bar .here{display:none}}
 
   .langs{border-radius:var(--r-ctl);padding:3px;gap:2px}
   .langs button{border-radius:var(--r-chip);padding:4px 10px}

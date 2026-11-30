@@ -33,7 +33,6 @@
 <body class="has-rail" data-title-de="Installieren · MeshCore FUOTA" data-title-en="Install · MeshCore FUOTA">
 <div class="bar"><div class="bar-in">
   <a class="mark" href="index.html" aria-label="MeshCore FUOTA"><img src="logo/icon.png" alt="" width="28" height="28"><span>MeshCore <b>FUOTA</b></span></a>
-  <span class="chip-draft"><span lang="de">Entwurf zur Prüfung</span><span lang="en">Draft for review</span></span>
   <span class="here" aria-hidden="true"></span>
   <div class="langs" role="group" aria-label="Sprache / language">
     <button type="button" id="btn-de" data-l="de" aria-pressed="true">DE</button>
@@ -66,8 +65,11 @@
         Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release.
         Du spielst es einmal per Kabel auf deinen Repeater und richtest ihn ein.
         Du brauchst nur die Abschnitte 1 bis 7 und die Paket-Tabelle weiter unten. Der Rest ist für Neugierige.</p>
-      <p class="lede">Für einen neuen Repeater gibt es genau 1 Paket: das Seed-Paket 1.18. Du nimmst die Datei für dein Board.
-        Das Basispaket 1.17.1 ist nur noch eine Testversion (Abschnitt 5).</p>
+      <div class="sk-card sk-ok">
+        <p class="sk-tag">1.18.0-fuota5 ist das Release, das du flashst.</p>
+        <p>Für einen neuen Repeater gibt es genau 1 Paket: das Seed-Paket 1.18 aus dem <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a>. Du nimmst die Datei mit <code>-seed-</code> für dein Board.
+          Die Version 1.17.1-fuota1 ist nur eine Testversion, an der du siehst, wie ein Update per Funk abläuft (<a href="#start-testversion">Abschnitt 5</a>). Sie holt sich die 1.18.</p>
+      </div>
     </div>
     <div lang="en">
       <h1>Install: what you need to do</h1>
@@ -75,8 +77,11 @@
         Since 25 November 2026, v1.18.0-fuota5 is the first release.
         You put it on your repeater once by cable and set the repeater up.
         You need only sections 1 to 7 and the package table further down. The rest is for the curious.</p>
-      <p class="lede">A new repeater needs exactly 1 package: the seed package 1.18. You take the file for your board.
-        The base package 1.17.1 is now only a test version (section 5).</p>
+      <div class="sk-card sk-ok">
+        <p class="sk-tag">1.18.0-fuota5 is the release you flash.</p>
+        <p>A new repeater needs exactly 1 package: the seed package 1.18 from the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a>. You take the file with <code>-seed-</code> for your board.
+          The version 1.17.1-fuota1 is only a test version that shows you how an update runs over the air (<a href="#start-testversion">section 5</a>). It fetches 1.18 by itself.</p>
+      </div>
     </div>
   </header>
 
@@ -250,6 +255,36 @@
         Es muss dann nicht mehr alles vom ersten Anbieter kommen.
         Hört ein Repeater mehrere Anbieter, merkt er sich bis zu 4 und wechselt, wenn einer nicht antwortet.</p>
     </div>
+    <div lang="de" class="prose"><h3 id="wer-bekommt">Wer bekommt Updates?</h3></div>
+    <div lang="de" class="sk-card">
+      <p>Hören allein reicht nicht: Region und Rückweg müssen passen.</p>
+      <p>Hast du keinen direkten FUOTA-Nachbarn, müssen sich die Default-Regionen von Anbieter und Empfänger überlappen. Nur dann hören sie sich einmal am Tag per Flood und kennen danach einen Pfad zueinander.
+        Ein Repeater in einer anderen Region bekommt nichts aus deiner. Auch der Rückweg muss funktionieren.</p>
+      <svg viewBox="0 0 520 220" role="img" aria-label="Schema: Zwei Regionen. In Region A bietet ein Anbieter das Update an, Repeater 1 in derselben Region bekommt es. Repeater 2 in Region B bekommt nichts." style="width:100%;max-width:560px;height:auto;display:block;margin:12px auto">
+        <defs><marker id="rg-ar-de" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker></defs>
+        <rect x="8" y="8" width="268" height="204" rx="16" fill="color-mix(in srgb,var(--ok) 8%,var(--surface))" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="296" y="8" width="216" height="204" rx="16" fill="color-mix(in srgb,var(--crit) 6%,var(--surface))" stroke="var(--crit)" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="24" y="34" font-size="15" font-weight="700" fill="var(--fg)">Region A</text>
+        <text x="312" y="34" font-size="15" font-weight="700" fill="var(--fg)">Region B</text>
+        <circle cx="70" cy="120" r="34" fill="var(--accent)"/><text x="70" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">Anbieter</text>
+        <circle cx="210" cy="120" r="36" fill="var(--surface)" stroke="var(--ok)" stroke-width="3"/><text x="210" y="125" text-anchor="middle" font-size="12" fill="var(--fg)">Repeater 1</text>
+        <circle cx="440" cy="120" r="36" fill="var(--surface)" stroke="var(--crit)" stroke-width="3"/><text x="440" y="125" text-anchor="middle" font-size="12" fill="var(--fg)">Repeater 2</text>
+        <line x1="106" y1="120" x2="174" y2="120" stroke="var(--ok)" stroke-width="3" marker-end="url(#rg-ar-de)"/>
+        <path d="M100 96 Q270 20 404 100" fill="none" stroke="var(--crit)" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <path d="M262 55 l16 16 m0 -16 l-16 16" transform="translate(-14 -5)" stroke="var(--crit)" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="210" y="176" text-anchor="middle" font-size="12" fill="var(--ok)" font-weight="600">bekommt das Update</text>
+        <text x="440" y="176" text-anchor="middle" font-size="12" fill="var(--crit)" font-weight="600">bekommt nichts</text>
+      </svg>
+      <p>Dass es dauert, ist Absicht: Die Verteilung läuft langsam, damit das Mesh nicht verstopft. Später kann sie bis zu einer Woche dauern.</p>
+    </div>
+    <div lang="de" class="prose"><h3 id="stand-erkennen">Woran erkenne ich den Stand?</h3></div>
+    <div lang="de" class="sk-card">
+      <p>Am Repeater zeigt <code>fuota info</code> den Fortschritt. Beim Holen steht dort <code>loading update &lt;Kennung&gt;: X of N pages</code>, also wie viele Seiten schon da sind.
+        Ist alles angekommen, steht dort <code>update to build N ready</code>, dazu, wann der Repeater es anwendet <span class="m code">im Code geprüft</span>.</p>
+      <p>Ab Werk wartet ein fertig geholtes Update 7 Tage. <code>fuota auto now</code> installiert es sofort, auch per Remote-CLI (siehe <a href="#alpha-sieben-tage">7 Tage Wartezeit</a>).</p>
+      <p>Im Analyzer füllen sich die Kreise nur, wenn ein Observer die Pakete hört (<a href="#start-analyzer">Abschnitt 6</a>). Siehst du dort nichts, heißt das nicht, dass nichts passiert.</p>
+      <p>Warum es lange dauert: FUOTA sendet absichtlich langsam, höchstens 0,3 % Airtime je Knoten <span class="m code">im Code geprüft</span>.</p>
+    </div>
     <div lang="en" class="sk-card">
       <p>If your repeater heard the offer, it asks back. The question goes back along the way the offer took.
         If it stays unanswered twice, the repeater sends the question once as a flood, so to everybody. That works, but it takes time:
@@ -261,6 +296,36 @@
       <p>With more FUOTA repeaters it gets faster. Every repeater with 1.18 offers the update to its neighbours.
         Then not everything has to come from the first provider.
         If a repeater hears several providers, it remembers up to 4 and switches when one does not answer.</p>
+    </div>
+    <div lang="en" class="prose"><h3 id="wer-bekommt-en">Who gets updates?</h3></div>
+    <div lang="en" class="sk-card">
+      <p>Hearing alone is not enough: the region and the way back must fit.</p>
+      <p>If you have no direct FUOTA neighbour, the default regions of provider and receiver must overlap. Only then do they hear each other once a day by flood and know a path to each other afterwards.
+        A repeater in another region gets nothing from yours. The way back must work too.</p>
+      <svg viewBox="0 0 520 220" role="img" aria-label="Diagram: two regions. In region A a provider offers the update, repeater 1 in the same region gets it. Repeater 2 in region B gets nothing." style="width:100%;max-width:560px;height:auto;display:block;margin:12px auto">
+        <defs><marker id="rg-ar-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker></defs>
+        <rect x="8" y="8" width="268" height="204" rx="16" fill="color-mix(in srgb,var(--ok) 8%,var(--surface))" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="296" y="8" width="216" height="204" rx="16" fill="color-mix(in srgb,var(--crit) 6%,var(--surface))" stroke="var(--crit)" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="24" y="34" font-size="15" font-weight="700" fill="var(--fg)">Region A</text>
+        <text x="312" y="34" font-size="15" font-weight="700" fill="var(--fg)">Region B</text>
+        <circle cx="70" cy="120" r="34" fill="var(--accent)"/><text x="70" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">Provider</text>
+        <circle cx="210" cy="120" r="36" fill="var(--surface)" stroke="var(--ok)" stroke-width="3"/><text x="210" y="125" text-anchor="middle" font-size="12" fill="var(--fg)">Repeater 1</text>
+        <circle cx="440" cy="120" r="36" fill="var(--surface)" stroke="var(--crit)" stroke-width="3"/><text x="440" y="125" text-anchor="middle" font-size="12" fill="var(--fg)">Repeater 2</text>
+        <line x1="106" y1="120" x2="174" y2="120" stroke="var(--ok)" stroke-width="3" marker-end="url(#rg-ar-en)"/>
+        <path d="M100 96 Q270 20 404 100" fill="none" stroke="var(--crit)" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <path d="M262 55 l16 16 m0 -16 l-16 16" transform="translate(-14 -5)" stroke="var(--crit)" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="210" y="176" text-anchor="middle" font-size="12" fill="var(--ok)" font-weight="600">gets the update</text>
+        <text x="440" y="176" text-anchor="middle" font-size="12" fill="var(--crit)" font-weight="600">gets nothing</text>
+      </svg>
+      <p>The slowness is on purpose: distribution runs slowly so that the mesh does not clog up. Later it can take up to a week.</p>
+    </div>
+    <div lang="en" class="prose"><h3 id="stand-erkennen-en">How do I see the progress?</h3></div>
+    <div lang="en" class="sk-card">
+      <p>On the repeater, <code>fuota info</code> shows the progress. While fetching it prints <code>loading update &lt;id&gt;: X of N pages</code>, so how many pages have arrived.
+        Once everything has arrived it prints <code>update to build N ready</code>, plus when the repeater applies it <span class="m code">checked in the code</span>.</p>
+      <p>By default a fully fetched update waits 7 days. <code>fuota auto now</code> installs it at once, also over the remote CLI (see <a href="#alpha-sieben-tage">7 days of delay</a>).</p>
+      <p>In the analyzer the circles fill only when an observer hears the packets (<a href="#start-analyzer">section 6</a>). If you see nothing there, that does not mean nothing is happening.</p>
+      <p>Why it takes long: FUOTA sends slowly on purpose, at most 0.3 % airtime per node <span class="m code">checked in the code</span>.</p>
     </div>
   </section>
 

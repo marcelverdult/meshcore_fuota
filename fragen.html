@@ -33,7 +33,6 @@
 <body class="has-rail" data-title-de="Fragen · MeshCore FUOTA" data-title-en="Questions · MeshCore FUOTA">
 <div class="bar"><div class="bar-in">
   <a class="mark" href="index.html" aria-label="MeshCore FUOTA"><img src="logo/icon.png" alt="" width="28" height="28"><span>MeshCore <b>FUOTA</b></span></a>
-  <span class="chip-draft"><span lang="de">Entwurf zur Prüfung</span><span lang="en">Draft for review</span></span>
   <span class="here" aria-hidden="true"></span>
   <div class="langs" role="group" aria-label="Sprache / language">
     <button type="button" id="btn-de" data-l="de" aria-pressed="true">DE</button>
@@ -202,6 +201,83 @@
           <p>Normal repeaters stay unchanged. They only do what they already do. They flood group data and forward packets with a path. A node that joins later can hear an offer. That takes 3 weeks after the last flood at most. That holds as long as a provider with a default region holds the campaign <span class="m code">checked in the code</span>.</p>
           <p>A flood replayed daily holds the provider back only up to the limit. The limit is 3 days after its last flood <span class="m code">checked in the code</span>. In the weekly phase it is 3 weeks <span class="m code">checked in the code</span>. Open points on this are under <a href="#luecken">What is still open</a>.</p>
           <p>The flooded offer shows the way, request and data travel along the path <span class="m meas">measured</span>. That also works when the node hears a neighbour that does not hear it <span class="m meas">measured</span>. A flooded offer counts only with a valid ticket <span class="m code">checked in the code</span>. That is not measured on air. Several normal repeaters in a row are not checked yet <span class="m open">open</span>. Whether they pass on every flooded offer and every retract is not checked either <span class="m open">open</span>. Evidence: <a href="funk.html#weiter">On air: forwarding</a>, <a href="sicherheit.html#warum">Safety: arguments</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="missverstaendnisse">
+    <div lang="de" class="prose">
+      <h2>Häufige Missverständnisse</h2>
+      <p>Diese Fragen kamen in der Community immer wieder. Die Antworten halten fest, was wir selbst bestätigt haben.</p>
+    </div>
+    <div lang="de" class="faq">
+        <div class="qa"><h3>Für wen ist FUOTA gedacht?</h3>
+          <p>FUOTA ist für Repeater, die schwer zu erreichen sind, damit niemand für jedes Update hinfahren oder einen Termin abstimmen muss. Es ist nicht als Firmware für alle gedacht. Kommst du leicht an deine Repeater, brauchst du es nicht.</p>
+        </div>
+        <div class="qa"><h3>Kann ich FUOTA ohne Vor-Ort-Besuch installieren?</h3>
+          <p>Nein. Die erste Installation machst du pro Repeater einmal, per Bluetooth-OTA oder USB, wie bei jeder Firmware. Danach kommen Updates per Funk, und du musst für diesen Repeater nicht mehr hin.</p>
+        </div>
+        <div class="qa"><h3>Welche Datei flashe ich, und wie läuft ein Update ab?</h3>
+          <p>Du flashst das Seed-Paket 1.18 aus dem <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a>. Das ist bisher das einzige Release. Die 1.17.1-fuota1 ist nur eine Testversion: Damit siehst du, wie ein Update per Funk abläuft, denn sie holt sich die 1.18 selbst. Spätere Updates holt sich der Repeater per Funk.</p>
+          <p>Neue Versionen laufen in zwei Phasen. Erst erscheint das Basispaket (BASE) zum Testen auf Fehler. Wenn nichts auffällt, folgt das Seed-Paket (SEED), das die Update-Kampagne ins Feld bringt und das jeder einspielen kann, der leicht an einen Repeater kommt. Probier eine neue Version zuerst an einem Repeater, der auf dem Tisch liegt. Die Schritte stehen unter <a href="installieren.html#start-gruppe">Installieren</a>.</p>
+        </div>
+        <div class="qa"><h3>Warum dauert ein Update so lange?</h3>
+          <p>Das ist Absicht. FUOTA-Pakete sollen höchstens 0,3 % der Airtime beanspruchen, damit das Mesh nicht verstopft, auch wenn viele Repeater gleichzeitig updaten. Später kann die Verteilung bis zu einer Woche dauern.</p>
+        </div>
+        <div class="qa"><h3>Woran sehe ich den Stand?</h3>
+          <p>Am Repeater zeigt <code>fuota info</code> den Fortschritt. Ist ein Update komplett angekommen, installiert <code>fuota auto now</code> es sofort, das geht auch per Remote-CLI. Im Analyzer (Tab FUOTA) füllen sich die Kreise nur, wenn ein Observer die Pakete hört. Mehr dazu unter <a href="installieren.html#stand-erkennen">Installieren</a>.</p>
+        </div>
+        <div class="qa"><h3>Warum bekomme ich kein Update, obwohl ich einen FUOTA-Nachbarn höre?</h3>
+          <p>Hören allein reicht nicht. Die Default-Regionen müssen zueinander passen, damit sich die Repeater einmal am Tag per Flood hören und einen Weg kennen. Aus einer anderen Region bekommst du nichts. Auch der Rückweg muss funktionieren. Eine Skizze steht unter <a href="installieren.html#wer-bekommt">Wer bekommt Updates?</a>.</p>
+        </div>
+        <div class="qa"><h3>Ändert FUOTA meine Einstellungen oder meinen Key?</h3>
+          <p>Nein. FUOTA überschreibt nie Einstellungen und verwaltet keine, die Repeater bleiben unabhängig. Darum gibt es auch keine Standardwerte für neue Optionen. Hast du aktualisiert statt neu geflasht, setze bitte <code>set flood.max.type req 5</code>, <code>set flood.max.type response 5</code> und <code>set flood.max.type anonreq 5</code>.</p>
+        </div>
+        <div class="qa"><h3>Kann ich FUOTA mit anderer Firmware kombinieren?</h3>
+          <p>Nein. FUOTA passt nur zu FUOTA, damit nicht viele unterschiedliche Updates durchs Mesh laufen. Die Filterfunktionen gibt es auch ohne FUOTA in der Firmware <a href="https://github.com/marcelverdult/meshcore_filter">meshcore_filter</a>.</p>
+        </div>
+        <div class="qa"><h3>Was filtert FUOTA, und nach Key oder Hash?</h3>
+          <p>Paket- und Channel-Filter. Channels werden nach dem Key geprüft, nicht nur nach dem kurzen Hash. Ein anderer Channel mit gleichem Hash wird deshalb nicht fälschlich gefiltert. Die Standardwerte stehen auf der <a href="funk.html#filter">Funk-Seite unter Filter</a>.</p>
+        </div>
+        <div class="qa"><h3>Warum ist FUOTA nicht Open Source?</h3>
+          <p>Wenn jeder eine eigene Variante mit eigenem Key ins Mesh bringt, laufen bald viele inkompatible Versionen durchs Netz und verstopfen es. Releases und Doku sind öffentlich.</p>
+        </div>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Common misunderstandings</h2>
+      <p>These questions kept coming up in the community. The answers record what we have confirmed ourselves.</p>
+    </div>
+    <div lang="en" class="faq">
+        <div class="qa"><h3>Who is FUOTA for?</h3>
+          <p>FUOTA is for repeaters that are hard to reach, so that nobody has to drive out for every update or arrange a date. It is not meant as firmware for everyone. If you can easily reach your repeaters, you do not need it.</p>
+        </div>
+        <div class="qa"><h3>Can I install FUOTA without a visit on site?</h3>
+          <p>No. You install it once per repeater, by Bluetooth OTA or USB, like any firmware. After that, updates come over the air, and you do not have to go to that repeater again.</p>
+        </div>
+        <div class="qa"><h3>Which file do I flash, and how does an update run?</h3>
+          <p>You flash the seed package 1.18 from the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a>. That is the only release so far. 1.17.1-fuota1 is only a test version: it shows you how an update runs over the air, because it fetches 1.18 by itself. The repeater fetches later updates over the air.</p>
+          <p>New versions run in two phases. First the base package (BASE) appears for testing for faults. If nothing stands out, the seed package (SEED) follows. It brings the update campaign into the field, and anyone who can easily reach a repeater can install it. Try a new version first on a repeater that sits on your desk. The steps are under <a href="installieren.html#start-gruppe">Install</a>.</p>
+        </div>
+        <div class="qa"><h3>Why does an update take so long?</h3>
+          <p>That is on purpose. FUOTA packets are meant to take at most 0.3 % of the airtime, so that the mesh does not clog up, even when many repeaters update at once. Later, distribution can take up to a week.</p>
+        </div>
+        <div class="qa"><h3>How do I see the progress?</h3>
+          <p>On the repeater, <code>fuota info</code> shows the progress. Once an update has fully arrived, <code>fuota auto now</code> installs it at once, also over the remote CLI. In the analyzer (FUOTA tab) the circles fill only when an observer hears the packets. More under <a href="installieren.html#stand-erkennen-en">Install</a>.</p>
+        </div>
+        <div class="qa"><h3>Why do I get no update although I hear a FUOTA neighbour?</h3>
+          <p>Hearing is not enough. The default regions must fit each other, so that the repeaters hear each other once a day by flood and know a way. From another region you get nothing. The way back must work too. A sketch is under <a href="installieren.html#wer-bekommt-en">Who gets updates?</a>.</p>
+        </div>
+        <div class="qa"><h3>Does FUOTA change my settings or my key?</h3>
+          <p>No. FUOTA never overwrites settings and manages none, the repeaters stay independent. That is why new options get no default values. If you updated instead of flashing fresh, please set <code>set flood.max.type req 5</code>, <code>set flood.max.type response 5</code> and <code>set flood.max.type anonreq 5</code>.</p>
+        </div>
+        <div class="qa"><h3>Can I combine FUOTA with other firmware?</h3>
+          <p>No. FUOTA fits only FUOTA, so that not many different updates run through the mesh. The filter functions also exist without FUOTA in the firmware <a href="https://github.com/marcelverdult/meshcore_filter">meshcore_filter</a>.</p>
+        </div>
+        <div class="qa"><h3>What does FUOTA filter, and by key or by hash?</h3>
+          <p>Packet and channel filters. Channels are checked by their key, not only by the short hash. Another channel with the same hash is therefore not filtered by mistake. The defaults are on the <a href="funk.html#filter">radio page under Filter</a>.</p>
+        </div>
+        <div class="qa"><h3>Why is FUOTA not open source?</h3>
+          <p>If everyone brings their own variant with their own key into the mesh, soon many incompatible versions run through the network and clog it. Releases and documentation are public.</p>
+        </div>
     </div>
   </section>
 
