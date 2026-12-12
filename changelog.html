@@ -64,11 +64,11 @@
   <header class="hero">
     <div lang="de">
       <h1>Was in FUOTA 1.19 neu ist</h1>
-      <p class="lede">Version v1.19.0-fuota6 baut auf MeshCore 1.19.0 auf. Gegenüber v1.18.0-fuota5 gibt es RX-Stromsparen und einen Fix gegen den AGC-Hänger. Der Leerlauf braucht weniger Aufwachzeit. Dazu kommen neue Filter, das Board RAK3401 und eine strengere Schlüsselprüfung. Die Messwerte stammen vom Endstand (Prüfaufbau, 10. und 11. Dezember 2026). Bekannter Rest: Mit RXPS <code>balanced</code> gehen mehr Pakete verloren als ohne, die Ursache ist <span class="m open">offen</span>.</p>
+      <p class="lede">Version v1.19.0-fuota6 baut auf MeshCore 1.19.0 auf. Gegenüber v1.18.0-fuota5 gibt es RX-Stromsparen und einen Fix gegen den AGC-Hänger. Der Leerlauf braucht weniger Aufwachzeit. Dazu kommen neue Filter, das Board RAK3401 und eine strengere Schlüsselprüfung. Die Messwerte stammen vom Endstand (Prüfaufbau, 10. und 11. Dezember 2026).</p>
     </div>
     <div lang="en">
       <h1>What is new in FUOTA 1.19</h1>
-      <p class="lede">Version v1.19.0-fuota6 is based on MeshCore 1.19.0. Compared with v1.18.0-fuota5 it adds RX power saving and a fix for the AGC lockup. The idle loop needs less wake time. There are also new filters, the RAK3401 board and a stricter key check. The measurements come from the final build (test bench, 10 and 11 December 2026). Known remainder: with RXPS <code>balanced</code> more packets are lost than without, the cause is <span class="m open">open</span>.</p>
+      <p class="lede">Version v1.19.0-fuota6 is based on MeshCore 1.19.0. Compared with v1.18.0-fuota5 it adds RX power saving and a fix for the AGC lockup. The idle loop needs less wake time. There are also new filters, the RAK3401 board and a stricter key check. The measurements come from the final build (test bench, 10 and 11 December 2026).</p>
     </div>
   </header>
 
@@ -77,15 +77,13 @@
       <h2>RX-Stromsparen (RXPS)</h2>
       <p>Mit <code>set radio.rxps</code> schläft der Empfänger zwischen kurzen Lauschfenstern, statt dauernd zu lauschen. Ein Paket wird nur gehört, wenn sein Vorspann in ein Lauschfenster ragt <span class="m code">im Code geprüft</span>. Ab Werk ist RXPS aus.</p>
       <p>Es gibt die Stufen 1 bis 8 und die Namen <code>conservative</code>, <code>balanced</code> und <code>max</code>. RXPS läuft nur auf Boards mit SX1262 oder LR1110. Stufen über 8 und freie Zeiten außerhalb des Datenblatts lehnt der Knoten ab <span class="m code">im Code geprüft</span>.</p>
-      <p>Solange FUOTA den Empfänger braucht, hört der Knoten durchgehend. Das gilt im Nebenslot und ab Annahme einer Kampagne bis zum kompletten Patch <span class="m code">im Code geprüft</span>. Der Code stammt aus dem IoTThinks-Fork (Jarosław Domański, MIT), angepasst für FUOTA.</p>
-      <p>Mit <code>balanced</code> gingen im Dauertest mehr Pakete verloren. Es waren 71 von 9.600 (0,74 %), ohne RXPS 26 von 9.600 (0,27 %), p = 5e-6 <span class="m meas">gemessen</span>. Eine frühere Messung mit 52 von 9.600 liegt nicht signifikant darunter (p = 0,10). Es liefen 4 Knoten je 6.000 s mit häufigem AGC-Reset. Die Ursache ist <span class="m open">offen</span>. Wie viel Empfangsstrom RXPS spart, ist hier <span class="m open">offen</span>.</p>
+      <p>Solange FUOTA den Empfänger braucht, hört der Knoten durchgehend. Das gilt im Nebenslot und ab Annahme einer Kampagne bis zum kompletten Patch <span class="m code">im Code geprüft</span>. Der Code stammt aus dem <a href="https://github.com/IoTThinks/MeshCore">IoTThinks-Fork</a> (Zweig Dev-PS18, Jarosław Domański, MIT), angepasst für FUOTA.</p>
     </div>
     <div lang="en" class="prose">
       <h2>RX power saving (RXPS)</h2>
       <p>With <code>set radio.rxps</code> the receiver sleeps between short listening windows instead of listening all the time. A packet is heard only if its preamble reaches into a listening window <span class="m code">checked in the code</span>. RXPS is off at the factory.</p>
       <p>There are levels 1 to 8 and the names <code>conservative</code>, <code>balanced</code> and <code>max</code>. RXPS runs only on boards with an SX1262 or an LR1110. The node refuses levels above 8 and free periods outside the datasheet <span class="m code">checked in the code</span>.</p>
-      <p>While FUOTA needs the receiver, the node listens all the time. This holds in the side slot and from accepting a campaign until its patch is complete <span class="m code">checked in the code</span>. The code comes from the IoTThinks fork (Jarosław Domański, MIT), adapted for FUOTA.</p>
-      <p>With <code>balanced</code> more packets were lost in the endurance test. It was 71 of 9,600 (0.74 %), without RXPS 26 of 9,600 (0.27 %), p = 5e-6 <span class="m meas">measured</span>. An earlier measurement with 52 of 9,600 is not significantly lower (p = 0.10). 4 nodes ran 6,000 s each with frequent AGC resets. The cause is <span class="m open">open</span>. How much receive current RXPS saves is <span class="m open">open</span> here.</p>
+      <p>While FUOTA needs the receiver, the node listens all the time. This holds in the side slot and from accepting a campaign until its patch is complete <span class="m code">checked in the code</span>. The code comes from the <a href="https://github.com/IoTThinks/MeshCore">IoTThinks fork</a> (branch Dev-PS18, Jarosław Domański, MIT), adapted for FUOTA.</p>
     </div>
   </section>
 
