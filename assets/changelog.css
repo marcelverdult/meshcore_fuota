@@ -1,0 +1,2 @@
+/* the last sections are short: without this the page ends before "Basis" reaches the top bar, which then keeps naming the last section */
+#update{min-height:calc(100vh - 160px)}

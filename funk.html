@@ -46,6 +46,7 @@
       <li><a href="index.html"><span lang="de">Überblick</span><span lang="en">Overview</span></a></li>
       <li><a href="installieren.html"><span lang="de">Installieren</span><span lang="en">Install</span></a></li>
       <li><a href="werkzeug.html"><span lang="de">Werkzeug</span><span lang="en">Tool</span></a></li>
+      <li><a href="changelog.html"><span lang="de">Neu in 1.19</span><span lang="en">New in 1.19</span></a></li>
       <li><a href="kurz.html"><span lang="de">Kurz beantwortet</span><span lang="en">Short answers</span></a></li>
       <li><a href="filter.html"><span lang="de">Filter</span><span lang="en">Filters</span></a></li>
       <li><a href="ablauf.html"><span lang="de">Ablauf</span><span lang="en">How it runs</span></a></li>
@@ -958,6 +959,171 @@
         <li>BLE-OTA and the SoftDevice during sleep <span class="m open">open</span>.</li>
         <li>Boards other than the two test nodes, and a provider with the command on <span class="m open">open</span>.</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="rxps">
+    <div lang="de" class="prose">
+      <h2>Empfang im Duty-Cycle (<code>radio.rxps</code>)</h2>
+      <p>RXPS steht für RX Power Saving, Stromsparen beim Empfang. Der Empfänger schläft zwischen kurzen
+        Lauschfenstern. Ein Paket erkennt er, solange die Präambel des Senders ein Fenster trifft. Das spart Empfangsstrom.
+        RXPS hat nichts mit GPS zu tun. Es ist auch unabhängig von <a href="#powersaving"><code>powersaving</code></a>, das den
+        Prozessor schlafen legt. Jedes von beiden läuft ohne das andere.</p>
+      <h3>Befehle und Werte</h3>
+      <p>Ab Werk ist RXPS aus. Der Wert bleibt über einen Neustart erhalten, weil er in der Einstellungsdatei liegt.
+        <code>get radio.rxps</code> zeigt den Zustand. <code>set radio.rxps</code> mit einem Wert ändert ihn sofort, ohne Neustart.
+        Nur Boards mit SX1262 oder LR1110 können RXPS. Auf anderen Boards antwortet <code>set radio.rxps on</code> mit einem Fehler.
+        <code>get</code> zeigt dort <code>supported=no</code> <span class="m code">im Code geprüft</span>.</p>
+      <p>Erlaubt sind genau diese Werte:</p>
+      <ul>
+        <li><code>off</code>: Dauerempfang.</li>
+        <li><code>on</code> oder <code>conservative</code>: Stufe 3.</li>
+        <li><code>balanced</code>: Stufe 6.</li>
+        <li><code>max</code>: Stufe 8, die höchste erlaubte. <code>max preamble 16</code> und <code>max preamble 32</code> wählen die Präambel.</li>
+        <li><code>level 1</code> bis <code>level 8</code>, optional mit <code>preamble 16</code> oder <code>preamble 32</code>. Stufe 1 ist die vorsichtigste, Stufe 8 schläft am längsten.</li>
+        <li>Zwei Zahlen <code>&lt;rx_us&gt; &lt;sleep_us&gt;</code> in Mikrosekunden, jede von 1000 bis 30000000. Der Knoten nimmt sie nur an, wenn sie die Bedingung des Datenblatts einhalten.</li>
+      </ul>
+      <p>Der Parser ist streng. Es gilt Kleinschreibung, genau ein Leerzeichen zwischen den Wörtern und keine führende Null.
+        Alles andere lehnt der Knoten mit einer Fehlermeldung ab und ändert nichts.
+        <code>overdrive</code>, <code>riskyWorkingMax</code> und die Stufen 9 und 10 gibt es nicht. Sie verletzen die Timer-Bedingung
+        des Funkchips aus dem Datenblatt. Der Knoten lehnt sie ab <span class="m code">im Code geprüft</span>.</p>
+      <h3>Voreinstellungen und Zahlen</h3>
+      <p>Die Namen <code>on</code>, <code>conservative</code>, <code>balanced</code> und <code>max</code> rechnen mit 16 Symbolen Präambel.
+        Das ist der ungünstigste Fall in einem gemischten Mesh. <code>level N</code> ohne <code>preamble</code> folgt dem Spreizfaktor:
+        32 Symbole bei SF5 bis SF8, 16 Symbole ab SF9. Bei 32 Symbolen darf der Empfänger länger schlafen.
+        Darum spart <code>balanced</code> bei SF7 weniger als <code>level 6</code>. Die Tabelle zeigt Rechenwerte der
+        Firmware bei 62,5 kHz <span class="m calc">berechnet</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Receive duty cycle (<code>radio.rxps</code>)</h2>
+      <p>RXPS stands for RX Power Saving. The receiver sleeps between short listening windows.
+        It detects a packet as long as the preamble of the sender hits a window. This saves receive current.
+        RXPS has nothing to do with GPS. It is also independent of <a href="#powersaving"><code>powersaving</code></a>, which puts the
+        processor to sleep. Either one runs without the other.</p>
+      <h3>Commands and values</h3>
+      <p>RXPS is off from the factory. The value survives a reboot because it is kept in the settings file.
+        <code>get radio.rxps</code> shows the state. <code>set radio.rxps</code> with a value changes it at once, without a reboot.
+        Only boards with an SX1262 or an LR1110 can do RXPS. On other boards <code>set radio.rxps on</code> answers an error.
+        <code>get</code> shows <code>supported=no</code> there <span class="m code">checked in the code</span>.</p>
+      <p>Exactly these values are allowed:</p>
+      <ul>
+        <li><code>off</code>: continuous receive.</li>
+        <li><code>on</code> or <code>conservative</code>: level 3.</li>
+        <li><code>balanced</code>: level 6.</li>
+        <li><code>max</code>: level 8, the highest allowed. <code>max preamble 16</code> and <code>max preamble 32</code> pick the preamble.</li>
+        <li><code>level 1</code> to <code>level 8</code>, optionally with <code>preamble 16</code> or <code>preamble 32</code>. Level 1 is the most careful, level 8 sleeps the longest.</li>
+        <li>Two numbers <code>&lt;rx_us&gt; &lt;sleep_us&gt;</code> in microseconds, each from 1000 to 30000000. The node accepts them only if they meet the condition of the datasheet.</li>
+      </ul>
+      <p>The parser is strict. Lowercase is required, exactly one blank between the words, and no leading zero.
+        The node refuses anything else with an error message and changes nothing.
+        <code>overdrive</code>, <code>riskyWorkingMax</code> and the levels 9 and 10 do not exist. They break the timer condition
+        of the radio chip from the datasheet. The node refuses them <span class="m code">checked in the code</span>.</p>
+      <h3>Presets and numbers</h3>
+      <p>The names <code>on</code>, <code>conservative</code>, <code>balanced</code> and <code>max</code> plan for a 16 symbol preamble.
+        That is the worst case in a mixed mesh. <code>level N</code> without <code>preamble</code> follows the spreading factor:
+        32 symbols at SF5 to SF8, 16 symbols from SF9. With 32 symbols the receiver may sleep longer.
+        So <code>balanced</code> saves less than <code>level 6</code> at SF7. The table shows calculated values of the
+        firmware at 62.5 kHz <span class="m calc">calculated</span>.</p>
+    </div>
+    <div lang="de" class="tscroll">
+      <table>
+        <tr><th>Befehl</th><th>SF</th><th>Lauschen</th><th>Schlafen</th><th>Zeit im Empfang</th></tr>
+        <tr><td><code>conservative</code></td><td class="n">7</td><td class="n">28.391 µs</td><td class="n">5.741 µs</td><td class="n">83 %</td></tr>
+        <tr><td><code>balanced</code></td><td class="n">7</td><td class="n">25.313 µs</td><td class="n">11.882 µs</td><td class="n">68 %</td></tr>
+        <tr><td><code>max</code></td><td class="n">7</td><td class="n">23.266 µs</td><td class="n">15.975 µs</td><td class="n">59 %</td></tr>
+        <tr><td><code>level 6</code> (32 Symbole)</td><td class="n">7</td><td class="n">25.329 µs</td><td class="n">44.647 µs</td><td class="n">36 %</td></tr>
+        <tr><td><code>balanced</code></td><td class="n">8</td><td class="n">49.329 µs</td><td class="n">23.757 µs</td><td class="n">67 %</td></tr>
+        <tr><td><code>level 6</code> (32 Symbole)</td><td class="n">8</td><td class="n">49.344 µs</td><td class="n">89.288 µs</td><td class="n">36 %</td></tr>
+      </table>
+    </div>
+    <div lang="en" class="tscroll">
+      <table>
+        <tr><th>Command</th><th>SF</th><th>Listening</th><th>Sleeping</th><th>Time receiving</th></tr>
+        <tr><td><code>conservative</code></td><td class="n">7</td><td class="n">28,391 µs</td><td class="n">5,741 µs</td><td class="n">83 %</td></tr>
+        <tr><td><code>balanced</code></td><td class="n">7</td><td class="n">25,313 µs</td><td class="n">11,882 µs</td><td class="n">68 %</td></tr>
+        <tr><td><code>max</code></td><td class="n">7</td><td class="n">23,266 µs</td><td class="n">15,975 µs</td><td class="n">59 %</td></tr>
+        <tr><td><code>level 6</code> (32 symbols)</td><td class="n">7</td><td class="n">25,329 µs</td><td class="n">44,647 µs</td><td class="n">36 %</td></tr>
+        <tr><td><code>balanced</code></td><td class="n">8</td><td class="n">49,329 µs</td><td class="n">23,757 µs</td><td class="n">67 %</td></tr>
+        <tr><td><code>level 6</code> (32 symbols)</td><td class="n">8</td><td class="n">49,344 µs</td><td class="n">89,288 µs</td><td class="n">36 %</td></tr>
+      </table>
+    </div>
+    <div lang="de" class="prose">
+      <p>Der Schlaf wird nie kürzer, als der Chip zum Aufwachen braucht. Bei SF7 und 62,5 kHz sind das 2850 µs.
+        Darum schläft Stufe 1 dort 2850 µs, obwohl die Stufe allein 1638 µs verlangt <span class="m calc">berechnet</span>.
+        Jede Stufe hält außerdem die Timer-Bedingung des Datenblatts ein <span class="m code">im Code geprüft</span>.</p>
+      <h3>Was <code>get radio.rxps</code> zeigt</h3>
+      <p>Ein Beispiel: <code>&gt; desired=on,effective=armed,supported=yes,err=0,fail=0,level=6,catch=10.2,preamble=16,rx=25313,sleep=11882</code></p>
+      <ul>
+        <li><code>desired</code>: <code>on</code> oder <code>off</code>, wie es eingestellt ist.</li>
+        <li><code>effective</code>: <code>armed</code> (der Duty-Cycle läuft), <code>continuous</code> (Dauerempfang) oder <code>suspended</code> (RXPS ist an, FUOTA hält den Empfänger an).</li>
+        <li><code>supported</code>: <code>yes</code> bei SX1262 und LR1110, sonst <code>no</code>.</li>
+        <li><code>err</code> und <code>fail</code>: der letzte Fehlercode des Funkchips und die Zahl der Fehlversuche. Nach 3 Fehlversuchen in Folge gibt der Knoten auf und lauscht dauernd, bis sich die Einstellung ändert.</li>
+        <li><code>level</code> und <code>catch</code>: die Stufe und die Symbole der Sender-Präambel, die ein Fenster im ungünstigsten Fall noch fängt.</li>
+        <li><code>preamble</code>, <code>rx</code> und <code>sleep</code>: das Profil und die Zeiten in Mikrosekunden für den aktuellen Spreizfaktor und die Bandbreite. <code>preamble=0</code> heißt: das Profil folgt dem Spreizfaktor.</li>
+        <li><code>erx</code> und <code>eslp</code> kommen nur dazu, wenn der Funkchip die Zeiten ändern musste.</li>
+      </ul>
+      <p>Die Stufe bleibt gespeichert, die Zeiten werden neu gerechnet. Das passiert nach einem Neustart und wenn <code>tempradio</code> beginnt und endet.
+        Passt kein Fenster zu den neuen Funkwerten, lauscht der Knoten dauernd <span class="m code">im Code geprüft</span>.</p>
+      <h3>RXPS und FUOTA</h3>
+      <p>Der Duty-Cycle fängt nur Pakete, deren Präambel in ein Fenster reicht. Zwei FUOTA-Phasen können sich darauf nicht verlassen.
+        Dann pausiert RXPS von selbst, und der Empfänger lauscht dauernd. <code>get</code> zeigt <code>effective=suspended</code>. Das gilt:</p>
+      <ul>
+        <li>während eines Nebenslots, samt der Haltezeit danach,</li>
+        <li>von der Annahme einer Kampagne, bis ihr Patch fertig ist, Pausen eingeschlossen,</li>
+        <li>solange ein neueres Manifest geholt wird.</li>
+      </ul>
+      <p>Danach arbeitet RXPS wieder. Eine fertige Kampagne, die der Knoten nur bedient, unterbricht RXPS nicht <span class="m code">im Code geprüft</span>.</p>
+      <p>Eine Folge: Ein Pull, den niemand mehr bedient, hält den Dauerempfang. Er endet mit <code>fuota forget</code>
+        oder wenn eine neue Kampagne kommt. In dieser Zeit spart RXPS keinen Strom <span class="m code">im Code geprüft</span>.</p>
+      <h3>Was fehlt</h3>
+      <ul>
+        <li>Die Stromaufnahme mit RXPS am Brett ist noch nicht gemessen <span class="m open">offen</span>.</li>
+        <li>Die Empfangsverluste mit RXPS an sind noch nicht gemessen <span class="m open">offen</span>.</li>
+        <li>Fremde Sender mit kürzerer Präambel als das Profil sind ungeprüft <span class="m open">offen</span>.</li>
+      </ul>
+      <h3>Herkunft</h3>
+      <p>Die Funktion stammt aus EasySkyMesh von IoTThinks (<a href="https://github.com/IoTThinks/MeshCore">github.com/IoTThinks/MeshCore</a>, Zweig Dev-PS18).
+        Der Autor ist Jarosław Domański (<a href="https://github.com/Dom4n">github.com/Dom4n</a>). Die Lizenz ist MIT.
+        FUOTA hat sie angepasst: strenger Parser, Stufen über <code>max</code> gesperrt, ab Werk aus und Dauerempfang während FUOTA.</p>
+    </div>
+    <div lang="en" class="prose">
+      <p>The sleep never gets shorter than the chip needs to wake up. At SF7 and 62.5 kHz that is 2850 µs.
+        So level 1 sleeps 2850 µs there, although the level alone asks for 1638 µs <span class="m calc">calculated</span>.
+        Every level also keeps the timer condition of the datasheet <span class="m code">checked in the code</span>.</p>
+      <h3>What <code>get radio.rxps</code> shows</h3>
+      <p>An example: <code>&gt; desired=on,effective=armed,supported=yes,err=0,fail=0,level=6,catch=10.2,preamble=16,rx=25313,sleep=11882</code></p>
+      <ul>
+        <li><code>desired</code>: <code>on</code> or <code>off</code>, as set.</li>
+        <li><code>effective</code>: <code>armed</code> (the duty cycle runs), <code>continuous</code> (continuous receive) or <code>suspended</code> (RXPS is on, FUOTA keeps the receiver on).</li>
+        <li><code>supported</code>: <code>yes</code> with an SX1262 or an LR1110, otherwise <code>no</code>.</li>
+        <li><code>err</code> and <code>fail</code>: the last error code of the radio chip and the number of failed attempts. After 3 failed attempts in a row the node gives up and listens all the time until the setting changes.</li>
+        <li><code>level</code> and <code>catch</code>: the level and the symbols of the sender's preamble that a window still catches in the worst case.</li>
+        <li><code>preamble</code>, <code>rx</code> and <code>sleep</code>: the profile and the periods in microseconds for the current spreading factor and bandwidth. <code>preamble=0</code> means the profile follows the spreading factor.</li>
+        <li><code>erx</code> and <code>eslp</code> are added only when the radio chip had to change the periods.</li>
+      </ul>
+      <p>The level stays stored, the periods are worked out again. This happens after a reboot and when <code>tempradio</code> starts and ends.
+        If no window fits the new radio values, the node listens all the time <span class="m code">checked in the code</span>.</p>
+      <h3>RXPS and FUOTA</h3>
+      <p>The duty cycle catches only packets whose preamble reaches into a window. Two FUOTA phases cannot rely on that.
+        RXPS then pauses by itself, and the receiver listens all the time. <code>get</code> shows <code>effective=suspended</code>. This holds:</p>
+      <ul>
+        <li>during a side slot, including the hold time after it,</li>
+        <li>from accepting a campaign until its patch is complete, pauses included,</li>
+        <li>while a newer manifest is being fetched.</li>
+      </ul>
+      <p>After that RXPS works again. A complete campaign that the node only serves does not interrupt RXPS <span class="m code">checked in the code</span>.</p>
+      <p>One consequence: a pull that nobody serves any more keeps the receiver on. It ends with <code>fuota forget</code>
+        or when a new campaign arrives. During that time RXPS saves no power <span class="m code">checked in the code</span>.</p>
+      <h3>What is missing</h3>
+      <ul>
+        <li>The power draw with RXPS on a board is not measured yet <span class="m open">open</span>.</li>
+        <li>The receive losses with RXPS on are not measured yet <span class="m open">open</span>.</li>
+        <li>Foreign senders with a shorter preamble than the profile are unchecked <span class="m open">open</span>.</li>
+      </ul>
+      <h3>Origin</h3>
+      <p>The function comes from EasySkyMesh by IoTThinks (<a href="https://github.com/IoTThinks/MeshCore">github.com/IoTThinks/MeshCore</a>, branch Dev-PS18).
+        The author is Jarosław Domański (<a href="https://github.com/Dom4n">github.com/Dom4n</a>). The licence is MIT.
+        FUOTA adapted it: strict parser, levels above <code>max</code> blocked, off from the factory, and continuous receive during FUOTA.</p>
     </div>
   </section>
 

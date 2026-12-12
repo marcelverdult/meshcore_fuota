@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neu in 1.19 · MeshCore FUOTA</title>
+<meta name="description" content="MeshCore FUOTA: firmware updates over LoRa for MeshCore repeaters, field proven design (DE/EN)">
+<meta property="og:title" content="Neu in 1.19 · MeshCore FUOTA">
+<meta property="og:description" content="Firmware updates over LoRa for MeshCore repeaters, field proven design (DE/EN)">
+<meta property="og:image" content="https://meshcore-fuota.de/logo/logo-dark.png">
+<link rel="icon" type="image/png" sizes="16x16" href="logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="logo/favicon-48.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function () {
+  // before the first paint: forward old section links of the single page, then pick the language
+  // (#de / #en, saved choice, else the browser language) so the other language never flashes
+  var moved = window.fuotaMoved = {}, h = location.hash.slice(1);
+  if (moved[h]) { location.replace(moved[h] + "#" + h); return; }
+  var l = (h === "de" || h === "en") ? h : null;
+  if (!l) { try { l = localStorage.getItem("fuota-lang"); } catch (e) {} }
+  if (l !== "de" && l !== "en") l = (navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.setAttribute("lang", l);
+})();
+</script>
+<link rel="stylesheet" href="assets/changelog.css">
+</head>
+<body class="has-rail" data-title-de="Neu in 1.19 · MeshCore FUOTA" data-title-en="New in 1.19 · MeshCore FUOTA">
+<div class="bar"><div class="bar-in">
+  <a class="mark" href="index.html" aria-label="MeshCore FUOTA"><img src="logo/icon.png" alt="" width="28" height="28"><span>MeshCore <b>FUOTA</b></span></a>
+  <span class="here" aria-hidden="true"></span>
+  <div class="langs" role="group" aria-label="Sprache / language">
+    <button type="button" id="btn-de" data-l="de" aria-pressed="true">DE</button>
+    <button type="button" id="btn-en" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div><div class="progress"></div></div>
+<nav class="rail" aria-hidden="true"></nav>
+<div class="wrap">
+  <nav class="pages" aria-label="Seiten / pages">
+    <ul>
+      <li><a href="index.html"><span lang="de">Überblick</span><span lang="en">Overview</span></a></li>
+      <li><a href="installieren.html"><span lang="de">Installieren</span><span lang="en">Install</span></a></li>
+      <li><a href="werkzeug.html"><span lang="de">Werkzeug</span><span lang="en">Tool</span></a></li>
+      <li><a href="changelog.html" aria-current="page"><span lang="de">Neu in 1.19</span><span lang="en">New in 1.19</span></a></li>
+      <li><a href="kurz.html"><span lang="de">Kurz beantwortet</span><span lang="en">Short answers</span></a></li>
+      <li><a href="filter.html"><span lang="de">Filter</span><span lang="en">Filters</span></a></li>
+      <li><a href="ablauf.html"><span lang="de">Ablauf</span><span lang="en">How it runs</span></a></li>
+      <li><a href="kosten.html"><span lang="de">Last im Mesh</span><span lang="en">Load on the mesh</span></a></li>
+      <li><a href="nebenslot.html"><span lang="de">Nebenslot</span><span lang="en">Side slot</span></a></li>
+      <li><a href="sicherheit.html"><span lang="de">Sicherheit</span><span lang="en">Safety</span></a></li>
+      <li><a href="funk.html"><span lang="de">Funk</span><span lang="en">On air</span></a></li>
+      <li><a href="flash.html"><span lang="de">Flash</span><span lang="en">Flash</span></a></li>
+      <li><a href="tests.html"><span lang="de">Messungen</span><span lang="en">Measurements</span></a></li>
+      <li><a href="fragen.html"><span lang="de">Fragen</span><span lang="en">Questions</span></a></li>
+    </ul>
+  </nav>
+  <main>
+  <header class="hero">
+    <div lang="de">
+      <h1>Was in FUOTA 1.19 neu ist</h1>
+      <p class="lede">Version v1.19.0-fuota6 baut auf MeshCore 1.19.0 auf. Gegenüber v1.18.0-fuota5 gibt es RX-Stromsparen und einen Fix gegen den AGC-Hänger. Der Leerlauf braucht weniger Aufwachzeit. Dazu kommen neue Filter, das Board RAK3401 und eine strengere Schlüsselprüfung. Die Messwerte stammen vom Endstand (Prüfaufbau, 10. und 11. Dezember 2026). Bekannter Rest: Mit RXPS <code>balanced</code> gehen mehr Pakete verloren als ohne, die Ursache ist <span class="m open">offen</span>.</p>
+    </div>
+    <div lang="en">
+      <h1>What is new in FUOTA 1.19</h1>
+      <p class="lede">Version v1.19.0-fuota6 is based on MeshCore 1.19.0. Compared with v1.18.0-fuota5 it adds RX power saving and a fix for the AGC lockup. The idle loop needs less wake time. There are also new filters, the RAK3401 board and a stricter key check. The measurements come from the final build (test bench, 10 and 11 December 2026). Known remainder: with RXPS <code>balanced</code> more packets are lost than without, the cause is <span class="m open">open</span>.</p>
+    </div>
+  </header>
+
+  <section id="rxps">
+    <div lang="de" class="prose">
+      <h2>RX-Stromsparen (RXPS)</h2>
+      <p>Mit <code>set radio.rxps</code> schläft der Empfänger zwischen kurzen Lauschfenstern, statt dauernd zu lauschen. Ein Paket wird nur gehört, wenn sein Vorspann in ein Lauschfenster ragt <span class="m code">im Code geprüft</span>. Ab Werk ist RXPS aus.</p>
+      <p>Es gibt die Stufen 1 bis 8 und die Namen <code>conservative</code>, <code>balanced</code> und <code>max</code>. RXPS läuft nur auf Boards mit SX1262 oder LR1110. Stufen über 8 und freie Zeiten außerhalb des Datenblatts lehnt der Knoten ab <span class="m code">im Code geprüft</span>.</p>
+      <p>Solange FUOTA den Empfänger braucht, hört der Knoten durchgehend. Das gilt im Nebenslot und ab Annahme einer Kampagne bis zum kompletten Patch <span class="m code">im Code geprüft</span>. Der Code stammt aus dem IoTThinks-Fork (Jarosław Domański, MIT), angepasst für FUOTA.</p>
+      <p>Mit <code>balanced</code> gingen im Dauertest mehr Pakete verloren. Es waren 71 von 9.600 (0,74 %), ohne RXPS 26 von 9.600 (0,27 %), p = 5e-6 <span class="m meas">gemessen</span>. Eine frühere Messung mit 52 von 9.600 liegt nicht signifikant darunter (p = 0,10). Es liefen 4 Knoten je 6.000 s mit häufigem AGC-Reset. Die Ursache ist <span class="m open">offen</span>. Wie viel Empfangsstrom RXPS spart, ist hier <span class="m open">offen</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>RX power saving (RXPS)</h2>
+      <p>With <code>set radio.rxps</code> the receiver sleeps between short listening windows instead of listening all the time. A packet is heard only if its preamble reaches into a listening window <span class="m code">checked in the code</span>. RXPS is off at the factory.</p>
+      <p>There are levels 1 to 8 and the names <code>conservative</code>, <code>balanced</code> and <code>max</code>. RXPS runs only on boards with an SX1262 or an LR1110. The node refuses levels above 8 and free periods outside the datasheet <span class="m code">checked in the code</span>.</p>
+      <p>While FUOTA needs the receiver, the node listens all the time. This holds in the side slot and from accepting a campaign until its patch is complete <span class="m code">checked in the code</span>. The code comes from the IoTThinks fork (Jarosław Domański, MIT), adapted for FUOTA.</p>
+      <p>With <code>balanced</code> more packets were lost in the endurance test. It was 71 of 9,600 (0.74 %), without RXPS 26 of 9,600 (0.27 %), p = 5e-6 <span class="m meas">measured</span>. An earlier measurement with 52 of 9,600 is not significantly lower (p = 0.10). 4 nodes ran 6,000 s each with frequent AGC resets. The cause is <span class="m open">open</span>. How much receive current RXPS saves is <span class="m open">open</span> here.</p>
+    </div>
+  </section>
+
+  <section id="agc">
+    <div lang="de" class="prose">
+      <h2>AGC-Hänger: Register 0x8B5</h2>
+      <p>Nach einem AGC-Reset kann der SX1262 zeitweise taub bleiben. MeshCore setzt dagegen Bit 0 im Register 0x8B5 (Pull Request 3824, nicht in 1.19.0). FUOTA 1.19 übernimmt das für alle SX1262-Boards, beim Funkstart und nach jedem AGC-Reset.</p>
+      <p>Der Schlaf des Chips löscht das Bit. Bei Warm-Sleep sank der Wert von 05 auf 04 (3 von 3 Läufen je Gerät) <span class="m meas">gemessen</span>. Darum steht 0x8B5 jetzt in der Retention-Liste. Nach RXPS aus und nach einem verlorenen Wake setzt der Knoten das Bit neu <span class="m code">im Code geprüft</span>. Mit RXPS armed blieb der Wert in 120 von 120 Messungen auf 05 <span class="m meas">gemessen</span>, auf FakeTec und P1.</p>
+      <p>Der AGC-Reset weckt den Chip jetzt abgesichert: feste Wartezeit, BUSY prüfen, Wake wiederholen. Das verhindert 6-s-Timeouts bei einer verpufften Weckflanke. Bei laufendem RXPS fasst der AGC-Reset den Chip nicht an. Ohne RXPS gab es bei 4 Knoten über je 6.000 s keinen Hänger <span class="m meas">gemessen</span>. Das waren etwa 4.800 AGC-Resets <span class="m calc">berechnet</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>AGC lockup: register 0x8B5</h2>
+      <p>After an AGC reset the SX1262 can stay deaf for a while. MeshCore sets bit 0 in register 0x8B5 against it (pull request 3824, not in 1.19.0). FUOTA 1.19 does this on all SX1262 boards, at radio start and after each AGC reset.</p>
+      <p>Sleep of the chip clears the bit. Warm sleep dropped the value from 05 to 04 (3 of 3 runs per device) <span class="m meas">measured</span>. So 0x8B5 is now in the retention list. After RXPS off and after a lost wake the node sets the bit again <span class="m code">checked in the code</span>. With RXPS armed the value stayed at 05 in 120 of 120 measurements <span class="m meas">measured</span>, on the FakeTec and the P1.</p>
+      <p>The AGC reset now wakes the chip safely: fixed wait, check BUSY, repeat the wake. This prevents 6 s timeouts when the wake edge fizzles. While RXPS runs, the AGC reset does not touch the chip. Without RXPS there was no lockup on 4 nodes over 6,000 s each <span class="m meas">measured</span>. That was about 4,800 AGC resets <span class="m calc">calculated</span>.</p>
+    </div>
+  </section>
+
+  <section id="strom">
+    <div lang="de" class="prose">
+      <h2>Weniger Aufwachzeit im Leerlauf</h2>
+      <p>Mit <code>powersaving on</code> wacht der Knoten etwa 1.000-mal je Sekunde auf. Die FUOTA-Schleife lief dabei jedes Mal voll: 106 µs und 10,9 % CPU <span class="m meas">gemessen</span> am 5. Dezember 2026. Jetzt läuft sie voll bei einem Ereignis, bei laufender Arbeit oder alle 50 ms.</p>
+      <p>Der Watchdog wird nur in vollen Runden gefüttert. Die Uhr rechnet ohne 64-Bit-Multiplikation und Division. Protokoll und Formate dieser Schleife bleiben gleich <span class="m code">im Code geprüft</span>.</p>
+      <p>Gegenüber Stock 1.19.0 (MeshCore wie veröffentlicht, unverändert) auf demselben Board bleibt ohne RXPS ein Rest. Der CPU-Wachanteil liegt um 9,6 ‰ höher [8,7; 10,5]. Das sind 0,032 mA <span class="m meas">gemessen</span> (FakeTec, Nachmessung am 11. Dezember 2026). Mit RXPS <code>balanced</code> sind es +1,9 ‰ [0,7; 3,2]. Auf dem P1 (ein Gerät je Messarm) waren es +11,3 und +4,0 ‰. Mit <code>powersaving off</code> gibt es keinen Unterschied: 1.002 gegen 1.002 und 1.004 ‰.</p>
+      <p>Am Gesamtstrom sind das etwa 0,2 bis 0,8 %. Das ist aus dem Datenblatt berechnet (SX1262 Empfang 4,6 bis 5,3 mA) <span class="m calc">berechnet</span>. Der Gesamtstrom ist nicht gemessen.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Less wake time at idle</h2>
+      <p>With <code>powersaving on</code> the node wakes about 1,000 times per second. The FUOTA loop ran in full every time. It took 106 µs and 10.9 % CPU <span class="m meas">measured</span> on 5 December 2026. Now it runs in full on an event, during work, or every 50 ms.</p>
+      <p>The watchdog is fed only in full rounds. The clock computes without a 64-bit multiplication and division. Protocol and formats of this loop stay the same <span class="m code">checked in the code</span>.</p>
+      <p>Stock 1.19.0 is MeshCore as published, unchanged. Against it on the same board a remainder is left without RXPS. The CPU awake share is 9.6 ‰ higher [8.7; 10.5]. That is 0.032 mA <span class="m meas">measured</span> (FakeTec, re-measurement on 11 December 2026). With RXPS <code>balanced</code> it is +1.9 ‰ [0.7; 3.2]. On the P1 (one device per measuring arm) it was +11.3 and +4.0 ‰. With <code>powersaving off</code> there is no difference: 1,002 against 1,002 and 1,004 ‰.</p>
+      <p>Of the total current this is about 0.2 to 0.8 %. That is worked out from the datasheet (SX1262 receive 4.6 to 5.3 mA) <span class="m calc">calculated</span>. The total current is not measured.</p>
+    </div>
+  </section>
+
+  <section id="schluessel">
+    <div lang="de" class="prose">
+      <h2>Schlüssel kleiner Ordnung abgewiesen</h2>
+      <p>Ein Zertifikat mit einem Schlüssel aus 32 Nullbytes (Ordnung 4) wurde angenommen. Danach verifizierte ein Ticket mit R als neutralem Punkt und S = 0. Das galt für etwa jede vierte Nachricht <span class="m meas">gemessen</span> (Host-Test, vor der Korrektur).</p>
+      <p>1.19 sperrt die 8 Torsionspunkte in 14 Kodierungen. Die Prüfung sitzt an 4 Stellen: Zertifikat, Block-Kopf, Wurzelwechsel und Signatur. Im Zertifikat gilt sie für Signierschlüssel und neue Wurzel. Sie läuft auch vor dem CryptoCell 310. Der Schlüsselblock wird beim Bauen geprüft. Die Werkzeuge verweigern solche Schlüssel.</p>
+      <p>Host-Tests: 264 von 264 (alter Code 214 von 264), Werkzeuge 151 von 151 <span class="m meas">gemessen</span>. Am Gerät (Build mit CryptoCell 310) wurden 37 von 37 Fällen wie erwartet abgewiesen, darunter 14 Kodierungen und 14 Wurzelwechsel, ohne Neustart <span class="m meas">gemessen</span>. Nicht geprüft ist der Advert-Pfad (<code>Identity::verify</code>) mit dem Nullschlüssel eines Nachbarn. Das ist ein MeshCore-Thema und <span class="m open">offen</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Keys of small order refused</h2>
+      <p>A certificate with a key of 32 zero bytes (order 4) was accepted. Then a ticket with R as the neutral point and S = 0 verified. This held for about every fourth message <span class="m meas">measured</span> (host test, before the fix).</p>
+      <p>1.19 blocks the 8 torsion points in 14 encodings. The check sits at 4 places: certificate, block head, root change and signature. In the certificate it covers the signing key and the new root. It also runs before the CryptoCell 310. The key block is checked at build time. The tools refuse such keys.</p>
+      <p>Host tests: 264 of 264 (old code 214 of 264), tools 151 of 151 <span class="m meas">measured</span>. On a device (build with the CryptoCell 310) 37 of 37 cases were refused as expected, among them 14 encodings and 14 root changes, without a restart <span class="m meas">measured</span>. Not checked is the advert path (<code>Identity::verify</code>) with the zero key of a neighbour. That is a MeshCore topic and <span class="m open">open</span>.</p>
+    </div>
+  </section>
+
+  <section id="datenweg">
+    <div lang="de" class="prose">
+      <h2>Datenweg und Nachbarliste</h2>
+      <p>Der Anbieter meldet den Pfad bisher über den Weg seines Angebots zurück. Neu geht dieselbe Rückmeldung zusätzlich markiert (Bit 0x10) über die umgedrehte Flut-Anfrage. Der holende Knoten übernimmt diesen Weg für die Daten. Die markierte Rückmeldung gilt nur bis 120 s nach der unmarkierten <span class="m code">im Code geprüft</span>.</p>
+      <p>Die Nachbarliste altert jetzt. Ein direkter Nachbar gilt nach 4 unbeantworteten Anfragen als weg. Er deckt keinen Block mehr und wird nicht mehr gefragt. Ein neues Angebot macht ihn wieder frisch.</p>
+      <p>Anlass war ein Nachbar, der 2 Tage schwieg. Die Hälfte der Anfragen ging trotzdem an ihn <span class="m field">im Feld beobachtet</span>. Im Host-Test kamen vorher 0 Flut-Anfragen in 48 h <span class="m meas">gemessen</span>. Mit dem Fix besteht der Test.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Data path and neighbour list</h2>
+      <p>So far the provider reports the path back over the route of its offer. Now the same reply also goes out marked (bit 0x10) over the reversed flood request. The pulling node takes this route for the data. The marked reply counts only up to 120 s after the unmarked one <span class="m code">checked in the code</span>.</p>
+      <p>The neighbour list now ages. A direct neighbour counts as gone after 4 unanswered requests. It no longer covers a block and is not asked again. A new offer makes it fresh again.</p>
+      <p>The cause was a neighbour that stayed silent for 2 days. Half of the requests still went to it <span class="m field">observed in the field</span>. In the host test there were 0 flood requests in 48 h before the fix <span class="m meas">measured</span>. With the fix the test passes.</p>
+    </div>
+  </section>
+
+  <section id="rueckweg">
+    <div lang="de" class="prose">
+      <h2>Rückfall und Start-Überwachung</h2>
+      <p>Ein Probestart bestätigt jetzt ohne Funk-Lebenszeichen, wenn die übrigen Prüfungen bestehen. Sonst folgt nach 3 Versuchen der Rückfall. Dazu gehören 60 s gesund, Board und Funk in Ordnung und keine SoftDevice-Änderung. Das gilt nur, wenn das alte Image die Regel schon kennt. v1.18.0-fuota5 verlangt weiter ein Lebenszeichen beim Empfangen und Senden.</p>
+      <p>Jeder Start trägt die letzte <code>loop()</code>-Endmarke weiter, bis er selbst <code>loop()</code> erreicht. Ein Hänger in <code>setup()</code> oder im Safe-Mode wird nicht mehr dem Start davor angelastet.</p>
+      <p>Der Watchdog startet jetzt vor <code>main()</code>. Ein Hänger in <code>setup()</code> endet nach 30 s im Neustart. Beispiele sind Wire ohne Timeout, die RTC-Suche, Sensoren oder das Display (MeshCore Issue 2068). Geprüft mit Host-Tests und einem Test mit 95 Prüfungen <span class="m code">im Code geprüft</span>.</p>
+      <p>Die Statusmeldungen vor einem Neustart (E2 und E6) gingen verloren, wenn die Sendesperre nach der ersten Meldung noch lief (bei 3 ‰ etwa 258 s), der Neustart aber nur 60 s wartet. Das trat im Feld auf (18. bis 23. November 2026). Diese beiden Meldungen umgehen die Sendesperre jetzt. Airtime-Konto und Stundengrenze gelten weiter. Die Host-Tests 7a bis 7c belegen das, der alte Code fällt durch <span class="m meas">gemessen</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Revert and start watch</h2>
+      <p>A test boot now confirms without a life sign if the other checks pass. Otherwise the revert follows after 3 tries. These are 60 s healthy, board and radio fine, and no SoftDevice change. This holds only when the old image already knows the rule. v1.18.0-fuota5 still demands a life sign on receiving and sending.</p>
+      <p>Each start carries the last <code>loop()</code> end mark forward until it reaches <code>loop()</code> itself. A hang in <code>setup()</code> or safe mode is no longer blamed on the start before.</p>
+      <p>The watchdog now starts before <code>main()</code>. A hang in <code>setup()</code> ends in a restart after 30 s. Examples: Wire without a timeout, the RTC search, sensors, the display (MeshCore issue 2068). Checked with host tests and a test of 95 checks <span class="m code">checked in the code</span>.</p>
+      <p>The status messages before a restart (E2 and E6) were lost when the send block after the first message was still running (about 258 s at 3 ‰) while the restart waits only 60 s. This happened in the field (18 to 23 November 2026). These two messages now bypass the send block. The airtime account and the hourly limit still apply. Host tests 7a to 7c cover this, the old code fails them <span class="m meas">measured</span>.</p>
+    </div>
+  </section>
+
+  <section id="filter-neu">
+    <div lang="de" class="prose">
+      <h2>Filter</h2>
+      <p>Alle drei Filter hängen am Hauptschalter <code>set filter on|off</code>. Die Einzelheiten stehen auf der Seite <a href="filter.html">Filter</a>.</p>
+      <ul>
+        <li>Der Hop-Filter (ein Hop ist ein Sprung von Repeater zu Repeater) ist neu: <code>filter hop add|del [start|end|path] &lt;hexA&gt;[,&lt;hexB&gt;]</code> und <code>filter hop list</code>. Ein Eintrag ist eine lückenlose Folge aus 1 oder 2 Präfixen im Pfad. Der Anker sagt, wo sie stehen muss. Es gibt bis zu 8 Einträge, ab Werk ist die Liste leer. Ein Treffer wird ganz verworfen.</li>
+        <li>Der Path1-Filter ist neu: <code>filter path1 on|off</code>, ab Werk aus. Der Repeater leitet dann keine Flood-Pakete mit 1-Byte-Pfadhashes weiter, bei jeder Hop-Zahl. Er verarbeitet sie selbst wie bisher. Direkte Pakete und FUOTA-Pakete sind nie betroffen.</li>
+        <li>Der Kanalfilter hat 16 statt 8 Einträge. Eine Datei aus 1.18.0 lädt weiter. Eine Datei mit mehr als 8 Einträgen lehnt 1.18.0 als beschädigt ab. Die Werksliste hat zusätzlich <code>#bot</code> (3 Hops), nur für Knoten ohne Filterdatei.</li>
+      </ul>
+      <p>Am Prüfaufbau liefen die Befehle aller drei Filter, beim Path1-Filter auch das Weiterleiten <span class="m meas">gemessen</span>. Die Ausnahme für direkte und FUOTA-Pakete prüft nur der Host-Test.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Filters</h2>
+      <p>All three filters hang on the main switch <code>set filter on|off</code>. The details are on the <a href="filter.html">Filters</a> page.</p>
+      <ul>
+        <li>The hop filter is new: <code>filter hop add|del [start|end|path] &lt;hexA&gt;[,&lt;hexB&gt;]</code> and <code>filter hop list</code>. A hop is one jump from repeater to repeater. An entry is a gapless run of 1 or 2 prefixes in the path. The anchor says where it must sit. There are up to 8 entries, the list is empty at the factory. A hit is dropped whole.</li>
+        <li>The path1 filter is new: <code>filter path1 on|off</code>, off at the factory. The repeater then forwards no flood packet with 1-byte path hashes, at any hop count. It still processes them itself as before. Direct packets and FUOTA packets are never affected.</li>
+        <li>The channel filter has 16 entries instead of 8. A file from 1.18.0 still loads. 1.18.0 rejects a file with over 8 entries as damaged. The factory list also has <code>#bot</code> (3 hops), only for nodes without a filter file.</li>
+      </ul>
+      <p>On the bench the commands of all three filters ran. The path1 filter was also tested for forwarding <span class="m meas">measured</span>. Only the host test covers the exception for direct and FUOTA packets.</p>
+    </div>
+  </section>
+
+  <section id="werkswerte">
+    <div lang="de" class="prose">
+      <h2>Werkswerte</h2>
+      <p>Der Wert <code>cad</code> (Kanalprüfung vor dem Senden) ist ab Werk aus, wie bei MeshCore. Gespeicherte Werte bleiben.</p>
+      <p>Die Werkswerte liegen bei jedem Start unter der Einstellungsdatei. Bestehende Werte gewinnen, fehlende Schlüssel bekommen den FUOTA-Wert. Heute betrifft das nur <code>flood.max.type</code> mit <code>0:5,1:5,7:5</code> <span class="m code">im Code geprüft</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Factory values</h2>
+      <p>The value <code>cad</code> (channel check before sending) is off at the factory, as in MeshCore. Saved values stay.</p>
+      <p>The factory values sit under the settings file on every start. Existing values win, missing keys get the FUOTA value. Today this affects only <code>flood.max.type</code> with <code>0:5,1:5,7:5</code> <span class="m code">checked in the code</span>.</p>
+    </div>
+  </section>
+
+  <section id="rak3401">
+    <div lang="de" class="prose">
+      <h2>Neues Board: RAK3401</h2>
+      <p>Das RAK3401 mit RAK13302 (1 W, SKY66122) ist Board 19 im Einheitsimage. Beim Start schaltet der Knoten erst IO2, dann IO3. Die Sendeleistung am SX1262 steht ab Werk auf 18 dBm, die Grenze ist 22 dBm.</p>
+      <p>Die 18 bisherigen Einträge der Board-Tabelle und der Descriptor sind gleich geblieben <span class="m code">im Code geprüft</span>. Pins, Ausgangsleistung und Start sind <span class="m open">am Gerät nicht gemessen</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>New board: RAK3401</h2>
+      <p>The RAK3401 with RAK13302 (1 W, SKY66122) is board 19 in the unified image. At start the node switches IO2 first, then IO3. The SX1262 transmits 18 dBm at the factory, the limit is 22 dBm.</p>
+      <p>The 18 earlier entries of the board table and the descriptor stayed the same <span class="m code">checked in the code</span>. Pins, output power and start are <span class="m open">not measured on a device</span>.</p>
+    </div>
+  </section>
+
+  <section id="boardtabelle">
+    <div lang="de" class="prose">
+      <h2>Boardtabelle und Korrekturen</h2>
+      <p>Drei Fixes von MeshCore 1.19.0 stehen jetzt auch in der Board-Tabelle. Beim ThinkNode M6 gibt der Knoten den I2C-Bus vor <code>Wire.begin</code> frei. Beim RAK3401 schläft der Onboard-SX1262 vor dem Externmodul. Das Heltec T096 bekommt das Register 0x8B5, jetzt für alle SX1262-Boards. RadioLib ist auf 7.8.1 gepinnt, wie bei MeshCore 1.19.0. Das sind Host-Tests <span class="m meas">gemessen</span>.</p>
+      <p>Die Uptime des Room-Servers läuft nicht mehr über (MeshCore Issue 3565). Auf dem nRF52 springt <code>millis()</code> nach 4.194.304.000 ms um, das sind rund 48,5 Tage.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Board table and fixes</h2>
+      <p>Three fixes from MeshCore 1.19.0 are now also in the board table. On the ThinkNode M6 the node frees the I2C bus before <code>Wire.begin</code>. On the RAK3401 the onboard SX1262 sleeps before the external module. The Heltec T096 gets register 0x8B5, now for all SX1262 boards. RadioLib is pinned to 7.8.1, as in MeshCore 1.19.0. These are host tests <span class="m meas">measured</span>.</p>
+      <p>The uptime of the room server no longer overflows (MeshCore issue 3565). On the nRF52 <code>millis()</code> wraps after 4,194,304,000 ms, about 48.5 days.</p>
+    </div>
+  </section>
+
+  <section id="basis">
+    <div lang="de" class="prose">
+      <h2>Basis: MeshCore 1.19.0</h2>
+      <p>FUOTA 1.19 baut auf <code>repeater-v1.19.0</code>. Zwischen <code>repeater-v1.18.0</code> und <code>repeater-v1.19.0</code> liegen 190 Commits (ohne Merges). Die Liste wählt aus den Commit-Titeln, was Repeater betrifft. Die Release-Notes von MeshCore sind nicht die Quelle.</p>
+      <ul>
+        <li>Passwörter: ein schreibgeschütztes Passwort für Repeater und Sensoren (<code>get ro.password</code>). Anmeldungen mit gemeinsamem Passwort werden im RAM verfolgt, Verdrängung und Passwörter sind verschärft. Ein Login einer neuen Identität entfernt keinen Admin mehr.</li>
+        <li>GPS: neue <code>gps</code>-Befehle. <code>get loc</code> und <code>set loc</code> ersetzen <code>gps advert</code>. Dazu kommt eine optionale Prüfung gegen gefälschte Positionen (<code>GPS_GUARD</code>). Der erste Fix hat ein Zeitlimit (<code>gps firstfix</code>, 1 h).</li>
+        <li>Zeitzone: der Versatz ist eine Kommazahl, halbe Stunden sind möglich.</li>
+        <li>Fehler behoben: Stapelüberlauf in CLI-Antwortpuffern und Überlauf bei <code>sensor list</code>. Kontaktnamen aus der App werden beendet. Leere Kontaktplätze werden bei der Suche übersprungen, das verhindert eine Null-Schlüssel-Senke in ECDH. <code>nan</code> als Airtime-Faktor und eine negative Länge bei Gruppennachrichten werden abgelehnt.</li>
+        <li>Funk: RadioLib 7.8.1. Pakete ohne CRC im LoRa-Header werden verworfen. Der AGC-Reset setzt den RX-Boosted-Gain neu. Ein Workaround für den CryptoCell 310: Der Mutex bleibt nach einer fehlgeschlagenen Prüfung gesperrt.</li>
+        <li>Dazu kommen neue Boards und Display-Umbauten, die hier nicht einzeln stehen.</li>
+      </ul>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Base: MeshCore 1.19.0</h2>
+      <p>FUOTA 1.19 is built on <code>repeater-v1.19.0</code>. Between <code>repeater-v1.18.0</code> and <code>repeater-v1.19.0</code> there are 190 commits (without merges). The list picks from the commit titles what concerns repeaters. The release notes of MeshCore are not the source.</p>
+      <ul>
+        <li>Passwords: a read-only password for repeaters and sensors (<code>get ro.password</code>). Logins with a shared password are tracked in RAM, eviction and passwords are tightened. A login from a new identity no longer removes an admin.</li>
+        <li>GPS: new <code>gps</code> commands. <code>get loc</code> and <code>set loc</code> replace <code>gps advert</code>. There is also an optional check against forged positions (<code>GPS_GUARD</code>). The first fix has a time limit (<code>gps firstfix</code>, 1 h).</li>
+        <li>Time zone: the offset is a decimal number, half hours are possible.</li>
+        <li>Bugs fixed: stack overflow in CLI reply buffers and overflow in <code>sensor list</code>. Contact names from the app are terminated. Empty contact slots are skipped in lookups, which prevents a null-key ECDH sink. <code>nan</code> as airtime factor and a negative length in group messages are refused.</li>
+        <li>Radio: RadioLib 7.8.1. Packets without a CRC in the LoRa header are dropped. The AGC reset sets the RX boosted gain again. A workaround for the CryptoCell 310: the mutex stays locked after a failed check.</li>
+        <li>New boards and display changes also came in and are not listed one by one.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="update">
+    <div lang="de" class="prose">
+      <h2>Update von v1.18.0-fuota5</h2>
+      <ul>
+        <li>Das Basispaket <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">v1.19.0-fuota6</a> (für alle Knoten außer dem Seed) ist seit dem 12. Dezember 2026 als Testversion veröffentlicht. Es läuft etwa eine Woche zum Testen. Danach folgt das Seed-Paket, wenn bis dahin keine Fehler gemeldet werden. Der Seed ist der Knoten, der per USB oder BLE installiert wird und die Kampagne von 1.18 auf 1.19 weitergibt. Wer einen Knoten neu aufsetzt, nimmt weiter das Seed-Paket aus v1.18.0-fuota5.</li>
+        <li>Descriptor und Board-IDs der 18 bestehenden Boards sind unverändert <span class="m code">im Code geprüft</span>. Das Format der Einstellungen ist unverändert, neue Schlüssel (<code>rxps_*</code>) bekommen Werkswerte.</li>
+        <li>Neue Dateien sind <code>/hopfilter</code> und <code>/pathfilter</code>. Die Datei des Kanalfilters aus 1.18.0 lädt weiter.</li>
+        <li>Am Prüfaufbau empfingen ein FakeTec und ein P1 mit v1.18.0-fuota5 die mit dem Release-Schlüssel signierte Kampagne auf v1.19.0-fuota6 per Funk, wendeten sie an und bestätigten <span class="m meas">gemessen</span> (10. und 11. Dezember 2026).</li>
+        <li>Ein FakeTec mit v1.19.0-fuota6 nahm danach per Funk eine Folgekampagne mit dem nächsthöheren Build an und bestätigte, diesmal mit Testschlüssel <span class="m meas">gemessen</span>.</li>
+      </ul>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Update from v1.18.0-fuota5</h2>
+      <ul>
+        <li>The base package <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">v1.19.0-fuota6</a> (for every node except the seed) has been out as a test version since 12 December 2026. It runs for about a week of testing. The seed package follows if no bugs are reported by then. The seed is installed by USB or BLE. It passes the campaign from 1.18 to 1.19 on. Anyone setting up a node anew still takes the seed package from v1.18.0-fuota5.</li>
+        <li>Descriptor and board IDs of the 18 existing boards are unchanged <span class="m code">checked in the code</span>. The format of the settings is unchanged, new keys (<code>rxps_*</code>) get factory values.</li>
+        <li>New files are <code>/hopfilter</code> and <code>/pathfilter</code>. The file of the channel filter from 1.18.0 still loads.</li>
+        <li>On the bench a FakeTec and a P1 running v1.18.0-fuota5 received the campaign signed with the release key for v1.19.0-fuota6 over the air, applied it and confirmed <span class="m meas">measured</span> (10 and 11 December 2026).</li>
+        <li>A FakeTec running v1.19.0-fuota6 then took a follow-up campaign with the next higher build over the air and confirmed, this time with a test key <span class="m meas">measured</span>.</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+  <p class="next"><a href="kurz.html"><span lang="de">Weiter: Kurz beantwortet</span><span lang="en">Next: Short answers</span> →</a></p>
+  <footer>
+    <span lang="de">Basis MeshCore 1.18.0, nichts davon upstream eingereicht. Der Quellcode bleibt geschlossen, die Gründe stehen unter <a href="fragen.html#open-source">Warum ist FUOTA nicht Open Source?</a> Die hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel vom 8. November 2026. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Die Funktests am Testaufbau laufen bei SF7 und 1 dBm. Die Alpha-Prüfung vom 12. November 2026 nutzte am Testaufbau die Funkwerte des HanseMesh (SF8, 62,5 kHz, 1 dBm). Der Feldtest läuft im echten Mesh. Bisher läuft er nur direkt zwischen Nachbarn <span class="m field">im Feld beobachtet</span> (Analyzer, 13. November 2026).</span>
+    <span lang="en">Based on MeshCore 1.18.0, nothing of it submitted upstream. The source code stays closed, the reasons are under <a href="fragen.html#open-source-en">Why is FUOTA not open source?</a> The tests described here ran with the test key, the proof run of 9 November 2026 with the release key generated on 8 November 2026. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 with v1.17.1-fuota1 began on 18 November 2026. Since 25 November 2026, v1.18.0-fuota5 has been the first release. The radio tests on the bench run at SF7 and 1 dBm. The alpha check of 12 November 2026 on the bench used the HanseMesh radio settings (SF8, 62.5 kHz, 1 dBm). The field test runs in the real mesh. So far it runs only directly between neighbours <span class="m field">observed in the field</span> (analyzer, 13 November 2026).</span>
+    <span lang="de">Daten Hamburg: öffentliche Nachbartabellen von map.kiekr.app, Stand 18. Oktober 2026, Werkzeuge <code>fuota/tools/hh_site_data.py</code> und <code>hh_rollout.py</code>.</span>
+    <span lang="en">Hamburg data: public neighbour tables from map.kiekr.app, as of 18 October 2026, tools <code>fuota/tools/hh_site_data.py</code> and <code>hh_rollout.py</code>.</span>
+    <span lang="de">Text und Abbildungen dieser Seite: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (Namensnennung: „MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota“). Ausgenommen ist das Logo: Es steht nicht unter CC BY 4.0.</span>
+    <span lang="en">Text and figures on this page: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (attribution: “MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota”). The logo is excluded: it is not licensed under CC BY 4.0.</span>
+  </footer>
+</div>
+<div class="react" hidden role="toolbar"><button type="button" data-a="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span></span></button><button type="button" data-a="issue"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7l-3 2.5V11h-.5a1 1 0 0 1-1-1z"/></svg><span></span></button></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+<script src="assets/react.js"></script>
+</body>
+</html>
