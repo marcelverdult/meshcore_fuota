@@ -228,6 +228,43 @@
     </div>
   </section>
 
+  <section id="stock-unterschiede">
+    <div lang="de" class="prose">
+      <h2>Unterschiede zu Stock</h2>
+      <p>FUOTA 1.19 ist ein einziges Image für alle Boards mit nRF52840 und SX1262. Stock ist MeshCore wie veröffentlicht, unverändert. Das Image enthält nur, was die Board-Tabelle nachbildet. Alles, was der Stock-Code eines einzelnen Boards zusätzlich tut, fehlt.</p>
+      <p>Verglichen wurden alle 19 Boards mit ihrem Repeater aus <code>repeater-v1.19.0</code> <span class="m code">im Code geprüft</span>. Die Lücken sind <span class="m open">am Gerät nicht gemessen</span>.</p>
+      <ul>
+        <li>Display: Das Image zeigt auf keinem Board etwas an (<code>NullDisplayDriver</code>). Im Stock haben 11 Boards ein Display: FakeTec, RAK4631, RAK3401, Heltec T114, Heltec T096, GAT562 Mesh Tracker Pro, Wio Tracker L1, Nano G2 Ultra, Keepteen LT1, Mesh Pocket und T-Echo <span class="m code">im Code geprüft</span>.</li>
+        <li>Heltec T096: <code>get radio.fem.rxgain</code> und <code>set radio.fem.rxgain</code> fehlen. Der Empfangsverstärker ist immer an, wie die Stock-Vorgabe. Ein im Stock gesetztes <code>off</code> gilt nach dem Wechsel auf FUOTA nicht mehr.</li>
+        <li>RAK3401 und RAK4631: Das GPS läuft nur seriell. Ein RAK12500 am I2C-Bus (WisBlock) geht nicht, es gibt dann keine Position und keine GPS-Zeit.</li>
+        <li>Nano G2 Ultra und ThinkNode M6: Die Startkonfiguration für das GPS-Modul L76K fehlt.</li>
+        <li>ThinkNode M1: Der GPS-Schiebeschalter wird nicht ausgewertet. Steht er auf aus, läuft das GPS trotzdem. Die TX-LED fehlt.</li>
+        <li>SenseCAP P1: Die weiße LED bleibt ohne Funktion. Sie blinkt nicht als Herzschlag (Lebenszeichen) und geht bei <code>start ota</code> nicht an.</li>
+        <li>Heltec T114, Xiao, WisMesh Tag, GAT562 EVB und GAT562 30S: Ein langer Tastendruck schaltet den Knoten aus. Im Stock hat die Taste dort keine Funktion.</li>
+        <li>Name: Neue Knoten heißen auf allen Boards „nRF52840 Repeater“. Im Stock trägt der Name das Board.</li>
+        <li>Sensoren: VL53L0X (Laser-Abstand), MLX90614 (Infrarot-Thermometer), BMP085 (alter Drucksensor) und RAK12035 (Bodenfeuchte) sind nicht im Image. BSEC (BME680 mit Luftqualitätsindex, Bosch-Bibliothek unter eigener Lizenz) fehlt ebenfalls. Ein BME680 läuft über den Adafruit-Treiber.</li>
+      </ul>
+      <p>Von den Befehlen, die nur ein einzelnes Board kennt, fehlt nur <code>radio.fem.rxgain</code> auf dem T096 <span class="m code">im Code geprüft</span>.</p>
+    </div>
+    <div lang="en" class="prose">
+      <h2>Differences from stock</h2>
+      <p>FUOTA 1.19 is a single image for all boards with an nRF52840 and an SX1262. Stock is MeshCore as published, unchanged. The image contains only what the board table copies. Everything the stock code of a single board does on top is missing.</p>
+      <p>All 19 boards were compared with their repeater from <code>repeater-v1.19.0</code> <span class="m code">checked in the code</span>. The gaps are <span class="m open">not measured on a device</span>.</p>
+      <ul>
+        <li>Display: The image shows nothing on any board (<code>NullDisplayDriver</code>). In stock, 11 boards have a display: FakeTec, RAK4631, RAK3401, Heltec T114, Heltec T096, GAT562 Mesh Tracker Pro, Wio Tracker L1, Nano G2 Ultra, Keepteen LT1, Mesh Pocket and T-Echo <span class="m code">checked in the code</span>.</li>
+        <li>Heltec T096: <code>get radio.fem.rxgain</code> and <code>set radio.fem.rxgain</code> are missing. The receive amplifier is always on, as in the stock default. An <code>off</code> set in stock no longer applies after the switch to FUOTA.</li>
+        <li>RAK3401 and RAK4631: GPS runs over serial only. A RAK12500 on the I2C bus (WisBlock) does not work, so there is no position and no GPS time.</li>
+        <li>Nano G2 Ultra and ThinkNode M6: The start configuration for the L76K GPS module is missing.</li>
+        <li>ThinkNode M1: The GPS slide switch is not read. With it off, the GPS runs anyway. The TX LED is missing.</li>
+        <li>SenseCAP P1: The white LED has no function. It does not blink as a heartbeat (sign of life) and does not light up on <code>start ota</code>.</li>
+        <li>Heltec T114, Xiao, WisMesh Tag, GAT562 EVB and GAT562 30S: A long button press switches the node off. In stock the button has no function there.</li>
+        <li>Name: New nodes are called "nRF52840 Repeater" on every board. In stock the name carries the board.</li>
+        <li>Sensors: VL53L0X (laser distance), MLX90614 (infrared thermometer), BMP085 (old pressure sensor) and RAK12035 (soil moisture) are not in the image. BSEC (BME680 with air quality index, Bosch library under its own licence) is missing too. A BME680 runs through the Adafruit driver.</li>
+      </ul>
+      <p>Of the commands that only a single board knows, only <code>radio.fem.rxgain</code> on the T096 is missing <span class="m code">checked in the code</span>.</p>
+    </div>
+  </section>
+
   <section id="basis">
     <div lang="de" class="prose">
       <h2>Basis: MeshCore 1.19.0</h2>

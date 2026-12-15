@@ -275,7 +275,7 @@
     ['duty', 0, 0], ['peak', 0, 0], ['log', 0, 0], ['reqver', 0, 0], ['life', 0, 0], ['unban', 0, 0], ['stat', 0, 0], ['hang', 0, 0], ['hangboot', 0, 0]
   ].map(function (a) { return { sub: a[0], release: !!a[1], offered: !!a[2] }; });
   // Werksliste des Kanalfilters (ChannelFilter.h:35-39); hops 0 = verwerfen
-  var FACTORY_CHANNELS = [['#wardriving', 0], ['#bots', 3], ['#wetter', 3], ['#test', 3], ['#ping', 3]];
+  var FACTORY_CHANNELS = [['#wardriving', 0], ['#bots', 3], ['#bot', 3], ['#wetter', 3], ['#test', 3], ['#ping', 3]];
 
   var byKey = {};
   COMMANDS.forEach(function (c) { byKey[c.key] = c; });
