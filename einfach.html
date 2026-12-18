@@ -321,7 +321,7 @@ footer p{margin:6px 0}
 <main lang="de">
 
 <div class="hero">
-  <span class="pill">Erstes Release: 1.18.0-fuota5</span>
+  <span class="pill">Aktuelles Release: 1.19.0-fuota6</span>
   <p><a href="installieren.html"><b>Du willst installieren? Hier starten.</b></a></p>
   <h1>Ein Repeater bekommt das Update von Hand. <em>Alle anderen holen es per Funk.</em></h1>
   <p class="lede">Repeater sind Funkstationen im MeshCore-Netz. Viele stehen auf Dächern und Masten. Für ein Update musste bisher jemand hinfahren und ein Kabel anstecken. FUOTA heißt Firmware Update Over The Air: Die Repeater geben neue Firmware per Funk weiter. Firmware ist das Programm im Gerät. Seit dem 25. November 2026 gibt es das erste Release. FUOTA ist noch nicht Teil von MeshCore.</p>
@@ -447,12 +447,12 @@ footer p{margin:6px 0}
 <section id="test">
   <h2>Installieren in 6 Schritten</h2>
   <p class="sub">Du brauchst einen Repeater mit nRF52-Chip und Zeit. Zum ersten Aufspielen hast du die Wahl: USB-Kabel oder Bluetooth.</p>
-  <div class="callout"><b>Das brauchst du:</b> Für einen neuen Repeater gibt es genau 1 Paket: das Seed-Paket 1.18. Das Basispaket 1.17.1 ist nur eine Testversion. Mit ihr testest du das Update per Funk von 1.17.1 auf 1.18.0. Alle Schritte stehen auf der <a href="installieren.html">Installationsseite</a>.</div>
+  <div class="callout"><b>Das brauchst du:</b> Für einen neuen Repeater gibt es genau 1 Paket: das Seed-Paket 1.19. Hast du schon 1.18.0-fuota5, kommt das Update per Funk, du flashst nichts neu. Alle Schritte stehen auf der <a href="installieren.html">Installationsseite</a>.</div>
   <ol class="todo">
     <li><h3>Repeater aussuchen</h3>
       <p>Nimm einen Repeater, an den du gut rankommst. Damit künftige Updates dich erreichen, muss ein Nachbar mit FUOTA in Funkreichweite stehen. Welche Geräte (Boards) gehen, steht in der Tabelle auf der <a href="installieren.html">Installationsseite</a>.</p></li>
     <li><h3>Seed-Paket aufspielen</h3>
-      <p>Das Seed-Paket liegt im <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a>. Der Dateiname trägt <code>-seed-</code>. Die Testversion 1.17.1 hat <code>-base-</code> im Dateinamen. Du brauchst sie nur für den Test des Updates per Funk. Du hast die Wahl:</p>
+      <p>Das Seed-Paket liegt im <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">Release v1.19.0-fuota6</a>. Der Dateiname trägt <code>-seed-</code>. Das Basispaket hat <code>-base-</code> im Dateinamen. Du brauchst es nur, wenn dein Knoten Updates holen, aber keine anbieten soll. Du hast die Wahl:</p>
       <div class="choice">
         <div class="opt"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="19" r="2"/><path d="M12 17V5"/><path d="M12 5l-2.5 2.5M12 5l2.5 2.5"/><path d="M12 12l-5-3v3"/><rect x="5" y="12" width="3" height="3"/><path d="M12 14l4-2v-2"/><circle cx="16" cy="9" r="1.5"/></svg>Per USB-Kabel</h4>
           <p>Lade die Datei mit deinem Board im Namen. Vergleiche ihre Prüfsumme mit <code>SHA256SUMS</code> aus dem Release. Die Prüfsumme zeigt, dass die Datei beim Laden nicht beschädigt wurde. Schließe das Board per USB an, drück zweimal Reset und zieh die Datei auf das Laufwerk, das dann erscheint.</p>
@@ -482,7 +482,7 @@ set lon <span class="c">&lt;Länge&gt;</span></div>
       </ul>
       </li>
     <li><h3>Updates sofort einspielen lassen (optional)</h3>
-      <p>Ab Werk wartet ein Repeater 7 Tage, bevor er ein fertiges Update einspielt. Das kürzt du ab, wenn du die Testversion 1.17.1 testest:</p>
+      <p>Ab Werk wartet ein Repeater 7 Tage, bevor er ein fertiges Update einspielt. Das kürzt du ab, wenn du ein Update testest:</p>
       <div class="cmd"><button class="copy" type="button">Kopieren</button>fuota auto now</div>
       <p>Danach startet der Repeater von selbst neu und ist kurz nicht erreichbar.</p></li>
     <li><h3>Zuschauen</h3>
@@ -513,7 +513,7 @@ set lon <span class="c">&lt;Länge&gt;</span></div>
 
 <footer>
   <p>Stand 15. November 2026. Die Zahlen stammen aus der <a href="index.html">ausführlichen Doku</a> (Stand 13. November 2026). Im Text steht bei jeder Zahl, ob sie gemessen, gerechnet oder im Code geprüft ist.</p>
-  <p>FUOTA baut auf MeshCore 1.18.0 auf. Nichts davon ist bei MeshCore eingereicht. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release.</p>
+  <p>FUOTA baut auf MeshCore 1.19.0 auf. Nichts davon ist bei MeshCore eingereicht. Aktuell ist v1.19.0-fuota6. Das erste Release v1.18.0-fuota5 vom 25. November 2026 ist veraltet.</p>
   <p>Text und Abbildungen: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (Namensnennung: „MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota“). Ausgenommen ist das Logo.</p>
 </footer>
 </main>
@@ -521,7 +521,7 @@ set lon <span class="c">&lt;Länge&gt;</span></div>
 <main lang="en">
 
 <div class="hero">
-  <span class="pill">First release: 1.18.0-fuota5</span>
+  <span class="pill">Current release: 1.19.0-fuota6</span>
   <p><a href="installieren.html"><b>Want to install? Start here.</b></a></p>
   <h1>One repeater gets the update by hand. <em>All the others fetch it over the air.</em></h1>
   <p class="lede">Repeaters are radio stations in the MeshCore network. Many stand on roofs and masts. Until now, an update meant someone had to go there and plug in a cable. FUOTA stands for Firmware Update Over The Air. Repeaters pass new firmware to each other by radio. Firmware is the program inside the device. The first release has been out since 25 November 2026. FUOTA is not yet part of MeshCore.</p>
@@ -647,12 +647,12 @@ set lon <span class="c">&lt;Länge&gt;</span></div>
 <section id="your-test">
   <h2>Install in 6 steps</h2>
   <p class="sub">You need a repeater with an nRF52 chip and time. For the first install you can choose: USB cable or Bluetooth.</p>
-  <div class="callout"><b>What you need:</b> A new repeater needs exactly 1 package: the seed package 1.18. The base package 1.17.1 is only a test version. With it you test the update over the air from 1.17.1 to 1.18.0. All steps are on the <a href="installieren.html">install page</a>.</div>
+  <div class="callout"><b>What you need:</b> A new repeater needs exactly 1 package: the seed package 1.19. If you already have 1.18.0-fuota5, the update comes over the air and you flash nothing new. All steps are on the <a href="installieren.html">install page</a>.</div>
   <ol class="todo">
     <li><h3>Pick a repeater</h3>
       <p>Take a repeater you can reach easily. For future updates to reach you, a neighbour with FUOTA must stand within radio range. Which devices (boards) work is listed in the table on the <a href="installieren.html">install page</a>.</p></li>
     <li><h3>Install the seed package</h3>
-      <p>The seed package is in the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a>. The file name carries <code>-seed-</code>. The test version 1.17.1 has <code>-base-</code> in its file name. You need it only to test the update over the air. You can choose:</p>
+      <p>The seed package is in the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">release v1.19.0-fuota6</a>. The file name carries <code>-seed-</code>. The base package has <code>-base-</code> in its file name. You need it only if your node should fetch updates but offer none. You can choose:</p>
       <div class="choice">
         <div class="opt"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="19" r="2"/><path d="M12 17V5"/><path d="M12 5l-2.5 2.5M12 5l2.5 2.5"/><path d="M12 12l-5-3v3"/><rect x="5" y="12" width="3" height="3"/><path d="M12 14l4-2v-2"/><circle cx="16" cy="9" r="1.5"/></svg>By USB cable</h4>
           <p>Download the file with your board in its name. Compare its checksum with <code>SHA256SUMS</code> from the release. The checksum shows that the file was not damaged while downloading. Connect the board by USB and press reset twice. Drag the file onto the drive that appears.</p>
@@ -682,7 +682,7 @@ set lon <span class="c">&lt;longitude&gt;</span></div>
       </ul>
       </li>
     <li><h3>Install updates right away (optional)</h3>
-      <p>By default a repeater waits 7 days before it installs a finished update. You shorten that if you test the test version 1.17.1:</p>
+      <p>By default a repeater waits 7 days before it installs a finished update. You shorten that if you test an update:</p>
       <div class="cmd"><button class="copy" type="button">Copy</button>fuota auto now</div>
       <p>After that the repeater restarts on its own and is briefly out of reach.</p></li>
     <li><h3>Watch</h3>
@@ -713,7 +713,7 @@ set lon <span class="c">&lt;longitude&gt;</span></div>
 
 <footer>
   <p>As of 15 November 2026. The figures come from the <a href="index.html">full documentation</a> (as of 13 November 2026). Each figure says whether it was measured, calculated or checked in the code.</p>
-  <p>FUOTA builds on MeshCore 1.18.0. None of it has been submitted to MeshCore. Since 25 November 2026, v1.18.0-fuota5 has been the first release.</p>
+  <p>FUOTA builds on MeshCore 1.19.0. None of it has been submitted to MeshCore. The current release is v1.19.0-fuota6. The first release, v1.18.0-fuota5 of 25 November 2026, is outdated.</p>
   <p>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (attribution: “MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota”). The logo is excluded.</p>
 </footer>
 </main>

@@ -64,25 +64,25 @@
     <div lang="de">
       <h1>Installieren: Was du tun musst</h1>
       <p class="lede">Repeater holen sich neue Firmware per Funk, ohne dass jemand aufs Dach muss.
-        Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release.
+        Aktuell ist v1.19.0-fuota6. Das erste Release v1.18.0-fuota5 vom 25. November 2026 ist veraltet.
         Du spielst es einmal per Kabel auf deinen Repeater und richtest ihn ein.
         Du brauchst nur die Abschnitte 1 bis 7 und die Paket-Tabelle weiter unten. Der Rest ist für Neugierige.</p>
       <div class="sk-card sk-ok">
-        <p class="sk-tag">1.18.0-fuota5 ist das Release, das du flashst.</p>
-        <p>Für einen neuen Repeater gibt es genau 1 Paket: das Seed-Paket 1.18 aus dem <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a>. Du nimmst die Datei mit <code>-seed-</code> für dein Board.
-          Die Version 1.17.1-fuota1 ist nur eine Testversion, an der du siehst, wie ein Update per Funk abläuft (<a href="#start-testversion">Abschnitt 5</a>). Sie holt sich die 1.18.</p>
+        <p class="sk-tag">1.19.0-fuota6 ist das Release, das du flashst.</p>
+        <p>Für einen neuen Repeater gibt es genau 1 Paket: das Seed-Paket 1.19 aus dem <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">Release v1.19.0-fuota6</a>. Du nimmst die Datei mit <code>-seed-</code> für dein Board.
+          Trägt dein Repeater schon 1.18.0-fuota5, flashst du nichts neu: Er holt das Update per Funk (<a href="#start-testversion">Abschnitt 5</a>).</p>
       </div>
     </div>
     <div lang="en">
       <h1>Install: what you need to do</h1>
       <p class="lede">Repeaters fetch new firmware over the air, and nobody has to climb a roof.
-        Since 25 November 2026, v1.18.0-fuota5 is the first release.
+        The current release is v1.19.0-fuota6. The first release, v1.18.0-fuota5 of 25 November 2026, is outdated.
         You put it on your repeater once by cable and set the repeater up.
         You need only sections 1 to 7 and the package table further down. The rest is for the curious.</p>
       <div class="sk-card sk-ok">
-        <p class="sk-tag">1.18.0-fuota5 is the release you flash.</p>
-        <p>A new repeater needs exactly 1 package: the seed package 1.18 from the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a>. You take the file with <code>-seed-</code> for your board.
-          The version 1.17.1-fuota1 is only a test version that shows you how an update runs over the air (<a href="#start-testversion">section 5</a>). It fetches 1.18 by itself.</p>
+        <p class="sk-tag">1.19.0-fuota6 is the release you flash.</p>
+        <p>A new repeater needs exactly 1 package: the seed package 1.19 from the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">release v1.19.0-fuota6</a>. You take the file with <code>-seed-</code> for your board.
+          If your repeater already runs 1.18.0-fuota5, you flash nothing new: it fetches the update over the air (<a href="#start-testversion">section 5</a>).</p>
       </div>
     </div>
   </header>
@@ -97,8 +97,8 @@
         Das Basispaket holt Updates, bietet aber selbst keine an und leitet keine weiter.</p>
       <p><strong>Phase 2: Seed-Paket.</strong> Ist die Version stabil, veröffentlichen wir das Seed-Paket.
         Es trägt dieselbe Firmware und bietet das Update im Funk an. Neue Knoten bekommen dieses Paket.</p>
-      <p><strong>1.18 ist in Phase 2.</strong> Darum installieren neue Knoten jetzt das Seed-Paket 1.18.
-        Die ältere Version 1.17.1 gibt es nur noch als Testversion für das Update per Funk auf 1.18 (Abschnitt 5).</p>
+      <p><strong>1.19 ist in Phase 2.</strong> Die Basispakete 1.19 waren seit dem 12. Dezember 2026 etwa eine Woche zum Testen draußen.
+        Darum installieren neue Knoten jetzt das Seed-Paket 1.19. Wer 1.18.0-fuota5 hat, bekommt das Update per Funk (Abschnitt 5).</p>
     </div>
     <div lang="en" class="sk-card">
       <p>MeshCore releases new firmware. We turn it into a FUOTA version. That happens in two phases.</p>
@@ -107,8 +107,8 @@
         The base package fetches updates, but it offers none itself and passes none on.</p>
       <p><strong>Phase 2: seed package.</strong> Once the version is stable, we publish the seed package.
         It carries the same firmware and offers the update over the air. New nodes get this package.</p>
-      <p><strong>1.18 is in phase 2.</strong> So new nodes now install the seed package 1.18.
-        The older version 1.17.1 is now only a test version for the update over the air to 1.18 (section 5).</p>
+      <p><strong>1.19 is in phase 2.</strong> The base packages 1.19 were out for testing for about a week from 12 December 2026.
+        So new nodes now install the seed package 1.19. Anyone who has 1.18.0-fuota5 gets the update over the air (section 5).</p>
     </div>
   </section>
 
@@ -117,27 +117,27 @@
     <div lang="en" class="prose"><h2>2. Which file is yours?</h2></div>
     <div lang="de" class="sk-two">
       <div class="sk-card sk-ok">
-        <p class="sk-tag">Seed-Paket 1.18: für alle neuen Knoten</p>
-        <p>Für jeden Repeater, den du neu einrichtest. Das Paket trägt die Firmware 1.18.0 und das Update von 1.17.1 auf 1.18.0.</p>
-        <p>Der Dateiname enthält <code>-seed-</code>:<br><code>meshcore-fuota-1.18.0-b5-seed-&lt;Board&gt;-&lt;SoftDevice&gt;.uf2</code></p>
-        <p>Du findest es im Release <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">v1.18.0-fuota5</a>.</p>
+        <p class="sk-tag">Seed-Paket 1.19: für alle neuen Knoten</p>
+        <p>Für jeden Repeater, den du neu einrichtest. Das Paket trägt die Firmware 1.19.0 und das Update von 1.18.0 auf 1.19.0.</p>
+        <p>Der Dateiname enthält <code>-seed-</code>:<br><code>meshcore-fuota-1.19.0-b6-seed-&lt;Board&gt;-&lt;SoftDevice&gt;.uf2</code></p>
+        <p>Du findest es im Release <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">v1.19.0-fuota6</a>.</p>
       </div>
       <div class="sk-card sk-no">
-        <p class="sk-tag">Basispaket 1.17.1: nur zum Testen</p>
-        <p>Nur für dich, wenn du das Update per Funk von 1.17.1 auf 1.18.0 testen willst. Sonst brauchst du es nicht.</p>
+        <p class="sk-tag">Basispaket 1.19: nur zum Testen</p>
+        <p>Nur für dich, wenn du einen Knoten willst, der Updates holt, aber keine anbietet. Sonst brauchst du es nicht. Der Dateiname enthält <code>-base-</code>.</p>
         <p>Alles dazu steht in <a href="#start-testversion">Abschnitt 5</a>.</p>
       </div>
     </div>
     <div lang="en" class="sk-two">
       <div class="sk-card sk-ok">
-        <p class="sk-tag">Seed package 1.18: for all new nodes</p>
-        <p>For every repeater you set up new. The package carries the firmware 1.18.0 and the update from 1.17.1 to 1.18.0.</p>
-        <p>The file name contains <code>-seed-</code>:<br><code>meshcore-fuota-1.18.0-b5-seed-&lt;board&gt;-&lt;SoftDevice&gt;.uf2</code></p>
-        <p>You find it in the release <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">v1.18.0-fuota5</a>.</p>
+        <p class="sk-tag">Seed package 1.19: for all new nodes</p>
+        <p>For every repeater you set up new. The package carries the firmware 1.19.0 and the update from 1.18.0 to 1.19.0.</p>
+        <p>The file name contains <code>-seed-</code>:<br><code>meshcore-fuota-1.19.0-b6-seed-&lt;board&gt;-&lt;SoftDevice&gt;.uf2</code></p>
+        <p>You find it in the release <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">v1.19.0-fuota6</a>.</p>
       </div>
       <div class="sk-card sk-no">
-        <p class="sk-tag">Base package 1.17.1: for testing only</p>
-        <p>Only for you if you want to test the update over the air from 1.17.1 to 1.18.0. Otherwise you do not need it.</p>
+        <p class="sk-tag">Base package 1.19: for testing only</p>
+        <p>Only for you if you want a node that fetches updates but offers none. Otherwise you do not need it. The file name contains <code>-base-</code>.</p>
         <p>Everything about it is in <a href="#start-testversion">section 5</a>.</p>
       </div>
     </div>
@@ -157,7 +157,7 @@
     <div lang="de" class="prose">
       <ol class="sk-steps">
         <li><strong>Board finden.</strong> Such in der <a href="#alpha-pakete">Tabelle weiter unten</a> die Zeile mit deinem Gerät, zum Beispiel RAK4631.</li>
-        <li><strong>Datei laden.</strong> Nimm die Datei mit <code>-seed-</code> im Namen aus dem Release v1.18.0-fuota5.</li>
+        <li><strong>Datei laden.</strong> Nimm die Datei mit <code>-seed-</code> im Namen aus dem Release v1.19.0-fuota6.</li>
         <li><strong>Aufspielen.</strong> USB anstecken, 2-mal schnell Reset drücken und die Datei auf das neue Laufwerk ziehen. Tu das nur an Knoten, die du gut erreichst.</li>
         <li><strong>Einrichten.</strong> Öffne die USB-Konsole, ein Terminal-Programm am USB-Anschluss deines Repeaters. Tippe diese Befehle und ersetze die Teile in spitzen Klammern:
           <ul>
@@ -167,15 +167,15 @@
             <li><code>set lat &lt;Breite&gt;</code> und <code>set lon &lt;Länge&gt;</code> (grob reicht)</li>
             <li><code>set advert.interval 240</code></li>
           </ul></li>
-        <li><strong>Prüfen.</strong> Tippe <code>ver</code>. Der Repeater antwortet <code>v1.18.0-fuota5</code>. <code>fuota info</code> zeigt <code>passing on update 950257b4</code>. Das heißt: Dein Repeater bietet das Update seinen Nachbarn an.</li>
+        <li><strong>Prüfen.</strong> Tippe <code>ver</code>. Der Repeater antwortet <code>v1.19.0-fuota6</code>. <code>fuota info</code> zeigt <code>passing on update 2b9a7144</code>. Das heißt: Dein Repeater bietet das Update seinen Nachbarn an.</li>
         <li><strong>Fertig.</strong> Mehr musst du nicht tun. Künftige Updates holt dein Repeater selbst. Er wendet sie ab Werk nach 7 Tagen an.</li>
       </ol>
-      <p>Die Antworten von <code>ver</code> und <code>fuota info</code> stehen im Code <span class="m code">im Code geprüft</span>. Weicht deine Antwort ab, schreib es uns.</p>
+      <p>Die Antworten von <code>ver</code> und <code>fuota info</code> stehen im Code <span class="m code">im Code geprüft</span>. Weicht deine Antwort ab, schreib es uns. Ein Seed-Paket 1.19 selbst ist am Testaufbau nicht geflasht belegt <span class="m open">offen</span>.</p>
     </div>
     <div lang="en" class="prose">
       <ol class="sk-steps">
         <li><strong>Find your board.</strong> Look up the row with your device in the <a href="#alpha-pakete">table further down</a>, for example RAK4631.</li>
-        <li><strong>Download the file.</strong> Take the file with <code>-seed-</code> in its name from the release v1.18.0-fuota5.</li>
+        <li><strong>Download the file.</strong> Take the file with <code>-seed-</code> in its name from the release v1.19.0-fuota6.</li>
         <li><strong>Install it.</strong> Plug in USB, press Reset twice quickly and drag the file onto the new drive. Do this only on nodes that you can reach easily.</li>
         <li><strong>Set up.</strong> Open the USB console, a terminal program on the USB port of your repeater. Type these commands and replace the parts in angle brackets:
           <ul>
@@ -185,10 +185,10 @@
             <li><code>set lat &lt;latitude&gt;</code> and <code>set lon &lt;longitude&gt;</code> (rough is enough)</li>
             <li><code>set advert.interval 240</code></li>
           </ul></li>
-        <li><strong>Check.</strong> Type <code>ver</code>. The repeater answers <code>v1.18.0-fuota5</code>. <code>fuota info</code> shows <code>passing on update 950257b4</code>. That means your repeater offers the update to its neighbours.</li>
+        <li><strong>Check.</strong> Type <code>ver</code>. The repeater answers <code>v1.19.0-fuota6</code>. <code>fuota info</code> shows <code>passing on update 2b9a7144</code>. That means your repeater offers the update to its neighbours.</li>
         <li><strong>Done.</strong> You need to do nothing more. Your repeater fetches future updates itself. By default it applies them after 7 days.</li>
       </ol>
-      <p>The answers of <code>ver</code> and <code>fuota info</code> are in the code <span class="m code">checked in the code</span>. If your answer differs, tell us.</p>
+      <p>The answers of <code>ver</code> and <code>fuota info</code> are in the code <span class="m code">checked in the code</span>. If your answer differs, tell us. A seed package 1.19 itself is not proven to have been flashed on the bench <span class="m open">open</span>.</p>
     </div>
   </section>
 
@@ -253,7 +253,7 @@
         Darum kann es Tage dauern.</p>
       <p>Ein Hop ist ein Sprung von einem Repeater zum nächsten. Zwischen Anbieter und dir können mehrere normale Repeater liegen.
         Jeder Hop kann ein Paket verlieren. Je mehr Hops, desto größer das Risiko.</p>
-      <p>Mit mehr FUOTA-Repeatern wird es schneller. Jeder Repeater mit 1.18 bietet das Update seinen Nachbarn an.
+      <p>Mit mehr FUOTA-Repeatern wird es schneller. Jeder Repeater mit dem Seed-Paket 1.19 bietet das Update seinen Nachbarn an.
         Es muss dann nicht mehr alles vom ersten Anbieter kommen.
         Hört ein Repeater mehrere Anbieter, merkt er sich bis zu 4 und wechselt, wenn einer nicht antwortet.</p>
     </div>
@@ -295,7 +295,7 @@
         That is why it can take days.</p>
       <p>A hop is a jump from one repeater to the next. Several normal repeaters can lie between the provider and you.
         Each hop can lose a packet. The more hops, the greater the risk.</p>
-      <p>With more FUOTA repeaters it gets faster. Every repeater with 1.18 offers the update to its neighbours.
+      <p>With more FUOTA repeaters it gets faster. Every repeater with the seed package 1.19 offers the update to its neighbours.
         Then not everything has to come from the first provider.
         If a repeater hears several providers, it remembers up to 4 and switches when one does not answer.</p>
     </div>
@@ -332,59 +332,55 @@
   </section>
 
   <section id="start-testversion">
-    <div lang="de" class="prose"><h2>5. Testversion 1.17.1: Update per Funk testen</h2></div>
-    <div lang="en" class="prose"><h2>5. Test version 1.17.1: test the update over the air</h2></div>
+    <div lang="de" class="prose"><h2>5. Du hast schon 1.18: Update per Funk</h2></div>
+    <div lang="en" class="prose"><h2>5. You already have 1.18: update over the air</h2></div>
     <div lang="de" class="sk-card sk-warn">
-      <p class="sk-tag">Nur für dich, wenn du den Weg von 1.17.1 auf 1.18.0 testen willst.</p>
-      <p>Die ältere Version 1.17.1 ist nur noch eine Testversion. Neue Knoten brauchen sie nicht.
-        Sie zeigt, dass ein Repeater das Update von 1.17.1 auf 1.18.0 per Funk bekommt.</p>
-      <p><strong>Bisher beobachtet:</strong> 36 Repeater meldeten die Kampagne 950257b4.
-        31 davon bestätigten danach den Build 5
-        <span class="m field">im Feld beobachtet</span> (Analyzer, Stand 23. November 2026).</p>
+      <p class="sk-tag">Nur für dich, wenn dein Repeater schon 1.18.0-fuota5 trägt.</p>
+      <p>Du musst ihn nicht neu flashen. Er holt das Update auf 1.19.0-fuota6 per Funk (Kampagne 2b9a7144).</p>
+      <p><strong>Bisher beobachtet:</strong> Am Testaufbau holten ein FakeTec und ein P1 mit 1.18.0-fuota5 die Kampagne
+        (249 von 249 Schritten) und bestätigten Build 6 <span class="m meas">gemessen</span> (11. Dezember 2026).
+        Die Übertragung dauerte etwa 4 Stunden je Empfänger <span class="m meas">gemessen</span>.
+        Die Kampagne bot dort ein Knoten mit dem 1.19-Basispaket an, in den sie per USB geladen war.
+        Ob ein Seed-Paket selbst am Testaufbau geflasht wurde, ist nicht belegt <span class="m open">offen</span>.
+        Feldwerte für das Update auf 1.19 stehen hier noch nicht.</p>
     </div>
     <div lang="en" class="sk-card sk-warn">
-      <p class="sk-tag">Only for you if you want to test the way from 1.17.1 to 1.18.0.</p>
-      <p>The older version 1.17.1 is now only a test version. New nodes do not need it.
-        It shows that a repeater gets the update from 1.17.1 to 1.18.0 over the air.</p>
-      <p><strong>Observed so far:</strong> 36 repeaters reported the campaign 950257b4.
-        31 of them then confirmed build 5
-        <span class="m field">observed in the field</span> (analyzer, as of 23 November 2026).</p>
+      <p class="sk-tag">Only for you if your repeater already runs 1.18.0-fuota5.</p>
+      <p>You do not need to flash it again. It fetches the update to 1.19.0-fuota6 over the air (campaign 2b9a7144).</p>
+      <p><strong>Observed so far:</strong> On the bench, a FakeTec and a P1 with 1.18.0-fuota5 fetched the campaign
+        (249 of 249 steps) and confirmed build 6 <span class="m meas">measured</span> (11 December 2026).
+        The transfer took about 4 hours per receiver <span class="m meas">measured</span>.
+        The campaign was offered there by a node with the 1.19 base package, to which it had been loaded by USB.
+        Whether a seed package itself was flashed on the bench is not proven <span class="m open">open</span>.
+        Field values for the update to 1.19 are not listed here yet.</p>
     </div>
     <div lang="de" class="prose">
       <ol class="sk-steps">
-        <li><strong>Basispaket laden.</strong> Nimm die Datei mit <code>-base-</code> im Namen aus dem Release
-          <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">v1.17.1-fuota1</a>.
-          Die Namen aller Boards stehen in der <a href="#alpha-testpakete">Tabelle der Testversion</a>.</li>
-        <li><strong>Aufspielen und einrichten.</strong> Genau wie in Abschnitt 3.</li>
-        <li><strong>Einen Anbieter in Reichweite haben.</strong> Ein Knoten mit dem Seed-Paket 1.18 muss in Funkreichweite stehen, in derselben Region.
+        <li><strong>Nichts flashen.</strong> Lass den Repeater, wie er ist. Ein Knoten mit dem Seed-Paket 1.19 muss in Funkreichweite stehen, in derselben Region.
           Das kann dein zweiter Repeater sein oder ein Nachbar.</li>
         <li><strong>Warten.</strong> Das Update kommt per Funk. Das Holen dauert Stunden bis Tage (Abschnitt 4).
-          Danach wartet der Repeater ab Werk 7 Tage, bevor er es anwendet. Mit <code>fuota auto now</code> sofort.</li>
-        <li><strong>Prüfen.</strong> Danach zeigt <code>ver</code> die Version <code>v1.18.0-fuota5</code>.</li>
+          Danach wartet der Repeater ab Werk 7 Tage, bevor er es anwendet. Mit <code>fuota auto now</code> sofort. Am Testaufbau war eine kürzere Frist eingestellt, die 7 Tage selbst wurden dort nicht abgewartet <span class="m open">offen</span>.</li>
+        <li><strong>Prüfen.</strong> Danach zeigt <code>ver</code> die Version <code>v1.19.0-fuota6</code>.</li>
       </ol>
       <p><strong>Warst du beim ersten Alpha-Test dabei?</strong> Dann läuft auf deinen Repeatern vielleicht noch <code>1.17.1-b2</code> oder <code>1.18.0-b3</code>.
-        Diese Pakete sind zurückgezogen. Flash <strong>jeden</strong> Repeater neu, mit dem Seed-Paket 1.18 oder mit der Testversion.
+        Diese Pakete sind zurückgezogen. Flash <strong>jeden</strong> Repeater neu, mit dem Seed-Paket 1.19.
         Lösche die alten Dateien aus deinem Download-Ordner, damit du sie nicht verwechselst.</p>
-      <p>Ein Empfänger der Testversion antwortet auf <code>ver</code> mit <code>v1.17.1-fuota1 (Build: 14 Aug 2026)</code>
-        <span class="m code">im Code geprüft</span>. Ein Empfänger, dem noch niemand ein Update angeboten hat, meldet mit <code>fuota info</code> den Satz <code>no update</code>.</p>
+      <p>Ein Knoten mit dem Basispaket 1.19 antwortet auf <code>ver</code> mit <code>v1.19.0-fuota6</code>
+        <span class="m meas">gemessen</span>. Ein Empfänger, dem noch niemand ein Update angeboten hat, meldet mit <code>fuota info</code> den Satz <code>no update</code>.</p>
     </div>
     <div lang="en" class="prose">
       <ol class="sk-steps">
-        <li><strong>Download the base package.</strong> Take the file with <code>-base-</code> in its name from the release
-          <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">v1.17.1-fuota1</a>.
-          The names of all boards are in the <a href="#alpha-testpakete">table of the test version</a>.</li>
-        <li><strong>Install and set up.</strong> Exactly as in section 3.</li>
-        <li><strong>Have a provider in range.</strong> A node with the seed package 1.18 must stand within radio range, in the same region.
+        <li><strong>Flash nothing.</strong> Leave the repeater as it is. A node with the seed package 1.19 must stand within radio range, in the same region.
           That can be your second repeater or a neighbour.</li>
         <li><strong>Wait.</strong> The update comes over the air. Fetching takes hours to days (section 4).
-          After that the repeater waits 7 days by default before it applies the update. With <code>fuota auto now</code> it applies it at once.</li>
-        <li><strong>Check.</strong> After that, <code>ver</code> shows the version <code>v1.18.0-fuota5</code>.</li>
+          After that the repeater waits 7 days by default before it applies the update. With <code>fuota auto now</code> it applies it at once. On the bench a shorter period was set, and the 7 days themselves were not waited out there <span class="m open">open</span>.</li>
+        <li><strong>Check.</strong> After that, <code>ver</code> shows the version <code>v1.19.0-fuota6</code>.</li>
       </ol>
       <p><strong>Did you take part in the first alpha test?</strong> Then your repeaters may still run <code>1.17.1-b2</code> or <code>1.18.0-b3</code>.
-        These packages are withdrawn. Flash <strong>every</strong> repeater again, with the seed package 1.18 or with the test version.
+        These packages are withdrawn. Flash <strong>every</strong> repeater again, with the seed package 1.19.
         Delete the old files from your download folder so that you do not mix them up.</p>
-      <p>A receiver of the test version answers <code>ver</code> with <code>v1.17.1-fuota1 (Build: 14 Aug 2026)</code>
-        <span class="m code">checked in the code</span>. A receiver that nobody has offered an update yet answers <code>fuota info</code> with <code>no update</code>.</p>
+      <p>A node with the base package 1.19 answers <code>ver</code> with <code>v1.19.0-fuota6</code>
+        <span class="m meas">measured</span>. A receiver that nobody has offered an update yet answers <code>fuota info</code> with <code>no update</code>.</p>
     </div>
   </section>
 
@@ -442,9 +438,9 @@
       <table>
         <thead><tr><th>Fehler</th><th>Das hilft</th></tr></thead>
         <tbody>
-          <tr><td>Das Basispaket 1.17.1 auf einem neuen Knoten, der nur laufen soll.</td><td>Das Seed-Paket 1.18 darüberspielen. Das Basispaket ist die Testversion.</td></tr>
+          <tr><td>Das Basispaket 1.19 auf einem neuen Knoten, der auch Updates anbieten soll.</td><td>Das Seed-Paket 1.19 darüberspielen. Das Basispaket bietet keine Updates an.</td></tr>
           <tr><td>Alte Version auf einem Gerät vergessen.</td><td>Auf jedem Gerät <code>ver</code> prüfen.</td></tr>
-          <tr><td>Test der Testversion ohne Anbieter in Reichweite.</td><td>Einen Knoten mit dem Seed-Paket 1.18 in dieselbe Region stellen.</td></tr>
+          <tr><td>Update per Funk ohne Anbieter in Reichweite.</td><td>Einen Knoten mit dem Seed-Paket 1.19 in dieselbe Region stellen.</td></tr>
           <tr><td>Dem Analyzer mehr glauben als dem Gerät.</td><td>Den Repeater fragen: <code>fuota info</code>.</td></tr>
         </tbody>
       </table>
@@ -453,9 +449,9 @@
       <table>
         <thead><tr><th>Mistake</th><th>What helps</th></tr></thead>
         <tbody>
-          <tr><td>The base package 1.17.1 on a new node that should just run.</td><td>Install the seed package 1.18 over it. The base package is the test version.</td></tr>
+          <tr><td>The base package 1.19 on a new node that should also offer updates.</td><td>Install the seed package 1.19 over it. The base package offers no updates.</td></tr>
           <tr><td>Old version forgotten on one device.</td><td>Check <code>ver</code> on every device.</td></tr>
-          <tr><td>Testing the test version without a provider in range.</td><td>Put a node with the seed package 1.18 into the same region.</td></tr>
+          <tr><td>Update over the air without a provider in range.</td><td>Put a node with the seed package 1.19 into the same region.</td></tr>
           <tr><td>Trusting the analyzer more than the device.</td><td>Ask the repeater: <code>fuota info</code>.</td></tr>
         </tbody>
       </table>
@@ -477,23 +473,23 @@
       <p>Hier stehen die Befehle mit ihren Antworten, die Region, die Wartezeit, die Paket-Tabelle mit Prüfsummen und der
         Weg ohne USB. Dazu kommt, was du beobachten und melden kannst. Die Tabelle brauchst du in Abschnitt 2,
         den Rest nur, wenn du es genau wissen willst.</p>
-      <p>Das Seed-Paket 1.18.0-fuota5 bietet das Update von 1.17.1 auf 1.18.0 im Funk an und leitet es weiter.
-        Das Basispaket 1.17.1-fuota1 holt Updates per Funk, prüft die Signatur, macht einen Probestart (Startversuch) und bestätigt die neue Version.
+      <p>Das Seed-Paket 1.19.0-fuota6 bietet das Update von 1.18.0 auf 1.19.0 im Funk an und leitet es weiter.
+        Das Basispaket 1.19.0-fuota6 holt Updates per Funk, prüft die Signatur, macht einen Probestart (Startversuch) und bestätigt die neue Version.
         Es bietet selbst keine Updates an und leitet keine weiter.</p>
-      <p><strong>Stand 26. November 2026:</strong> Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release.
+      <p><strong>Stand 19. Dezember 2026:</strong> v1.19.0-fuota6 ist das aktuelle Release. v1.18.0-fuota5 war seit dem 25. November 2026 das erste Release und ist veraltet.
         Alpha 1 begann am 11. November 2026. Wir haben seine Pakete am 16. November 2026 zurückgezogen.
-        Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026.</p>
+        Alpha 2 begann am 18. November 2026.</p>
     </div>
     <div lang="en" class="prose">
       <p>Here are the commands with their answers, the region, the waiting time, the package table with checksums and the
         way without USB. On top of that comes what you can watch and report. You need the table in section 2,
         the rest only if you want to know exactly.</p>
-      <p>The seed package 1.18.0-fuota5 offers the update from 1.17.1 to 1.18.0 over the air and passes it on.
-        The base package 1.17.1-fuota1 fetches updates over the air, checks the signature, does a test boot and confirms the new version.
+      <p>The seed package 1.19.0-fuota6 offers the update from 1.18.0 to 1.19.0 over the air and passes it on.
+        The base package 1.19.0-fuota6 fetches updates over the air, checks the signature, does a test boot and confirms the new version.
         It offers no updates itself and passes none on.</p>
-      <p><strong>Status as of 26 November 2026:</strong> Since 25 November 2026, v1.18.0-fuota5 has been the first release.
+      <p><strong>Status as of 19 December 2026:</strong> v1.19.0-fuota6 is the current release. v1.18.0-fuota5 was the first release from 25 November 2026 and is outdated.
         Alpha 1 began on 11 November 2026. We withdrew its packages on 16 November 2026.
-        Alpha 2 with v1.17.1-fuota1 began on 18 November 2026.</p>
+        Alpha 2 began on 18 November 2026.</p>
     </div>
   </section>
 
@@ -528,7 +524,7 @@
         <li>Advert-Intervall: <code>set advert.interval 240</code>. 1.17.1-b2 erlaubte 0 (aus) und 60 bis 240 Minuten
           <span class="m code">im Code geprüft</span>. Es startete mit einem Intervall unter 60 Minuten und setzte es beim ersten Speichern
           einer Einstellung auf 0 <span class="m code">im Code geprüft</span>. Dann sendet der Knoten keine Adverts mehr und erscheint
-          nicht im Analyzer. Ob 1.17.1-fuota1 und 1.18.0-fuota5 sich genauso verhalten, ist nicht neu geprüft <span class="m open">offen</span>.</li>
+          nicht im Analyzer. Ob 1.18.0-fuota5 und 1.19.0-fuota6 sich genauso verhalten, ist nicht neu geprüft <span class="m open">offen</span>.</li>
         <li>Repeat an lassen: <code>get repeat</code> zeigt <code>&gt; on</code>, ab Werk ist es an. Mit
           <code>set repeat on</code> schaltest du es wieder ein, die Antwort ist <code>OK - repeat is now ON</code>.</li>
       </ul>
@@ -562,7 +558,7 @@
         <li>Advert interval: <code>set advert.interval 240</code>. 1.17.1-b2 allowed 0 (off) and 60 to 240 minutes
           <span class="m code">checked in the code</span>. It started with an interval under 60 minutes and set it to 0 when you first
           saved a setting <span class="m code">checked in the code</span>. Then the node sends no adverts and does not show up in the
-          analyzer. Whether 1.17.1-fuota1 and 1.18.0-fuota5 behave the same is not newly checked <span class="m open">open</span>.</li>
+          analyzer. Whether 1.18.0-fuota5 and 1.19.0-fuota6 behave the same is not newly checked <span class="m open">open</span>.</li>
         <li>Keep repeat on: <code>get repeat</code> shows <code>&gt; on</code>, it is on from the factory. With
           <code>set repeat on</code> you switch it back on, the answer is <code>OK - repeat is now ON</code>.</li>
       </ul>
@@ -610,7 +606,7 @@
         Per USB gibt <code>fuota status</code> eine technische Zeile, <code>fuota info</code> die Kurzantwort
         <span class="m code">im Code geprüft</span>. Das ist am Gerät noch nicht gemessen <span class="m open">offen</span>.</p>
       <p>Von außen siehst du die Kampagne im
-        <a href="https://meshcore-analyzer.eu/#analytics?tab=fuota">Analyzer</a> (Abschnitt 6). Er zeigt die Kampagne erst, wenn ein Observer Angebote oder Daten hört. Das Basispaket 1.17.1-fuota1 bietet selbst keine Kampagne an. Steht dort keine Kampagne, gilt die Anzeige am
+        <a href="https://meshcore-analyzer.eu/#analytics?tab=fuota">Analyzer</a> (Abschnitt 6). Er zeigt die Kampagne erst, wenn ein Observer Angebote oder Daten hört. Das Basispaket 1.19.0-fuota6 bietet selbst keine Kampagne an. Steht dort keine Kampagne, gilt die Anzeige am
         Gerät.</p>
       <p>Der Analyzer zeigt die Kampagne <span class="m field">im Feld beobachtet</span>. Du findest sie auf der Seite
         FUOTA-Kampagnen im Tab Aktivität. Was der Tab Rollout zusammenführt, steht in Abschnitt 6.</p>
@@ -643,7 +639,7 @@
         <span class="m code">checked in the code</span>. This is not yet measured on a device
         <span class="m open">open</span>.</p>
       <p>From outside you can see the campaign in the
-        <a href="https://meshcore-analyzer.eu/#analytics?tab=fuota">analyzer</a> (section 6). It shows the campaign only once an observer hears offers or data. The base package 1.17.1-fuota1 offers no campaign itself. If no campaign shows, trust the display on the
+        <a href="https://meshcore-analyzer.eu/#analytics?tab=fuota">analyzer</a> (section 6). It shows the campaign only once an observer hears offers or data. The base package 1.19.0-fuota6 offers no campaign itself. If no campaign shows, trust the display on the
         device.</p>
       <p>The analyzer shows the campaign <span class="m field">observed in the field</span>. You find it on the FUOTA campaigns
         page, in the Activity tab. What the Rollout tab joins is explained in section 6.</p>
@@ -707,9 +703,9 @@
         <li>ob du <code>auto now</code>, <code>fuota apply 3</code> oder <code>auto delay</code> genutzt hast</li>
         <li>Auszug aus dem Analyzer oder dem Log (<code>fuota radio</code>, <code>fuota status</code>)</li>
         <li>ob Stock-Repeater zwischen Anbieter und Empfänger lagen</li>
-        <li>alles Auffällige: Neustart ohne dein Zutun, Rückfall auf 1.17.1, Meldungen mit <code>ERR</code>, Strom weg</li>
+        <li>alles Auffällige: Neustart ohne dein Zutun, Rückfall auf die alte Version, Meldungen mit <code>ERR</code>, Strom weg</li>
       </ul>
-      <p>Wenn es klappt, tragen deine Repeater danach 1.18.0-fuota5. Künftige Updates sollen auf demselben Weg per Funk kommen.
+      <p>Wenn es klappt, tragen deine Repeater danach 1.19.0-fuota6. Künftige Updates sollen auf demselben Weg per Funk kommen.
         Gibt MeshCore eine neue Version heraus, machen wir daraus eine FUOTA-Version (Abschnitt 1). Zurück zur offiziellen MeshCore-Firmware
         geht jederzeit mit <code>fuota uf2</code>. Sag vorher kurz Bescheid.</p>
     </div>
@@ -727,152 +723,156 @@
         <li>whether you used <code>auto now</code>, <code>fuota apply 3</code> or <code>auto delay</code></li>
         <li>an excerpt from the analyzer or the log (<code>fuota radio</code>, <code>fuota status</code>)</li>
         <li>whether stock repeaters lay between provider and receiver</li>
-        <li>anything unusual: a restart without your doing, a fall back to 1.17.1, messages with <code>ERR</code>, power loss</li>
+        <li>anything unusual: a restart without your doing, a fall back to the old version, messages with <code>ERR</code>, power loss</li>
       </ul>
-      <p>If it works, your repeaters then run 1.18.0-fuota5. Future updates are meant to arrive the same way over the air.
+      <p>If it works, your repeaters then run 1.19.0-fuota6. Future updates are meant to arrive the same way over the air.
         When MeshCore releases a new version, we turn it into a FUOTA version (section 1). You can go back to the official MeshCore firmware
         at any time with <code>fuota uf2</code>. Tell us briefly beforehand.</p>
     </div>
   </section>
 
   <section id="alpha-pakete">
-    <div lang="de" class="prose"><h2>Pakete für 18 Boards</h2></div>
-    <div lang="en" class="prose"><h2>Packages for 18 boards</h2></div>
+    <div lang="de" class="prose"><h2>Pakete für 19 Boards</h2></div>
+    <div lang="en" class="prose"><h2>Packages for 19 boards</h2></div>
     <div lang="de" class="prose">
-      <p>Nimm die Datei mit deinem Board im Namen und vergleiche die Prüfsumme mit <code>SHA256SUMS</code> aus dem
-        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a>.
+      <p>Nimm die Datei mit deinem Board im Namen und vergleiche die Prüfsumme mit <code>SHA256SUMS-seed</code> aus dem
+        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">Release v1.19.0-fuota6</a>.
         Das SoftDevice im Dateinamen muss zur Zeile <code>SoftDevice:</code> in <code>INFO_UF2.TXT</code> deines Geräts passen.
         Ohne USB-Zugang geht es per Bluetooth
         (Abschnitt „Ohne USB“ unten).</p>
-      <p>Das Release hat 18 Seed-Pakete, eins je Board. Am Testaufbau lief die Kette mit FakeTec und P1. Alle übrigen Boards
+      <p>Das Release hat 19 Seed-Pakete, eins je Board. Am Testaufbau lief die Kette mit FakeTec und P1. Alle übrigen Boards
         sind gebaut, aber nicht am Testaufbau getestet <span class="m open">offen</span>.</p>
       <p>Die Pakete des ersten Tests hatten keinen Display-Treiber. Ein vorhandenes Display, zum Beispiel am Heltec T114,
-        zeigte nichts an. Das war so vorgesehen <span class="m code">im Code geprüft</span>. Für 1.18.0-fuota5 ist das
+        zeigte nichts an. Das war so vorgesehen <span class="m code">im Code geprüft</span>. Für 1.19.0-fuota6 ist das
         nicht neu geprüft <span class="m open">offen</span>.</p>
-      <p>Die Prüfsummen der UF2 stehen in <code>SHA256SUMS</code> des Releases und in der Tabelle unten. Die der ZIP-Dateien stehen in
-        <code>SHA256SUMS-ota</code>. Das Basispaket der Testversion 1.17.1 steht in Abschnitt 5.</p>
+      <p>Die Prüfsummen der Seed-UF2 stehen in <code>SHA256SUMS-seed</code> des Releases und in der Tabelle unten. Die der Seed-ZIP-Dateien stehen in
+        <code>SHA256SUMS-seed-ota</code>. Das Basispaket hat <code>SHA256SUMS</code> und <code>SHA256SUMS-ota</code>.</p>
     </div>
     <div lang="en" class="prose">
-      <p>Take the file with your board in its name and compare its checksum with <code>SHA256SUMS</code> from the
-        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a>.
+      <p>Take the file with your board in its name and compare its checksum with <code>SHA256SUMS-seed</code> from the
+        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">release v1.19.0-fuota6</a>.
         The SoftDevice in the file name must match the <code>SoftDevice:</code> line in <code>INFO_UF2.TXT</code> of your device.
         Without USB access it works over Bluetooth
         (section “Without USB” below).</p>
-      <p>The release has 18 seed packages, one per board. On the bench the chain ran with a FakeTec and a P1. All other
+      <p>The release has 19 seed packages, one per board. On the bench the chain ran with a FakeTec and a P1. All other
         boards are built but not tested on the bench <span class="m open">open</span>.</p>
       <p>The packages of the first test had no display driver. A display that is present, for example on the Heltec
-        T114, showed nothing. That was intended <span class="m code">checked in the code</span>. For 1.18.0-fuota5 this
+        T114, showed nothing. That was intended <span class="m code">checked in the code</span>. For 1.19.0-fuota6 this
         is not newly checked <span class="m open">open</span>.</p>
-      <p>The checksums of the UF2 files are in <code>SHA256SUMS</code> of the release and in the table below. Those of the ZIP files are in
-        <code>SHA256SUMS-ota</code>. The base package of the test version 1.17.1 is in section 5.</p>
+      <p>The checksums of the seed UF2 files are in <code>SHA256SUMS-seed</code> of the release and in the table below. Those of the seed ZIP files are in
+        <code>SHA256SUMS-seed-ota</code>. The base package has <code>SHA256SUMS</code> and <code>SHA256SUMS-ota</code>.</p>
     </div>
     <div lang="de" class="tscroll">
       <table>
-        <tr><th>Board</th><th>Seed-Paket 1.18.0-fuota5, für neue Knoten</th><th>sha256</th></tr>
-        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>af94ec5b8346a9a00372ece292d4ae6398cf19359de6b26c94afbb1705010f37</code></td></tr>
-        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.18.0-b5-seed-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>589dfc386b22dc56f16321f225bde9ca55639ff213a2b33538269fb233e4b68d</code></td></tr>
-        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>47ccbfdbc2cef251a4f33f7900b03b99c2f4718c2fe3ac9924786d799c76bfaf</code></td></tr>
-        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>03538321e9bc0ab01b7b60c5b4d94f979a6bff78fcd0149a9d47c1f476641857</code></td></tr>
-        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.18.0-b5-seed-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>d49a603dfbe77202dc450ea8cc9549f3fd40cae8cd675e0c394fe8b57d3f0253</code></td></tr>
-        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>2a355f606b85987071cdc490fc8c2c34811f3724df271cfe35ee9ebf1c5dca48</code></td></tr>
-        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>aceb67496f987cc36157de41de2ac24a314994d8ba92470628e8689282f072bf</code></td></tr>
-        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>230bd573b2dab3ef21709a68e182215a531a05b751019baedd48794aedffb7e5</code></td></tr>
-        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>d79086516cfaa4a26cb3f287a639215de5c7485a20311a25f4fde25ab79ff25e</code></td></tr>
-        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>295e86e9dac414d46a046346ac0afb1c718ade5f3535af4b83269153893912fa</code></td></tr>
-        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>8853745d7bf34d7f431100f26a9fc919a03e827e2824cfc7313a44ce158579d8</code></td></tr>
-        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>46cbf0ecda1f2f047ccca73dd486ae042f28e5edda2f96208b0470d9cf857be1</code></td></tr>
-        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>dbe5819428594e4789374b9201b05a16a4d7eb7d70a994d216b3854f4fa83032</code></td></tr>
-        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>1444c595e52dd686199a3e7a153ecf973916c379a4e5b887015ae084a073dcc3</code></td></tr>
-        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>53148ca424c95f620add651a4cb0047f3d3c6a0b7e0cdc089194c6f8a12559b0</code></td></tr>
-        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.18.0-b5-seed-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>d0c3b8b01e84ad3ab4fbb2d7eb1c25b5275633896c56ccfbd77bc9497de98922</code></td></tr>
-        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>7ee0908ff051ac1c41b6308686468b96f0e671a39e8b88d4699c595c23750f30</code></td></tr>
-        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>233f55a79c6c78642604ac9dab550f903db4965d493ec590199cf3e7c673b52c</code></td></tr>
+        <tr><th>Board</th><th>Seed-Paket 1.19.0-fuota6, für neue Knoten</th><th>sha256</th></tr>
+        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>63d10aa715f13fd4107a0400112774bee03aacb89afb594b9b464b12de8c78ba</code></td></tr>
+        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-seed-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>a023d7a6e9eb80db972ba95f3b999acd4d517869c4d83a5f551855b39d77feb1</code></td></tr>
+        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>bad86f7baf26c7058a97c8493ffb2f2c46ee7a760eb12d07ca655de1f5654ea6</code></td></tr>
+        <tr><td>RAK3401</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-rak3401-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-rak3401-s140-6.1.1.uf2</code></a></td><td class="n"><code>f52e58f444df09647ebbbd444d0ffe892ad8dbbead4e372a6ea75ea795e77c28</code></td></tr>
+        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>bcbfa01c0d457968e03e048d5601b3349b29363beb9a6e920f2410ea95fa7b40</code></td></tr>
+        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-seed-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>ae32c9999b6debb0c6ccb2d86cdf0fb87c36a5ad5ad4f5b3c1e64f753c71f65d</code></td></tr>
+        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>33e303f8c028b61fc5fe9ed3d27b05e17703881f95cbc28af4f76fa18f8fdccd</code></td></tr>
+        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>d56248452e25900361770be6177f9ec251153498b7c09fe932eaefc14b3b3666</code></td></tr>
+        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>d18d7d967a4015f16d9d56335d9e6715c28d7245cb5e6bb2cc7baf9723ee61e7</code></td></tr>
+        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>89f83df423b34d8d078da483b0e5ed0f3f7bf20fe7dfe01cf511b0038942e539</code></td></tr>
+        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>4543aaa1f0479339aefa50e12917359e89af55d34ba994389d6420e1ef8cee23</code></td></tr>
+        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>413f9c0f7f67c530e2b3c72a22ead67f9bfd5b4ae91e94d02b57b3c564b157c1</code></td></tr>
+        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>049f9d6ce1f57e4dfc5e75f7ae1958788d0eee79cb24d3543084ecd958c5e3e4</code></td></tr>
+        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>80935342b1b2d3640526c37c0e74547f5a6e524a377e386885ad659847b10d33</code></td></tr>
+        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>298f3a559ebe2ab546ae0c5c1c614c7ff7e5f50d8f14cfe89a9440f9e055167a</code></td></tr>
+        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>056d98b919e7138f8c2eb6bd1bc42c7aefd7b93b42134afc5c9f4b69ad8a6bdf</code></td></tr>
+        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-seed-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>6f93932e1a96c990d5f9d52eadb0b23902f480b6981d5f933f9c9e2ebb4e10d6</code></td></tr>
+        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>46f8151bd561c4832993bf21cd75f5503374a127807761f3a0a37c70e493db69</code></td></tr>
+        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>c98480b33321d3de622e690303906f3e4c49c4ec2ce023ef9a27b3a3118f0bcf</code></td></tr>
       </table>
     </div>
     <div lang="en" class="tscroll">
       <table>
-        <tr><th>Board</th><th>Seed package 1.18.0-fuota5, for new nodes</th><th>sha256</th></tr>
-        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>af94ec5b8346a9a00372ece292d4ae6398cf19359de6b26c94afbb1705010f37</code></td></tr>
-        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.18.0-b5-seed-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>589dfc386b22dc56f16321f225bde9ca55639ff213a2b33538269fb233e4b68d</code></td></tr>
-        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>47ccbfdbc2cef251a4f33f7900b03b99c2f4718c2fe3ac9924786d799c76bfaf</code></td></tr>
-        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>03538321e9bc0ab01b7b60c5b4d94f979a6bff78fcd0149a9d47c1f476641857</code></td></tr>
-        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.18.0-b5-seed-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>d49a603dfbe77202dc450ea8cc9549f3fd40cae8cd675e0c394fe8b57d3f0253</code></td></tr>
-        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>2a355f606b85987071cdc490fc8c2c34811f3724df271cfe35ee9ebf1c5dca48</code></td></tr>
-        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>aceb67496f987cc36157de41de2ac24a314994d8ba92470628e8689282f072bf</code></td></tr>
-        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>230bd573b2dab3ef21709a68e182215a531a05b751019baedd48794aedffb7e5</code></td></tr>
-        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>d79086516cfaa4a26cb3f287a639215de5c7485a20311a25f4fde25ab79ff25e</code></td></tr>
-        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>295e86e9dac414d46a046346ac0afb1c718ade5f3535af4b83269153893912fa</code></td></tr>
-        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>8853745d7bf34d7f431100f26a9fc919a03e827e2824cfc7313a44ce158579d8</code></td></tr>
-        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>46cbf0ecda1f2f047ccca73dd486ae042f28e5edda2f96208b0470d9cf857be1</code></td></tr>
-        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>dbe5819428594e4789374b9201b05a16a4d7eb7d70a994d216b3854f4fa83032</code></td></tr>
-        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>1444c595e52dd686199a3e7a153ecf973916c379a4e5b887015ae084a073dcc3</code></td></tr>
-        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>53148ca424c95f620add651a4cb0047f3d3c6a0b7e0cdc089194c6f8a12559b0</code></td></tr>
-        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.18.0-b5-seed-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>d0c3b8b01e84ad3ab4fbb2d7eb1c25b5275633896c56ccfbd77bc9497de98922</code></td></tr>
-        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>7ee0908ff051ac1c41b6308686468b96f0e671a39e8b88d4699c595c23750f30</code></td></tr>
-        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.18.0-fuota5/meshcore-fuota-1.18.0-b5-seed-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.18.0-b5-seed-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>233f55a79c6c78642604ac9dab550f903db4965d493ec590199cf3e7c673b52c</code></td></tr>
+        <tr><th>Board</th><th>Seed package 1.19.0-fuota6, for new nodes</th><th>sha256</th></tr>
+        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>63d10aa715f13fd4107a0400112774bee03aacb89afb594b9b464b12de8c78ba</code></td></tr>
+        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-seed-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>a023d7a6e9eb80db972ba95f3b999acd4d517869c4d83a5f551855b39d77feb1</code></td></tr>
+        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>bad86f7baf26c7058a97c8493ffb2f2c46ee7a760eb12d07ca655de1f5654ea6</code></td></tr>
+        <tr><td>RAK3401</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-rak3401-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-rak3401-s140-6.1.1.uf2</code></a></td><td class="n"><code>f52e58f444df09647ebbbd444d0ffe892ad8dbbead4e372a6ea75ea795e77c28</code></td></tr>
+        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>bcbfa01c0d457968e03e048d5601b3349b29363beb9a6e920f2410ea95fa7b40</code></td></tr>
+        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-seed-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>ae32c9999b6debb0c6ccb2d86cdf0fb87c36a5ad5ad4f5b3c1e64f753c71f65d</code></td></tr>
+        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>33e303f8c028b61fc5fe9ed3d27b05e17703881f95cbc28af4f76fa18f8fdccd</code></td></tr>
+        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>d56248452e25900361770be6177f9ec251153498b7c09fe932eaefc14b3b3666</code></td></tr>
+        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>d18d7d967a4015f16d9d56335d9e6715c28d7245cb5e6bb2cc7baf9723ee61e7</code></td></tr>
+        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>89f83df423b34d8d078da483b0e5ed0f3f7bf20fe7dfe01cf511b0038942e539</code></td></tr>
+        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>4543aaa1f0479339aefa50e12917359e89af55d34ba994389d6420e1ef8cee23</code></td></tr>
+        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>413f9c0f7f67c530e2b3c72a22ead67f9bfd5b4ae91e94d02b57b3c564b157c1</code></td></tr>
+        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>049f9d6ce1f57e4dfc5e75f7ae1958788d0eee79cb24d3543084ecd958c5e3e4</code></td></tr>
+        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>80935342b1b2d3640526c37c0e74547f5a6e524a377e386885ad659847b10d33</code></td></tr>
+        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>298f3a559ebe2ab546ae0c5c1c614c7ff7e5f50d8f14cfe89a9440f9e055167a</code></td></tr>
+        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>056d98b919e7138f8c2eb6bd1bc42c7aefd7b93b42134afc5c9f4b69ad8a6bdf</code></td></tr>
+        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-seed-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>6f93932e1a96c990d5f9d52eadb0b23902f480b6981d5f933f9c9e2ebb4e10d6</code></td></tr>
+        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>46f8151bd561c4832993bf21cd75f5503374a127807761f3a0a37c70e493db69</code></td></tr>
+        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-seed-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-seed-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>c98480b33321d3de622e690303906f3e4c49c4ec2ce023ef9a27b3a3118f0bcf</code></td></tr>
       </table>
     </div>
   </section>
 
   <section id="alpha-testpakete">
-    <div lang="de" class="prose"><h2>Pakete der Testversion 1.17.1</h2></div>
-    <div lang="en" class="prose"><h2>Packages of the test version 1.17.1</h2></div>
+    <div lang="de" class="prose"><h2>Basispakete 1.19 zum Testen</h2></div>
+    <div lang="en" class="prose"><h2>Base packages 1.19 for testing</h2></div>
     <div lang="de" class="prose">
-      <p>Diese Pakete brauchst du nur für den Test in Abschnitt 5. Vergleiche die Prüfsumme mit <code>SHA256SUMS</code> aus dem
-        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">Release v1.17.1-fuota1</a>.
-        Das Release hat 18 Basispakete, eins je Board. Am Testaufbau lief die Kette mit FakeTec und P1. Alle übrigen Boards
+      <p>Diese Pakete brauchst du nur, wenn du einen Knoten ohne Angebot willst (Abschnitt 2). Vergleiche die Prüfsumme mit <code>SHA256SUMS</code> aus dem
+        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">Release v1.19.0-fuota6</a>.
+        Das Release hat 19 Basispakete, eins je Board. Am Testaufbau lief die Kette mit FakeTec und P1. Alle übrigen Boards
         sind gebaut, aber nicht am Testaufbau getestet <span class="m open">offen</span>.</p>
     </div>
     <div lang="en" class="prose">
-      <p>You need these packages only for the test in section 5. Compare the checksum with <code>SHA256SUMS</code> from the
-        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">release v1.17.1-fuota1</a>.
-        The release has 18 base packages, one per board. On the bench the chain ran with a FakeTec and a P1. All other
+      <p>You need these packages only if you want a node without offers (section 2). Compare the checksum with <code>SHA256SUMS</code> from the
+        <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">release v1.19.0-fuota6</a>.
+        The release has 19 base packages, one per board. On the bench the chain ran with a FakeTec and a P1. All other
         boards are built but not tested on the bench <span class="m open">open</span>.</p>
     </div>
     <div lang="de" class="tscroll">
       <table>
-        <tr><th>Board</th><th>Basispaket 1.17.1-fuota1 (Testversion)</th><th>sha256</th></tr>
-        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>a78312e46b2e1e1af18e024ef7d26daf25ed79f1a0312e7b407869ceec5a90f2</code></td></tr>
-        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>6e8c2969a7eea5b6a71dedec5dd24ce9f3427bbf7e9642d5c0c52e07715986ca</code></td></tr>
-        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>4c2106631b7d1b2ebd773bf608d41296ec96d905f0db6dd878e5ffd41882e311</code></td></tr>
-        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>d97635f116cb705abe3e8870ecb2e8a5aab8f83a721fda20e1f8b6cfa360bc5b</code></td></tr>
-        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>2d5a542ac7177633f31ce5f5d4fdba67482c6433f2aa2c0df681a586e0bf15c0</code></td></tr>
-        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>e7ba326b78a415647eb9a47631c62e0dc873e2fcc7d6cf0867f3d2da0534c393</code></td></tr>
-        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>e36d56fcc26da8d6ae8e89935fa0c56be12a58256f61ea478621071e9f9b3921</code></td></tr>
-        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>98551d5e658cfd7c968aa2db8c1e16654d43267be6946fdb90c15f4dd4706ad6</code></td></tr>
-        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>98b55b4d851edbc7fd6f6455908d4a38c5c3c0f09ec20a921cbc18f91ab02b36</code></td></tr>
-        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>0c80c4ab97edaadb7b1051f926a509c7ca2a6a2c3e92c2e4e76ecdff35799f26</code></td></tr>
-        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>c7d15d22210a6ac74ce7e0bb01cb927d0e75dbf8f244f7f84f969473041fecad</code></td></tr>
-        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>c356a2cbc112a8843eee6bec710fc982319a21011052faed5edd5d811ed9f0df</code></td></tr>
-        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>d12f1b0fa008993a403a4a6dc4bda4a107e16abb4588bdcbd340654aceb46242</code></td></tr>
-        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>d83f045e2a362d2084005383bd042751bbac051bfcd2ebb2332ca97691472088</code></td></tr>
-        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>06e3407b4638c7e6212e74470dc77873fca4b1913f5cc27fbe55aacf51f1c9b5</code></td></tr>
-        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>b873702289f69e2b6c54ee776151f7d806f1f476fa7168c9404f794d9d183810</code></td></tr>
-        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>843a9d82e2c526eeb56805d5aabf01c74c7d0acd9760eb920bc27b958347b4e7</code></td></tr>
-        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>83c3c2fc2de9253fdd47fb58cb9e523ed635e6037007b9ef458d4afb310d567a</code></td></tr>
+        <tr><th>Board</th><th>Basispaket 1.19.0-fuota6 (zum Testen)</th><th>sha256</th></tr>
+        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>01b6f67f4de8f31d6b1588e956695796bb18db05eb0b74ea71f77ca97edcd27c</code></td></tr>
+        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-base-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>d2c484effea347ed7b3c476d45a9aebb32c7197390a8e70f8bbf7c1cb0e22566</code></td></tr>
+        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>ca0e5c20e129311c09178c7010aeadfb15f37c0ee1d34f651390e30015b7b8f7</code></td></tr>
+        <tr><td>RAK3401</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-rak3401-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-rak3401-s140-6.1.1.uf2</code></a></td><td class="n"><code>6c1cbdab07aa6cb15a0bc78efa7d72739b0fb0e1fe2b52ea2f28c46e5a463818</code></td></tr>
+        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>bb53fc21c8bde83e4937263d59387f503970e5450b3aa0aaa323ba236ca82e72</code></td></tr>
+        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-base-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>35953ea00b1f298555367bb56eade2e94c945896c0e13bfe3219a97155ad75b0</code></td></tr>
+        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>221806c09ce98de98a8b70d769d78a4bdb80fba1b9a4240c7489f60cb29fce4d</code></td></tr>
+        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>58e0a4ddbb1bbafb52933c2b6ac5643b50cdd6b5c114c0e439e00b4087e2469c</code></td></tr>
+        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>89ee0d222c9353b7f8918e16c3ea6f53408ce9a268e3f88d47436b119b616e3a</code></td></tr>
+        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>9e62cc4e97f8141c9d9c6a1662cb7b85f44c680bd32540fb5614f892142e5d3f</code></td></tr>
+        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>66ee18019872b6aa323219475623d1312037ba3779e5e3acb49740402bfc448c</code></td></tr>
+        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>e4972a90d0347aef29684de298ff0b25e19cf8b6d9ed365ab29efb14d5087f38</code></td></tr>
+        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>71ed9c2d5c4a985d38e699c4e7e7deee89d116af1d83e71b7967dd11ee8bdbe0</code></td></tr>
+        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>410b1a3eb396d1809c2445c6b61f2c88d7d63a3c05212706fa75d92c1cd64f84</code></td></tr>
+        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>05f1ef202261a1710018a540b0f4dbb6a7a33aa2dcf8f420bc2eb7aae69b4d00</code></td></tr>
+        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>4d3546f2da37d9f6030c95e88d3b3970b6aae32a0cbab02d0463d3fc69b67e49</code></td></tr>
+        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-base-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>2d3cd224bcfeaa678d2f99fde1b371e528178802509fdf55640535f9f65a3a55</code></td></tr>
+        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>0c7306f8268b0d645ee15d3d4f0c1e658f1c46cd6ed6b929e464e24ff7372d43</code></td></tr>
+        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>536458bc3dd39e440feba8fc9fb6be07cb75a75cdae5f2be9fbf880b5cf1d6ef</code></td></tr>
       </table>
     </div>
     <div lang="en" class="tscroll">
       <table>
-        <tr><th>Board</th><th>Base package 1.17.1-fuota1 (test version)</th><th>sha256</th></tr>
-        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>a78312e46b2e1e1af18e024ef7d26daf25ed79f1a0312e7b407869ceec5a90f2</code></td></tr>
-        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>6e8c2969a7eea5b6a71dedec5dd24ce9f3427bbf7e9642d5c0c52e07715986ca</code></td></tr>
-        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>4c2106631b7d1b2ebd773bf608d41296ec96d905f0db6dd878e5ffd41882e311</code></td></tr>
-        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>d97635f116cb705abe3e8870ecb2e8a5aab8f83a721fda20e1f8b6cfa360bc5b</code></td></tr>
-        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>2d5a542ac7177633f31ce5f5d4fdba67482c6433f2aa2c0df681a586e0bf15c0</code></td></tr>
-        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>e7ba326b78a415647eb9a47631c62e0dc873e2fcc7d6cf0867f3d2da0534c393</code></td></tr>
-        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>e36d56fcc26da8d6ae8e89935fa0c56be12a58256f61ea478621071e9f9b3921</code></td></tr>
-        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>98551d5e658cfd7c968aa2db8c1e16654d43267be6946fdb90c15f4dd4706ad6</code></td></tr>
-        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>98b55b4d851edbc7fd6f6455908d4a38c5c3c0f09ec20a921cbc18f91ab02b36</code></td></tr>
-        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>0c80c4ab97edaadb7b1051f926a509c7ca2a6a2c3e92c2e4e76ecdff35799f26</code></td></tr>
-        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>c7d15d22210a6ac74ce7e0bb01cb927d0e75dbf8f244f7f84f969473041fecad</code></td></tr>
-        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>c356a2cbc112a8843eee6bec710fc982319a21011052faed5edd5d811ed9f0df</code></td></tr>
-        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>d12f1b0fa008993a403a4a6dc4bda4a107e16abb4588bdcbd340654aceb46242</code></td></tr>
-        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>d83f045e2a362d2084005383bd042751bbac051bfcd2ebb2332ca97691472088</code></td></tr>
-        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>06e3407b4638c7e6212e74470dc77873fca4b1913f5cc27fbe55aacf51f1c9b5</code></td></tr>
-        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>b873702289f69e2b6c54ee776151f7d806f1f476fa7168c9404f794d9d183810</code></td></tr>
-        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>843a9d82e2c526eeb56805d5aabf01c74c7d0acd9760eb920bc27b958347b4e7</code></td></tr>
-        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.17.1-fuota1/meshcore-fuota-1.17.1-fuota1-base-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.17.1-fuota1-base-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>83c3c2fc2de9253fdd47fb58cb9e523ed635e6037007b9ef458d4afb310d567a</code></td></tr>
+        <tr><th>Board</th><th>Base package 1.19.0-fuota6 (for testing)</th><th>sha256</th></tr>
+        <tr><td>FakeTec</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-faketec-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-faketec-s140-6.1.1.uf2</code></a></td><td class="n"><code>01b6f67f4de8f31d6b1588e956695796bb18db05eb0b74ea71f77ca97edcd27c</code></td></tr>
+        <tr><td>Seeed SenseCAP Solar P1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-p1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-base-p1-s140-7.3.0.uf2</code></a></td><td class="n"><code>d2c484effea347ed7b3c476d45a9aebb32c7197390a8e70f8bbf7c1cb0e22566</code></td></tr>
+        <tr><td>RAK4631</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-rak4631-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-rak4631-s140-6.1.1.uf2</code></a></td><td class="n"><code>ca0e5c20e129311c09178c7010aeadfb15f37c0ee1d34f651390e30015b7b8f7</code></td></tr>
+        <tr><td>RAK3401</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-rak3401-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-rak3401-s140-6.1.1.uf2</code></a></td><td class="n"><code>6c1cbdab07aa6cb15a0bc78efa7d72739b0fb0e1fe2b52ea2f28c46e5a463818</code></td></tr>
+        <tr><td>Heltec T114</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-t114-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-t114-s140-6.1.1.uf2</code></a></td><td class="n"><code>bb53fc21c8bde83e4937263d59387f503970e5450b3aa0aaa323ba236ca82e72</code></td></tr>
+        <tr><td>Seeed XIAO nRF52</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-xiao-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-base-xiao-s140-7.3.0.uf2</code></a></td><td class="n"><code>35953ea00b1f298555367bb56eade2e94c945896c0e13bfe3219a97155ad75b0</code></td></tr>
+        <tr><td>Heltec T096</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-t096-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-t096-s140-6.1.1.uf2</code></a></td><td class="n"><code>221806c09ce98de98a8b70d769d78a4bdb80fba1b9a4240c7489f60cb29fce4d</code></td></tr>
+        <tr><td>GAT562 Mesh Tracker Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-gat562_tracker-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-gat562_tracker-s140-6.1.1.uf2</code></a></td><td class="n"><code>58e0a4ddbb1bbafb52933c2b6ac5643b50cdd6b5c114c0e439e00b4087e2469c</code></td></tr>
+        <tr><td>GAT562 Mesh EVB Pro</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-gat562_evb-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-gat562_evb-s140-6.1.1.uf2</code></a></td><td class="n"><code>89ee0d222c9353b7f8918e16c3ea6f53408ce9a268e3f88d47436b119b616e3a</code></td></tr>
+        <tr><td>GAT562 30S Mesh Kit</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-gat562_30s-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-gat562_30s-s140-6.1.1.uf2</code></a></td><td class="n"><code>9e62cc4e97f8141c9d9c6a1662cb7b85f44c680bd32540fb5614f892142e5d3f</code></td></tr>
+        <tr><td>RAK WisMesh Tag</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-wismesh_tag-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-wismesh_tag-s140-6.1.1.uf2</code></a></td><td class="n"><code>66ee18019872b6aa323219475623d1312037ba3779e5e3acb49740402bfc448c</code></td></tr>
+        <tr><td>Elecrow ThinkNode M1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-thinknode_m1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-thinknode_m1-s140-6.1.1.uf2</code></a></td><td class="n"><code>e4972a90d0347aef29684de298ff0b25e19cf8b6d9ed365ab29efb14d5087f38</code></td></tr>
+        <tr><td>Elecrow ThinkNode M6</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-thinknode_m6-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-thinknode_m6-s140-6.1.1.uf2</code></a></td><td class="n"><code>71ed9c2d5c4a985d38e699c4e7e7deee89d116af1d83e71b7967dd11ee8bdbe0</code></td></tr>
+        <tr><td>Keepteen LT1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-keepteen_lt1-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-keepteen_lt1-s140-6.1.1.uf2</code></a></td><td class="n"><code>410b1a3eb396d1809c2445c6b61f2c88d7d63a3c05212706fa75d92c1cd64f84</code></td></tr>
+        <tr><td>LilyGo T-Echo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-lilygo_techo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-lilygo_techo-s140-6.1.1.uf2</code></a></td><td class="n"><code>05f1ef202261a1710018a540b0f4dbb6a7a33aa2dcf8f420bc2eb7aae69b4d00</code></td></tr>
+        <tr><td>Heltec Mesh Pocket</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-mesh_pocket-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-mesh_pocket-s140-6.1.1.uf2</code></a></td><td class="n"><code>4d3546f2da37d9f6030c95e88d3b3970b6aae32a0cbab02d0463d3fc69b67e49</code></td></tr>
+        <tr><td>Seeed Wio Tracker L1</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-wio_tracker_l1-s140-7.3.0.uf2"><code>meshcore-fuota-1.19.0-b6-base-wio_tracker_l1-s140-7.3.0.uf2</code></a></td><td class="n"><code>2d3cd224bcfeaa678d2f99fde1b371e528178802509fdf55640535f9f65a3a55</code></td></tr>
+        <tr><td>muzi works R1 Neo</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-muzi_r1_neo-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-muzi_r1_neo-s140-6.1.1.uf2</code></a></td><td class="n"><code>0c7306f8268b0d645ee15d3d4f0c1e658f1c46cd6ed6b929e464e24ff7372d43</code></td></tr>
+        <tr><td>Nano G2 Ultra</td><td><a href="https://github.com/marcelverdult/meshcore_fuota/releases/download/v1.19.0-fuota6/meshcore-fuota-1.19.0-b6-base-nano_g2_ultra-s140-6.1.1.uf2"><code>meshcore-fuota-1.19.0-b6-base-nano_g2_ultra-s140-6.1.1.uf2</code></a></td><td class="n"><code>536458bc3dd39e440feba8fc9fb6be07cb75a75cdae5f2be9fbf880b5cf1d6ef</code></td></tr>
       </table>
     </div>
   </section>
@@ -882,7 +882,7 @@
     <div lang="en" class="prose"><h2>Without USB: update over Bluetooth</h2></div>
     <div lang="de" class="prose">
       <p>Kommst du an dein Gerät nicht per USB heran, nimm die OTA-ZIP-Datei. Sie bringt dieselbe Firmware wie die UF2
-        per Bluetooth auf das Gerät. Das Release v1.18.0-fuota5 führt 18 ZIP-Dateien.</p>
+        per Bluetooth auf das Gerät. Das Release v1.19.0-fuota6 führt 19 Seed-ZIP-Dateien und 19 Basis-ZIP-Dateien.</p>
       <p>Die ZIP-Dateien sind aus den UF2 abgeleitet und gegen sie geprüft. Laut Release-Text lief ein Seed-ZIP per Bluetooth
         an einem FakeTec am Testaufbau <span class="m meas">gemessen</span> und an einem Test-Repeater im Feld
         <span class="m field">im Feld beobachtet</span>. Für die übrigen Boards ist der Weg nicht
@@ -900,8 +900,8 @@
         <code>UF2 Bootloader</code> beginnt. Steht dort OTAFIX 1.x, nimm die UF2.</p>
       <ol>
         <li>Nimm den Namen der UF2 ohne <code>.uf2</code>, dazu <code>-ota.zip</code>. Die ZIP-Dateien liegen im
-          <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a> (Testversion: <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">v1.17.1-fuota1</a>).</li>
-        <li>Vergleiche die Prüfsumme mit <code>SHA256SUMS-ota</code> desselben Releases. <code>SHA256SUMS</code> gilt nur
+          <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">Release v1.19.0-fuota6</a>.</li>
+        <li>Vergleiche die Prüfsumme der Seed-ZIP mit <code>SHA256SUMS-seed-ota</code> desselben Releases (Basis-ZIP: <code>SHA256SUMS-ota</code>). <code>SHA256SUMS-seed</code> und <code>SHA256SUMS</code> gelten nur
           für die UF2.</li>
         <li>Lass Funkwerte und Region, wie sie sind. Im ersten Test blieben sie beim P1 und beim FakeTec
           gleich <span class="m meas">gemessen</span>.</li>
@@ -924,7 +924,7 @@
     </div>
     <div lang="en" class="prose">
       <p>If you cannot reach your device over USB, use the OTA ZIP file. It puts the same firmware as the UF2 on the
-        device over Bluetooth. The release v1.18.0-fuota5 carries 18 ZIP files.</p>
+        device over Bluetooth. The release v1.19.0-fuota6 carries 19 seed ZIP files and 19 base ZIP files.</p>
       <p>The ZIP files are derived from the UF2 files and checked against them. According to the release text, a seed ZIP ran over Bluetooth
         on a FakeTec on the bench <span class="m meas">measured</span> and on a test repeater in the field
         <span class="m field">observed in the field</span>. For the other boards the way is not
@@ -941,8 +941,8 @@
         with <code>UF2 Bootloader</code>. If it shows OTAFIX 1.x, use the UF2.</p>
       <ol>
         <li>Take the name of the UF2 without <code>.uf2</code>, plus <code>-ota.zip</code>. The ZIP files are in the
-          <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a> (test version: <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.17.1-fuota1">v1.17.1-fuota1</a>).</li>
-        <li>Compare the checksum with <code>SHA256SUMS-ota</code> of the same release. <code>SHA256SUMS</code> applies to
+          <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">release v1.19.0-fuota6</a>.</li>
+        <li>Compare the checksum of the seed ZIP with <code>SHA256SUMS-seed-ota</code> of the same release (base ZIP: <code>SHA256SUMS-ota</code>). <code>SHA256SUMS-seed</code> and <code>SHA256SUMS</code> apply to
           the UF2 only.</li>
         <li>Leave radio values and region as they are. In the first test they stayed the same on the P1 and
           the FakeTec <span class="m meas">measured</span>.</li>
@@ -967,8 +967,8 @@
   </main>
   <p class="next"><a href="werkzeug.html"><span lang="de">Weiter: Werkzeug</span><span lang="en">Next: Tool</span> →</a></p>
   <footer>
-    <span lang="de">Release v1.18.0-fuota5 auf Basis MeshCore 1.18.0, nichts davon upstream eingereicht. Spiel es nur auf Repeater, die du gut erreichst. Fällt etwas aus, brauchst du das USB-Kabel. Die Testversion 1.17.1-fuota1 gibt es nur, um das Update per Funk zu testen.</span>
-    <span lang="en">Release v1.18.0-fuota5 based on MeshCore 1.18.0, nothing of it submitted upstream. Install it only on repeaters you can reach easily. If something fails, you need the USB cable. The test version 1.17.1-fuota1 exists only to test the update over the air.</span>
+    <span lang="de">Release v1.19.0-fuota6 auf Basis MeshCore 1.19.0, nichts davon upstream eingereicht. Spiel es nur auf Repeater, die du gut erreichst. Fällt etwas aus, brauchst du das USB-Kabel.</span>
+    <span lang="en">Release v1.19.0-fuota6 based on MeshCore 1.19.0, nothing of it submitted upstream. Install it only on repeaters you can reach easily. If something fails, you need the USB cable.</span>
     <span lang="de">Text und Abbildungen dieser Seite: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (Namensnennung: „MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota“). Ausgenommen ist das Logo: Es steht nicht unter CC BY 4.0.</span>
     <span lang="en">Text and figures on this page: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (attribution: “MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota”). The logo is excluded: it is not licensed under CC BY 4.0.</span>
   </footer>

@@ -38,10 +38,10 @@
  * Setter alles ausser 0 und 60..510 ab (CommonCLI.cpp:590-600, FuotaDefaults.h:21-22; gespeichert Minuten/2 = 30..255):
  * ein so gesetzter Wert wird nie auf 0 gesetzt. Die Falle trifft nur einen Altwert 1..29 in /prefs.json (Stock-Neuinstall,
  * examples/simple_repeater/MyMesh.cpp:957 setzt 1 = 2 min; die Firmware legt beim Start 360 min darunter,
- * FuotaDefaults.h:132, aber eine Datei mit adv_int gewinnt). Bei 1.17.1 (Stock-Setter) gilt dasselbe, dort auch fuer
+ * FuotaDefaults.h:132, aber eine Datei mit adv_int gewinnt). Bei Stock-Settern gilt dasselbe, dort auch fuer
  * kleine Werte. Darum steht advert.interval am ENDE der Sequenz, nach dem letzten speichernden Befehl, und wird per
  * get zurueckgelesen. Der Wert ist Minuten/2: ein ungerader Wert kommt abgerundet zurueck (61 -> 60).
- * NICHT VERIFIZIERT: Verhalten der 1.17.1-fuota1-Setter (hier gelten die Grenzen der 1.18-Linie).
+ * NICHT VERIFIZIERT: Verhalten der 1.19.0-fuota6-Setter (hier gelten die Grenzen der 1.18-Linie).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();

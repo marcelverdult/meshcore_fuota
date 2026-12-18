@@ -81,14 +81,14 @@
     <div class="hero-anim"></div>
     <div lang="de">
       <div class="sk-card sk-ok">
-        <p class="sk-tag">Das flashst du: 1.18.0-fuota5</p>
-        <p>v1.18.0-fuota5 ist das einzige Release und läuft produktiv. Neue Repeater bekommen das Seed-Paket 1.18 aus diesem Release.
-          Die Version 1.17.1-fuota1 ist nur eine Testversion: An ihr siehst du, wie ein Update per Funk abläuft. Sie holt sich die 1.18.</p>
+        <p class="sk-tag">Das flashst du: 1.19.0-fuota6</p>
+        <p>v1.19.0-fuota6 ist das aktuelle Release. Neue Repeater bekommen das Seed-Paket 1.19 aus diesem Release.
+          Trägt dein Repeater schon 1.18.0-fuota5, holt er das Update per Funk. Du flashst nichts neu.</p>
       </div>
       <h2 class="intro-h">In 3 Schritten</h2>
       <div class="prose"><ol class="sk-steps">
         <li><strong>Prüfen, ob FUOTA zu dir passt.</strong> FUOTA steht für Firmware Update Over the Air. Es ist für Repeater, die schwer zu erreichen sind, damit niemand für jedes Update hinfahren muss. Es ist nicht für alle gedacht. Kommst du leicht an deine Repeater, reicht die normale Firmware.</li>
-        <li><strong>Die Datei für dein Board laden.</strong> Nimm aus dem <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">Release v1.18.0-fuota5</a> die Datei mit <code>-seed-</code> im Namen. Welche das ist und wie du sie einspielst, steht unter <a href="installieren.html">Installieren</a>.</li>
+        <li><strong>Die Datei für dein Board laden.</strong> Nimm aus dem <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">Release v1.19.0-fuota6</a> die Datei mit <code>-seed-</code> im Namen. Welche das ist und wie du sie einspielst, steht unter <a href="installieren.html">Installieren</a>.</li>
         <li><strong>Einmal flashen, danach per Funk.</strong> Die erste Installation machst du pro Repeater einmal, per Kabel (USB) oder Bluetooth-OTA wie bei jeder Firmware. Danach kommen Updates per Funk, und du musst nicht mehr hinfahren.</li>
       </ol></div>
       <div class="stats">
@@ -101,10 +101,10 @@
         <h2 class="intro-h">So funktioniert es</h2>
         <ol class="flow">
           <li><b>Ein Release wird signiert</b><span>Der Release-Schlüssel signiert jedes Release offline. Ohne diese
-            Signatur installiert kein Repeater etwas. Der Release-Schlüssel wurde am 8. November 2026 erzeugt. Die meisten hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Im Feld läuft die Kampagne seit dem 12. November 2026 <span class="m field">im Feld beobachtet</span> (Analyzer, eine Webseite, die das Mesh zeigt; 13. November 2026).</span></li>
+            Signatur installiert kein Repeater etwas. Der Release-Schlüssel wurde am 8. November 2026 erzeugt. Die meisten hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 begann am 18. November 2026. Aktuell ist v1.19.0-fuota6. Im Feld läuft die Kampagne seit dem 12. November 2026 <span class="m field">im Feld beobachtet</span> (Analyzer, eine Webseite, die das Mesh zeigt; 13. November 2026).</span></li>
           <li><b>Ein Betreiber installiert es</b><span>Ein Betreiber installiert das neueste signierte Release-Paket
             per USB oder BLE-OTA auf seinen Repeater. Dieser Repeater ist dann der Seed: Er bietet das Update seinen
-            direkten Nachbarn an. Das erste Image bekommt ein Knoten per USB (Seed-Paket 1.18). Spätere Updates kommen per Funk.
+            direkten Nachbarn an. Das erste Image bekommt ein Knoten per USB (Seed-Paket 1.19). Spätere Updates kommen per Funk.
             Die Release-Struktur steht unter <a href="ablauf.html#release-linien">Ablauf</a>.</span></li>
           <li><b>Nachbarn geben es weiter</b><span>Ein Nachbar holt nur den Patch (den Unterschied zwischen zwei Images), Seite für Seite über LoRa. Danach bietet er ihn selbst an. Jeder Repeater sendet dafür höchstens 0,3 % der Zeit, rund 11 s je Stunde
             <span class="m calc">berechnet</span>. Fällige Mesh-Pakete gehen in der Sendewarteschlange vor.</span></li>
@@ -128,7 +128,7 @@
       </div>
       <div class="meta">
         <span class="tag">Stand 13. November 2026</span>
-        <span class="tag">Erstes Release: 1.18.0-fuota5</span>
+        <span class="tag">Aktuelles Release: 1.19.0-fuota6</span>
         <span class="tag">Basis MeshCore 1.18.0</span>
         <span class="tag">Quellcode bleibt geschlossen</span>
       </div>
@@ -139,14 +139,14 @@
     </div>
     <div lang="en">
       <div class="sk-card sk-ok">
-        <p class="sk-tag">This is what you flash: 1.18.0-fuota5</p>
-        <p>v1.18.0-fuota5 is the only release and runs in production. New repeaters get the seed package 1.18 from this release.
-          The version 1.17.1-fuota1 is only a test version. It shows you how an update runs over the air, because it fetches 1.18 by itself.</p>
+        <p class="sk-tag">This is what you flash: 1.19.0-fuota6</p>
+        <p>v1.19.0-fuota6 is the current release. New repeaters get the seed package 1.19 from this release.
+          If your repeater already runs 1.18.0-fuota5, it fetches the update over the air. You flash nothing new.</p>
       </div>
       <h2 class="intro-h">In 3 steps</h2>
       <div class="prose"><ol class="sk-steps">
         <li><strong>Check that FUOTA fits you.</strong> FUOTA stands for Firmware Update Over the Air. It is for repeaters that are hard to reach. Nobody has to drive out for every update. It is not meant for everyone. If you can easily reach your repeaters, the normal firmware is enough.</li>
-        <li><strong>Download the file for your board.</strong> From the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.18.0-fuota5">release v1.18.0-fuota5</a>, take the file with <code>-seed-</code> in its name. Which one that is and how you install it is on <a href="installieren.html">Install</a>.</li>
+        <li><strong>Download the file for your board.</strong> From the <a href="https://github.com/marcelverdult/meshcore_fuota/releases/tag/v1.19.0-fuota6">release v1.19.0-fuota6</a>, take the file with <code>-seed-</code> in its name. Which one that is and how you install it is on <a href="installieren.html">Install</a>.</li>
         <li><strong>Flash once, then over the air.</strong> You install it once per repeater, by cable (USB) or Bluetooth OTA. After that, updates come over the air, and you do not have to drive out again.</li>
       </ol></div>
       <div class="stats">
@@ -159,9 +159,9 @@
         <h2 class="intro-h">How it works</h2>
         <ol class="flow">
           <li><b>A release is signed</b><span>The release key signs every release offline. Without that signature no
-            repeater installs anything. The release key dates from 8 November 2026. Most tests described here ran with the test key, the proof run of 9 November 2026 with the release key. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 with v1.17.1-fuota1 began on 18 November 2026. Since 25 November 2026, v1.18.0-fuota5 has been the first release. The field campaign has run since 12 November 2026 <span class="m field">observed in the field</span> (analyser, a page showing the mesh; 13 November 2026).</span></li>
+            repeater installs anything. The release key dates from 8 November 2026. Most tests described here ran with the test key, the proof run of 9 November 2026 with the release key. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 began on 18 November 2026. The current release is v1.19.0-fuota6. The field campaign has run since 12 November 2026 <span class="m field">observed in the field</span> (analyser, a page showing the mesh; 13 November 2026).</span></li>
           <li><b>One operator installs it</b><span>An operator installs the latest signed release package by USB or BLE OTA. That repeater is then the seed: it offers the update to its direct
-            neighbours. A node gets its first image by USB (seed package 1.18). Later updates come over the air.
+            neighbours. A node gets its first image by USB (seed package 1.19). Later updates come over the air.
             The release structure is described under <a href="ablauf.html#release-linien">How it runs</a>.</span></li>
           <li><b>Neighbours pass it on</b><span>A neighbour pulls only the patch (the difference between two images), page by page over LoRa. Then it offers it on. Each repeater sends at most 0.3 % of the time for this. That is about 11 s per hour <span class="m calc">calculated</span>. Due mesh packets go first in the transmit queue.</span></li>
           <li><b>Each repeater checks and installs</b><span>The signed manifest lists what belongs to the update. Every 4 KB page is checked against it
@@ -183,7 +183,7 @@
       </div>
       <div class="meta">
         <span class="tag">As of 13 November 2026</span>
-        <span class="tag">First release: 1.18.0-fuota5</span>
+        <span class="tag">Current release: 1.19.0-fuota6</span>
         <span class="tag">Based on MeshCore 1.18.0</span>
         <span class="tag">Source code stays closed</span>
       </div>
@@ -211,8 +211,8 @@
   </main>
   <p class="next"><a href="installieren.html"><span lang="de">Weiter: Installieren</span><span lang="en">Next: Install</span> →</a></p>
   <footer>
-    <span lang="de">Basis MeshCore 1.18.0, nichts davon upstream eingereicht. Der Quellcode bleibt geschlossen, die Gründe stehen unter <a href="fragen.html#open-source">Warum ist FUOTA nicht Open Source?</a> Die hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel vom 8. November 2026. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 mit v1.17.1-fuota1 begann am 18. November 2026. Seit dem 25. November 2026 ist v1.18.0-fuota5 das erste Release. Die Funktests am Testaufbau laufen bei SF7 und 1 dBm. Die Alpha-Prüfung vom 12. November 2026 nutzte am Testaufbau die Funkwerte des HanseMesh (SF8, 62,5 kHz, 1 dBm). Der Feldtest läuft im echten Mesh. Bisher läuft er nur direkt zwischen Nachbarn <span class="m field">im Feld beobachtet</span> (Analyzer, 13. November 2026).</span>
-    <span lang="en">Based on MeshCore 1.18.0, nothing of it submitted upstream. The source code stays closed, the reasons are under <a href="fragen.html#open-source-en">Why is FUOTA not open source?</a> The tests described here ran with the test key, the proof run of 9 November 2026 with the release key generated on 8 November 2026. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 with v1.17.1-fuota1 began on 18 November 2026. Since 25 November 2026, v1.18.0-fuota5 has been the first release. The radio tests on the bench run at SF7 and 1 dBm. The alpha check of 12 November 2026 on the bench used the HanseMesh radio settings (SF8, 62.5 kHz, 1 dBm). The field test runs in the real mesh. So far it runs only directly between neighbours <span class="m field">observed in the field</span> (analyzer, 13 November 2026).</span>
+    <span lang="de">Basis MeshCore 1.19.0, nichts davon upstream eingereicht. Der Quellcode bleibt geschlossen, die Gründe stehen unter <a href="fragen.html#open-source">Warum ist FUOTA nicht Open Source?</a> Die hier beschriebenen Tests liefen mit dem Test-Schlüssel, der Nachweislauf vom 9. November 2026 mit dem Release-Schlüssel vom 8. November 2026. Alpha 1 begann am 11. November 2026, wir haben seine Pakete am 16. November 2026 zurückgezogen. Alpha 2 begann am 18. November 2026. Das erste Release v1.18.0-fuota5 vom 25. November 2026 ist veraltet, aktuell ist v1.19.0-fuota6. Die Funktests am Testaufbau laufen bei SF7 und 1 dBm. Die Alpha-Prüfung vom 12. November 2026 nutzte am Testaufbau die Funkwerte des HanseMesh (SF8, 62,5 kHz, 1 dBm). Der Feldtest läuft im echten Mesh. Bisher läuft er nur direkt zwischen Nachbarn <span class="m field">im Feld beobachtet</span> (Analyzer, 13. November 2026).</span>
+    <span lang="en">Based on MeshCore 1.19.0, nothing of it submitted upstream. The source code stays closed, the reasons are under <a href="fragen.html#open-source-en">Why is FUOTA not open source?</a> The tests described here ran with the test key, the proof run of 9 November 2026 with the release key generated on 8 November 2026. Alpha 1 began on 11 November 2026, and we withdrew its packages on 16 November 2026. Alpha 2 began on 18 November 2026. The first release, v1.18.0-fuota5 of 25 November 2026, is outdated; the current one is v1.19.0-fuota6. The radio tests on the bench run at SF7 and 1 dBm. The alpha check of 12 November 2026 on the bench used the HanseMesh radio settings (SF8, 62.5 kHz, 1 dBm). The field test runs in the real mesh. So far it runs only directly between neighbours <span class="m field">observed in the field</span> (analyzer, 13 November 2026).</span>
     <span lang="de">Daten Hamburg: öffentliche Nachbartabellen von map.kiekr.app, Stand 18. Oktober 2026, Werkzeuge <code>fuota/tools/hh_site_data.py</code> und <code>hh_rollout.py</code>.</span>
     <span lang="en">Hamburg data: public neighbour tables from map.kiekr.app, as of 18 October 2026, tools <code>fuota/tools/hh_site_data.py</code> and <code>hh_rollout.py</code>.</span>
     <span lang="de">Text und Abbildungen dieser Seite: <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (Namensnennung: „MeshCore FUOTA, github.com/marcelverdult/meshcore_fuota“). Ausgenommen ist das Logo: Es steht nicht unter CC BY 4.0.</span>
